@@ -803,9 +803,27 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Manejador de chips de sugerencia rápida
+  const suggestionChips = document.querySelectorAll('.suggestion-chip');
+  suggestionChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const prompt = chip.dataset.prompt;
+      const targetMode = chip.dataset.mode || 'chat';
+      
+      if (searchBox && prompt) {
+        searchBox.value = prompt;
+        searchBox.focus();
+        
+        // Seleccionar modo correspondiente
+        const targetBtn = document.querySelector(`.mode-selector[data-mode="${targetMode}"]`);
+        if (targetBtn) targetBtn.click();
+      }
+    });
+  });
   
   if (!searchBox || !startChatBtn) {
-    console.log('⚠️ Chat elements not found');
+    console.log('Chat elements not found');
     return;
   }
 

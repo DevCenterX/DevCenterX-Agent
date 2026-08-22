@@ -430,7 +430,18 @@
     if (countProjects) countProjects.textContent = totalProjects;
     if (countDocs) countDocs.textContent = totalDocs;
     if (countPublished) countPublished.textContent = totalPublished;
-    if (userAppsCount) userAppsCount.textContent = `${totalAll} creadas`;
+
+    const tabCountAll = document.getElementById('tabCountAll');
+    const tabCountProjects = document.getElementById('tabCountProjects');
+    const tabCountDocs = document.getElementById('tabCountDocs');
+    const tabCountPublished = document.getElementById('tabCountPublished');
+
+    if (tabCountAll) tabCountAll.textContent = totalAll;
+    if (tabCountProjects) tabCountProjects.textContent = totalProjects;
+    if (tabCountDocs) tabCountDocs.textContent = totalDocs;
+    if (tabCountPublished) tabCountPublished.textContent = totalPublished;
+
+    if (userAppsCount) userAppsCount.textContent = `${totalAll}/10 creadas`;
   }
 
   function getFilteredItems() {
@@ -490,13 +501,32 @@
 
   function getCardIconSvg(type) {
     if (type === 'word') {
-      return `<i class="fa-solid fa-file-word"></i>`;
+      return `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+      `;
     }
     if (type === 'ppt') {
-      return `<i class="fa-solid fa-file-powerpoint"></i>`;
+      return `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+          <line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+      `;
     }
     if (type === 'excel') {
-      return `<i class="fa-solid fa-file-excel"></i>`;
+      return `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <line x1="3" y1="9" x2="21" y2="9"/>
+          <line x1="9" y1="21" x2="9" y2="9"/>
+        </svg>
+      `;
     }
     if (type === 'published') {
       return `
@@ -517,74 +547,56 @@
 
   function createItemCard(item) {
     const card = document.createElement('article');
-    card.className = 'apps-card';
+    card.className = 'app-catalog-card';
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
     card.setAttribute('aria-label', `Abrir ${item.title}`);
 
     const iconHtml = getCardIconSvg(item.type);
     const dateFormatted = formatDate(item.date);
+    const iconClass = `icon-${item.type || 'project'}`;
 
     card.innerHTML = `
-      <div class="apps-card-header">
-        <div class="apps-card-icon-title">
-          <div class="apps-card-icon type-${item.type}">
-            ${iconHtml}
-          </div>
-          <div class="apps-card-title-text">
-            <h3 title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</h3>
-            <span class="apps-card-type-tag">${escapeHtml(item.typeLabel)}</span>
-          </div>
+      <div class="app-catalog-header">
+        <div class="app-catalog-icon-wrapper ${iconClass}">
+          ${iconHtml}
         </div>
-        <button class="apps-card-menu-btn" title="Detalles" aria-label="Ver detalles">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="1"/>
-            <circle cx="19" cy="12" r="1"/>
-            <circle cx="5" cy="12" r="1"/>
-          </svg>
-        </button>
+        <div class="app-catalog-meta">
+          <h3 class="app-catalog-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</h3>
+          <span class="app-catalog-badge">${escapeHtml(item.typeLabel)}</span>
+        </div>
       </div>
-      <p class="apps-card-description">${escapeHtml(item.description)}</p>
-      <div class="apps-card-footer">
+      <p class="app-catalog-description">${escapeHtml(item.description)}</p>
+      <div class="app-catalog-footer">
         <span>${dateFormatted}</span>
-        <div class="apps-card-actions">
-          <button class="apps-card-btn apps-card-btn-open" title="Abrir">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-              <polyline points="15 3 21 3 21 9"/>
-              <line x1="10" y1="14" x2="21" y2="3"/>
-            </svg>
-            <span>Abrir</span>
+        <div class="app-catalog-actions">
+          <button class="app-card-btn app-card-btn-open" title="Abrir">
+            Abrir
           </button>
-          <button class="apps-card-btn apps-card-btn-delete" title="Eliminar" aria-label="Eliminar">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="3 6 5 6 21 6"/>
-              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-            </svg>
+          <button class="app-card-btn app-card-btn-delete" title="Eliminar" aria-label="Eliminar">
+            Eliminar
           </button>
         </div>
       </div>
     `;
 
     // Event listeners
-    const openBtn = card.querySelector('.apps-card-btn-open');
-    const deleteBtn = card.querySelector('.apps-card-btn-delete');
-    const menuBtn = card.querySelector('.apps-card-menu-btn');
+    const openBtn = card.querySelector('.app-card-btn-open');
+    const deleteBtn = card.querySelector('.app-card-btn-delete');
 
-    openBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      handleOpenItem(item);
-    });
+    if (openBtn) {
+      openBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleOpenItem(item);
+      });
+    }
 
-    deleteBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      handleDeleteItem(item);
-    });
-
-    menuBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openModal(item);
-    });
+    if (deleteBtn) {
+      deleteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleDeleteItem(item);
+      });
+    }
 
     card.addEventListener('click', () => {
       openModal(item);
