@@ -3,148 +3,503 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Política de Privacidad - DevCenterX</title>
+  <title>Política de Privacidad | DevCenterX</title>
+  <meta name="description" content="Política de Privacidad y Protección de Datos Personales de DevCenterX y servicios de Inteligencia Artificial.">
   <link rel="shortcut icon" href="../Images/Agent.webp" type="image/x-icon">
   <link rel="stylesheet" href="style.css">
   <script>
     (function(){
-      try{
-        const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)');
-        const applyTheme = (isLight) => {
-          const root = document.documentElement;
-          if (isLight) { root.classList.add('light-theme'); root.classList.remove('dark-theme'); }
-          else { root.classList.remove('light-theme'); root.classList.add('dark-theme'); }
-        };
-        if (mq) { applyTheme(mq.matches); if (mq.addEventListener) mq.addEventListener('change', e => applyTheme(e.matches)); }
-      } catch (err) { console.error('theme detect error', err); }
+      try {
+        var theme = localStorage.getItem('devcenter_theme');
+        if (theme === 'light') {
+          document.documentElement.classList.add('light-theme');
+          document.body && document.body.classList.add('light-theme');
+        } else {
+          document.documentElement.classList.add('dark-theme');
+          document.body && document.body.classList.add('dark-theme');
+        }
+      } catch (err) {}
     })();
   </script>
 </head>
 <body>
-  <div class="legal-page">
-    <div class="legal-container">
-      <a href="/" class="legal-back">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <!-- Top Navigation Bar -->
+  <header class="legal-navbar">
+    <a href="../" class="legal-nav-brand">
+      <div class="legal-nav-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 1v6m0 6v6m10-11h-6m-6 0H1m18.36 7.36l-4.24-4.24m-6 0L4.64 19.36m14.72 0l-4.24-4.24m-6 0L4.64 4.64"/>
+        </svg>
+      </div>
+      <div class="legal-nav-title-group">
+        <h1>DevCenterX</h1>
+        <span>Privacidad &amp; Seguridad</span>
+      </div>
+    </a>
+
+    <div class="legal-nav-actions">
+      <button class="legal-nav-btn theme-toggle-btn" id="themeToggleBtn" title="Cambiar tema">
+        <svg id="themeIconDark" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg id="themeIconLight" style="display: none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <button class="legal-nav-btn" id="printDocBtn" title="Imprimir o guardar PDF">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 6 2 18 2 18 9"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>
+        <span>Imprimir</span>
+      </button>
+      <button class="legal-nav-btn" id="copyLinkBtn" title="Copiar enlace">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span>Compartir</span>
+      </button>
+      <a href="../" class="legal-nav-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="19" y1="12" x2="5" y2="12"/>
           <polyline points="12 19 5 12 12 5"/>
         </svg>
-        Volver
+        <span>Volver a Inicio</span>
       </a>
+    </div>
+  </header>
 
-      <h1 class="legal-title">Política de Privacidad</h1>
-      <div class="update-banner">
-        <span>🚀 Actualización Importante: Nueva sección sobre privacidad del bot de WhatsApp agregada.</span>
+  <!-- Main Content Wrapper -->
+  <main class="legal-main-wrapper">
+    <!-- Hero Banner -->
+    <div class="legal-hero">
+      <div class="legal-badge-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>Protección de Datos — Actualizado 2026</span>
       </div>
-      <p class="legal-updated">Última actualización: 7 de marzo de 2026</p>
-
-      <section class="legal-section">
-        <h2>1. Introducción</h2>
-        <p>En DevCenterX, nos tomamos en serio la privacidad de nuestros usuarios. Esta Política de Privacidad explica cómo recopilamos, usamos, compartimos y protegemos tu información personal.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>2. Información que Recopilamos</h2>
-        <p>Recopilamos información que nos proporcionas directamente, como:</p>
-        <ul>
-          <li>Información de cuenta (nombre, correo electrónico, contraseña)</li>
-          <li>Información de perfil (foto, biografía, ubicación)</li>
-          <li>Contenido que creas o subes a la plataforma</li>
-          <li>Información de pago y facturación</li>
-          <li>Comunicaciones con nuestro equipo de soporte</li>
-        </ul>
-      </section>
-
-      <section class="legal-section">
-        <h2>3. Información Automáticamente Recopilada</h2>
-        <p>También recopilamos información automáticamente cuando utilizas DevCenterX:</p>
-        <ul>
-          <li>Datos de registro (dirección IP, tipo de navegador, sistema operativo)</li>
-          <li>Datos de uso (páginas visitadas, tiempo de sesión, acciones realizadas)</li>
-          <li>Datos de dispositivo (identificadores únicos, modelo de dispositivo)</li>
-          <li>Cookies y tecnologías similares</li>
-        </ul>
-      </section>
-
-      <section class="legal-section">
-        <h2>4. Cómo Usamos Tu Información</h2>
-        <p>Utilizamos tu información para:</p>
-        <ul>
-          <li>Proporcionar y mejorar nuestros servicios</li>
-          <li>Personalizar tu experiencia</li>
-          <li>Procesar transacciones</li>
-          <li>Enviarte comunicaciones (si consientes)</li>
-          <li>Cumplir con obligaciones legales</li>
-          <li>Prevenir fraude y asegurar la seguridad</li>
-        </ul>
-      </section>
-
-      <section class="legal-section">
-        <h2>5. Compartición de Información</h2>
-        <p>No vendemos tu información personal. Solo compartimos tu información cuando es necesario para proporcionarte servicios o cuando lo requiere la ley, con:</p>
-        <ul>
-          <li>Proveedores de servicios que nos ayudan a operar</li>
-          <li>Autoridades legales cuando es requerido por ley</li>
-          <li>Otros usuarios (solo la información que elijas compartir públicamente)</li>
-        </ul>
-      </section>
-
-      <section class="legal-section">
-        <h2>6. Seguridad de Datos</h2>
-        <p>Implementamos medidas de seguridad técnicas, administrativas y físicas para proteger tu información. Sin embargo, ningún método de transmisión por internet es 100% seguro. Usamos cifrado SSL/TLS para proteger datos en tránsito.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>7. Retención de Datos</h2>
-        <p>Retenemos tu información personal solo mientras sea necesario para proporcionar servicios, a menos que la ley requiera que la conservemos durante más tiempo.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>8. Tus Derechos</h2>
-        <p>Depende de tu ubicación, puedes tener derecho a:</p>
-        <ul>
-          <li>Acceder a tu información personal</li>
-          <li>Corregir información inexacta</li>
-          <li>Solicitar la eliminación de tu información</li>
-          <li>Oponerme al procesamiento de tus datos</li>
-          <li>Portabilidad de datos</li>
-        </ul>
-      </section>
-
-      <section class="legal-section">
-        <h2>9. Cookies</h2>
-        <p>Utilizamos cookies para mejorar tu experiencia. Puedes controlar las cookies a través de la configuración de tu navegador. Ten en cuenta que desactivar las cookies puede afectar la funcionalidad del sitio.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>10. Cambios en esta Política</h2>
-        <p>Podemos actualizar esta Política de Privacidad ocasionalmente. Te notificaremos de cambios significativos publicando la nueva Política de Privacidad en esta página.</p>
-      </section>
-
-      <section class="legal-section whatsapp-section">
-        <h2>11. Política de Privacidad del Bot de WhatsApp</h2>
-        <p>Nuestro bot de WhatsApp (+1 555 184 4455) está diseñado para proporcionar asistencia y servicios de manera segura y eficiente. Al interactuar con el bot, recopilamos únicamente la información necesaria para procesar tus solicitudes, incluyendo:</p>
-        <ul>
-          <li>Mensajes enviados al bot para asistencia técnica o consultas.</li>
-          <li>Datos de contacto básicos proporcionados voluntariamente (como nombre o número de teléfono ya registrado en WhatsApp).</li>
-          <li>Información de uso anónima para mejorar el servicio, como frecuencia de interacciones.</li>
-        </ul>
-        <p><strong>No almacenamos conversaciones personales de forma permanente.</strong> Los datos se procesan en tiempo real y se eliminan automáticamente después de 30 días, salvo que sea requerido por ley. No compartimos tu información con terceros, y toda la comunicación se encripta end-to-end a través de WhatsApp.</p>
-        <p>Si deseas acceder, corregir o eliminar tus datos relacionados con el bot, o tienes preguntas sobre privacidad, contáctanos directamente a través del bot o por correo electrónico. Tu privacidad es nuestra prioridad.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>12. Contacto</h2>
-        <p>Si tienes preguntas sobre esta Política de Privacidad o nuestras prácticas de privacidad, contáctanos en <a href="mailto:justininventor.dev@gmail.com">justininventor.dev@gmail.com</a> o a través de nuestro bot de WhatsApp al +1 555 184 4455.</p>
-      </section>
+      <h1>Política de Privacidad</h1>
+      <p>Detalla de forma transparente cómo recopilamos, procesamos, almacenamos y protegemos tus datos personales y código fuente en DevCenterX.</p>
     </div>
 
-    <!-- Floating Chat Button -->
-    <a href="https://wa.me/15551844455" class="chat-button" target="_blank" aria-label="Chatear con el bot de WhatsApp">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+    <!-- Notice Card (Zero Emojis) -->
+    <div class="legal-update-card">
+      <div class="legal-update-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <div class="legal-update-content">
+        <h4>Compromiso de Privacidad y Cero Almacenamiento Permanente de Chats</h4>
+        <p>Tus conversaciones de desarrollo no son utilizadas para entrenar modelos públicos sin tu consentimiento explícito. Las comunicaciones con el bot de WhatsApp se procesan con cifrado de extremo a extremo.</p>
+      </div>
+    </div>
+
+    <!-- Search in Privacy Policy -->
+    <div class="legal-search-container">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
-      <span>Chatear</span>
-    </a>
+      <input type="text" id="privacySearch" class="legal-search-input" placeholder="Buscar en la política (ej: cookies, cifrado, derechos, whatsapp)...">
+    </div>
+
+    <!-- Grid: TOC Sidebar + Content -->
+    <div class="legal-grid-layout">
+      <!-- Table of contents sticky sidebar -->
+      <aside class="legal-toc-sidebar">
+        <div class="toc-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6"/>
+            <line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/>
+            <line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          <span>Secciones de Privacidad</span>
+        </div>
+        <ul class="toc-nav-list" id="tocList">
+          <li><a href="#priv-1" class="toc-link active"><span class="toc-num">01.</span> Introducción y Alcance</a></li>
+          <li><a href="#priv-2" class="toc-link"><span class="toc-num">02.</span> Datos que Recopilamos</a></li>
+          <li><a href="#priv-3" class="toc-link"><span class="toc-num">03.</span> Datos Recopilados Automáticamente</a></li>
+          <li><a href="#priv-4" class="toc-link"><span class="toc-num">04.</span> Uso de la Información</a></li>
+          <li><a href="#priv-5" class="toc-link"><span class="toc-num">05.</span> Compartición de Datos</a></li>
+          <li><a href="#priv-6" class="toc-link"><span class="toc-num">06.</span> Seguridad y Cifrado</a></li>
+          <li><a href="#priv-7" class="toc-link"><span class="toc-num">07.</span> Retención de Datos</a></li>
+          <li><a href="#priv-8" class="toc-link"><span class="toc-num">08.</span> Derechos ARCO y GDPR</a></li>
+          <li><a href="#priv-9" class="toc-link"><span class="toc-num">09.</span> Política de Cookies</a></li>
+          <li><a href="#priv-10" class="toc-link"><span class="toc-num">10.</span> Bot de WhatsApp</a></li>
+          <li><a href="#priv-11" class="toc-link"><span class="toc-num">11.</span> Oficial de Privacidad</a></li>
+        </ul>
+
+        <!-- WhatsApp Support Mini Card -->
+        <div class="whatsapp-support-card">
+          <div class="whatsapp-support-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+            </svg>
+            <span>Dudas sobre Privacidad</span>
+          </div>
+          <p>Escribe a nuestro canal seguro de WhatsApp para solicitudes sobre tus datos.</p>
+          <a href="https://wa.me/15551844455" target="_blank" rel="noopener" class="whatsapp-btn">
+            <span>Contactar Privacidad</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Clauses Area -->
+      <div class="legal-content-area" id="privacyClausesContainer">
+        <!-- Section 1 -->
+        <article class="legal-section-card" id="priv-1">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h2>1. Introducción y Alcance</h2>
+          </div>
+          <p>En <strong>DevCenterX</strong>, la confidencialidad, privacidad e integridad de los datos de nuestros usuarios es una prioridad fundamental. Esta Política de Privacidad describe el tipo de información que recopilamos, las finalidades de su tratamiento y los mecanismos disponibles para ejercer tus derechos de acceso, rectificación, cancelación y oposición.</p>
+          <p>Esta política aplica a todos los servicios ofrecidos bajo el dominio devcenterx.vercel.app y sus subdominios asociados.</p>
+        </article>
+
+        <!-- Section 2 -->
+        <article class="legal-section-card" id="priv-2">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="8.5" cy="7" r="4"/>
+                <polyline points="17 11 19 13 23 9"/>
+              </svg>
+            </div>
+            <h2>2. Información que Recopilamos Directamente</h2>
+          </div>
+          <p>Recopilamos únicamente la información necesaria para el funcionamiento de tus proyectos:</p>
+          <ul>
+            <li><strong>Datos de Identificación y Cuenta:</strong> Nombre de usuario, correo electrónico, identificador único de Firebase Auth y foto de perfil si decides vincular Google Authentication.</li>
+            <li><strong>Proyectos y Código:</strong> Prompts enviados a la IA, código generado (HTML, CSS, JS), documentos creados (.docx, .pptx, .xlsx) y metadatos de proyectos guardados en tu espacio de trabajo.</li>
+            <li><strong>Preferencias del Usuario:</strong> Preferencias de tema visual (claro/oscuro), estado del sidebar y registros de favoritos locales.</li>
+          </ul>
+        </article>
+
+        <!-- Section 3 -->
+        <article class="legal-section-card" id="priv-3">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                <line x1="6" y1="6" x2="6.01" y2="6"/>
+                <line x1="6" y1="18" x2="6.01" y2="18"/>
+              </svg>
+            </div>
+            <h2>3. Información Recopilada Automáticamente</h2>
+          </div>
+          <p>Al acceder a DevCenterX, nuestros servidores registran automáticamente datos técnicos estándar para garantizar la seguridad y alta disponibilidad:</p>
+          <ul>
+            <li>Dirección IP anonimizada y ubicación geográfica aproximada por país.</li>
+            <li>Tipo de navegador, versión y sistema operativo utilizado.</li>
+            <li>Métricas de rendimiento, tiempos de carga y registros de errores de frontend.</li>
+          </ul>
+        </article>
+
+        <!-- Section 4 -->
+        <article class="legal-section-card" id="priv-4">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 14 14"/>
+              </svg>
+            </div>
+            <h2>4. Cómo Usamos Tu Información</h2>
+          </div>
+          <p>Tus datos son procesados estrictamente para las siguientes finalidades legítimas:</p>
+          <ul>
+            <li>Generar y ejecutar código web en tiempo real a través de los modelos de IA configurados.</li>
+            <li>Almacenar y sincronizar de forma segura tus proyectos en la base de datos Firestore.</li>
+            <li>Permitir el despliegue automático de proyectos en Vercel cuando lo solicites.</li>
+            <li>Monitorear y proteger la plataforma contra abusos, bots maliciosos o denegación de servicio.</li>
+          </ul>
+          <div class="legal-callout">
+            <strong>Garantía de Privacidad:</strong> DevCenterX <u>no comercializa</u>, no vende ni transfiere tus datos personales o código a corredores de datos ni agencias de publicidad.
+          </div>
+        </article>
+
+        <!-- Section 5 -->
+        <article class="legal-section-card" id="priv-5">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+            </div>
+            <h2>5. Proveedores de Infraestructura y Terceros</h2>
+          </div>
+          <p>Para brindar un servicio de alta disponibilidad y velocidad, trabajamos con proveedores tecnológicos de clase mundial que cumplen con rigurosos estándares de seguridad:</p>
+          <ul>
+            <li><strong>Google Cloud &amp; Firebase:</strong> Autenticación segura y almacenamiento de proyectos en base de datos cifrada.</li>
+            <li><strong>Google Gemini API:</strong> Procesamiento de prompts para generación de código y síntesis de documentos.</li>
+            <li><strong>Vercel Cloud Platform:</strong> Alojamiento estático, funciones serverless y CDN global con certificado SSL/TLS automático.</li>
+          </ul>
+        </article>
+
+        <!-- Section 6 -->
+        <article class="legal-section-card" id="priv-6">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <h2>6. Seguridad de la Información y Cifrado</h2>
+          </div>
+          <p>DevCenterX implementa defensas en capas para proteger tus proyectos:</p>
+          <ul>
+            <li><strong>Cifrado en Tránsito:</strong> Todas las comunicaciones se realizan mediante protocolos TLS 1.3 con certificados SSL forzados (HTTPS/HSTS).</li>
+            <li><strong>Cifrado en Reposo:</strong> Los datos almacenados en Firestore se encuentran protegidos mediante cifrado AES-256 bits.</li>
+            <li><strong>Protección de API Keys:</strong> Las credenciales de IA y tokens de despliegue residen exclusivamente en variables de entorno del lado del servidor y nunca son expuestas al cliente.</li>
+          </ul>
+        </article>
+
+        <!-- Section 7 -->
+        <article class="legal-section-card" id="priv-7">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+            </div>
+            <h2>7. Retención y Eliminación de Datos</h2>
+          </div>
+          <p>Conservamos tu información mientras tu cuenta permanezca activa. Tienes la facultad de solicitar el borrado permanente de tu cuenta, historial de chats y proyectos en cualquier momento desde la sección de <a href="../eliminacion-datos/">Eliminación de Datos</a> o contactando a nuestro equipo.</p>
+        </article>
+
+        <!-- Section 8 -->
+        <article class="legal-section-card" id="priv-8">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <h2>8. Tus Derechos ARCO y Privacidad GDPR</h2>
+          </div>
+          <p>En conformidad con las normativas internacionales de protección de datos, tienes derecho a:</p>
+          <ul>
+            <li><strong>Acceso:</strong> Solicitar una copia de todos los datos personales asociados a tu cuenta.</li>
+            <li><strong>Rectificación:</strong> Corregir información inexacta o desactualizada.</li>
+            <li><strong>Cancelación / Supresión:</strong> Solicitar la eliminación total de tus registros en nuestra base de datos.</li>
+            <li><strong>Oposición:</strong> Oponerte al tratamiento de tus datos para finalidades secundarias.</li>
+            <li><strong>Portabilidad:</strong> Descargar tus aplicaciones, código y documentos generados en formatos estándar abiertos.</li>
+          </ul>
+        </article>
+
+        <!-- Section 9 -->
+        <article class="legal-section-card" id="priv-9">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="8" cy="9" r="1"/>
+                <circle cx="15" cy="8" r="1"/>
+                <circle cx="10" cy="15" r="1"/>
+                <circle cx="16" cy="14" r="1"/>
+              </svg>
+            </div>
+            <h2>9. Política de Cookies y Almacenamiento Local</h2>
+          </div>
+          <p>DevCenterX utiliza almacenamiento local (<code>localStorage</code>) exclusivamente para:</p>
+          <ul>
+            <li>Mantener el estado de la sesión activa del usuario.</li>
+            <li>Recordar el tema visual seleccionado (modo oscuro o modo claro).</li>
+            <li>Almacenar borradores temporales de código y proyectos locales.</li>
+          </ul>
+          <p>No empleamos cookies de rastreo publicitario de terceros.</p>
+        </article>
+
+        <!-- Section 10 -->
+        <article class="legal-section-card" id="priv-10">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+              </svg>
+            </div>
+            <h2>10. Privacidad del Asistente y Bot de WhatsApp</h2>
+          </div>
+          <p>El bot de WhatsApp (+1 555 184 4455) opera bajo los más altos estándares de privacidad:</p>
+          <ul>
+            <li>Los mensajes se procesan en tiempo real para generar respuestas de asistencia técnica y soporte.</li>
+            <li>No almacenamos transcripciones de conversaciones personales de forma permanente.</li>
+            <li>Los datos temporales se purgan de forma automática a los 30 días naturales.</li>
+          </ul>
+        </article>
+
+        <!-- Section 11 -->
+        <article class="legal-section-card" id="priv-11">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <h2>11. Contacto del Oficial de Privacidad</h2>
+          </div>
+          <p>Si deseas ejercer cualquiera de tus derechos ARCO o tienes inquietudes sobre el tratamiento de tus datos personales, puedes contactar directamente a nuestro Oficial de Privacidad:</p>
+          
+          <div class="legal-contact-card">
+            <h3>Oficina de Privacidad y Cumplimiento</h3>
+            <p>Atendemos solicitudes de privacidad en un plazo máximo de 48 horas hábiles.</p>
+            <div class="contact-channels">
+              <a href="mailto:justininventor.dev@gmail.com" class="contact-channel-btn channel-email">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <span>justininventor.dev@gmail.com</span>
+              </a>
+              <a href="https://wa.me/15551844455" target="_blank" rel="noopener" class="contact-channel-btn channel-whatsapp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                </svg>
+                <span>Canal de WhatsApp: +1 555 184 4455</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toastMessage" class="legal-toast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toastText">Enlace copiado al portapapeles</span>
   </div>
+
+  <script>
+    (function () {
+      // Theme Toggle
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIconDark = document.getElementById('themeIconDark');
+      const themeIconLight = document.getElementById('themeIconLight');
+
+      function updateThemeIcons(isLight) {
+        if (themeIconDark && themeIconLight) {
+          themeIconDark.style.display = isLight ? 'none' : 'block';
+          themeIconLight.style.display = isLight ? 'block' : 'none';
+        }
+      }
+
+      function applyTheme(isLight) {
+        if (isLight) {
+          document.documentElement.classList.add('light-theme');
+          document.body.classList.add('light-theme');
+          localStorage.setItem('devcenter_theme', 'light');
+        } else {
+          document.documentElement.classList.remove('light-theme');
+          document.body.classList.remove('light-theme');
+          localStorage.setItem('devcenter_theme', 'dark');
+        }
+        updateThemeIcons(isLight);
+      }
+
+      const initialTheme = localStorage.getItem('devcenter_theme') || 'dark';
+      applyTheme(initialTheme === 'light');
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const isCurrentLight = document.documentElement.classList.contains('light-theme');
+          applyTheme(!isCurrentLight);
+        });
+      }
+
+      // Print Button
+      const printBtn = document.getElementById('printDocBtn');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => window.print());
+      }
+
+      // Copy Link Button
+      const copyBtn = document.getElementById('copyLinkBtn');
+      const toast = document.getElementById('toastMessage');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(window.location.href).then(() => {
+            if (toast) {
+              toast.classList.add('show');
+              setTimeout(() => toast.classList.remove('show'), 2800);
+            }
+          });
+        });
+      }
+
+      // Search functionality
+      const searchInput = document.getElementById('privacySearch');
+      const cards = document.querySelectorAll('.legal-section-card');
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          const query = e.target.value.toLowerCase().trim();
+          cards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            if (!query || text.includes(query)) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      }
+
+      // ScrollSpy for Table of Contents
+      const tocLinks = document.querySelectorAll('.toc-link');
+      window.addEventListener('scroll', () => {
+        let current = '';
+        cards.forEach(card => {
+          const sectionTop = card.offsetTop - 120;
+          if (window.scrollY >= sectionTop) {
+            current = card.getAttribute('id');
+          }
+        });
+
+        tocLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

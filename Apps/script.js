@@ -1,342 +1,739 @@
-// Script para la sección de Apps Públicas
-// Copia el sistema de DevCenter-Community pero filtra solo apps públicas
+/**
+ * DevCenterX - Apps & Files Dashboard Script
+ * Unifies User Projects, Code Apps, Generated Docs, and Published Apps.
+ */
 
-(async function () {
+(function () {
+  // DOM Elements
   const appsGrid = document.getElementById('appsGrid');
-  const searchBox = document.getElementById('searchBox');
-  const emptyState = document.getElementById('emptyState');
-  const loadingState = document.getElementById('loadingState');
-  const appPanel = document.getElementById('appPanel');
-  const panelOverlay = document.getElementById('panelOverlay');
-  const panelClose = document.getElementById('panelClose');
+  const emptyState = document.getElementById('appsEmptyState');
+  const loadingState = document.getElementById('appsLoadingState');
+  const searchInput = document.getElementById('appsSearchInput');
+  const clearSearchBtn = document.getElementById('clearSearchBtn');
+  const sortSelect = document.getElementById('appsSortSelect');
+  const filterTabs = document.querySelectorAll('.filter-tab');
+  
+  // Counters
+  const countAll = document.getElementById('countAll');
+  const countProjects = document.getElementById('countProjects');
+  const countDocs = document.getElementById('countDocs');
+  const countPublished = document.getElementById('countPublished');
+  const userAppsCount = document.getElementById('userAppsCount');
+  const userPlanTitle = document.getElementById('userPlanTitle');
+  const accountText = document.getElementById('accountText');
 
-  let allProjects = [];
-  let filteredProjects = [];
-  let favorites = new Set();
+  // Modal Elements
+  const itemDetailModal = document.getElementById('itemDetailModal');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalTypeBadge = document.getElementById('modalTypeBadge');
+  const modalIconWrapper = document.getElementById('modalIconWrapper');
+  const modalDate = document.getElementById('modalDate');
+  const modalId = document.getElementById('modalId');
+  const modalDescription = document.getElementById('modalDescription');
+  const modalActionOpen = document.getElementById('modalActionOpen');
+  const modalActionOpenText = document.getElementById('modalActionOpenText');
+  const modalActionDownload = document.getElementById('modalActionDownload');
+  const modalActionDelete = document.getElementById('modalActionDelete');
 
-  // Cargar favoritos del localStorage
-  function loadFavorites() {
-    try {
-      const saved = localStorage.getItem('appFavorites');
-      if (saved) {
-        favorites = new Set(JSON.parse(saved));
-      }
-    } catch (e) {
-      console.warn('Error cargando favoritos:', e);
+  // Action buttons
+  const quickCreateAppBtn = document.getElementById('quickCreateAppBtn');
+  const quickCreateDocBtn = document.getElementById('quickCreateDocBtn');
+  const emptyCreateAppBtn = document.getElementById('emptyCreateAppBtn');
+  const emptyCreateDocBtn = document.getElementById('emptyCreateDocBtn');
+  const mainCreateBtn = document.getElementById('mainCreateBtn');
+
+  // State
+  let allItems = [];
+  let currentFilter = 'all';
+  let searchQuery = '';
+  let currentSort = 'recent';
+  let selectedItem = null;
+
+  // Setup sidebar and basic controls
+  setupSidebarAndTheme();
+  setupGlobalActions();
+
+  // Load and Render Data
+  initData();
+
+  // ==================== SIDEBAR & THEME ====================
+  function setupSidebarAndTheme() {
+    const sidebar = document.getElementById('mainSidebar');
+    const mainContent = document.querySelector('.main-content');
+    const sidebarCollapsedControls = document.getElementById('sidebarCollapsedControls');
+    const sidebarOpenBtn = document.getElementById('sidebarOpenBtn');
+    const searchBtn = document.querySelector('.search-btn');
+    const optionsBtn = document.getElementById('optionsBtn');
+    const logoBtn = document.getElementById('logoBtn');
+    const logoMenu = document.getElementById('logoMenu');
+    const menuAccount = document.getElementById('menuAccount');
+    const menuHelp = document.getElementById('menuHelp');
+    const menuLogout = document.getElementById('menuLogout');
+    const themeIcons = document.querySelectorAll('.theme-icon');
+
+    function closeSidebar() {
+      if (sidebar) sidebar.classList.add('sidebar-hidden');
+      if (mainContent) mainContent.classList.add('sidebar-hidden');
+      if (sidebarCollapsedControls) sidebarCollapsedControls.style.display = 'flex';
     }
+
+    function openSidebar() {
+      if (sidebar) sidebar.classList.remove('sidebar-hidden');
+      if (mainContent) mainContent.classList.remove('sidebar-hidden');
+      if (sidebarCollapsedControls) sidebarCollapsedControls.style.display = 'none';
+    }
+
+    if (window.innerWidth <= 768) closeSidebar();
+    if (searchBtn) searchBtn.addEventListener('click', closeSidebar);
+    if (sidebarOpenBtn) sidebarOpenBtn.addEventListener('click', openSidebar);
+    if (optionsBtn) optionsBtn.addEventListener('click', () => window.location.href = '/account');
+
+    if (logoBtn && logoMenu) {
+      logoBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        logoMenu.classList.toggle('active');
+      });
+      document.addEventListener('click', (e) => {
+        if (!logoMenu.contains(e.target) && e.target !== logoBtn) {
+          logoMenu.classList.remove('active');
+        }
+      });
+    }
+
+    if (menuAccount) menuAccount.addEventListener('click', () => window.location.href = '/account');
+    if (menuHelp) menuHelp.addEventListener('click', () => window.open('https://github.com/DevCenterX-Agent/docs', '_blank'));
+    if (menuLogout) {
+      menuLogout.addEventListener('click', () => {
+        if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+          try {
+            const keys = [
+              'devcenter_user_id','devcenter_isLoggedIn','devcenter_user','devcenter_user_name',
+              'devcenter_email','devcenter_avatar','devcenter_plan','devcenter_limit',
+              'devcenter_login_time','devcenter_datos','devcenter_session','supabase_nombrepersona'
+            ];
+            keys.forEach(k => localStorage.removeItem(k));
+          } catch (e) {}
+          window.location.href = '/agent.html';
+        }
+      });
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.classList.remove('dark-theme', 'light-theme');
+      document.body.classList.remove('dark-theme', 'light-theme');
+      if (theme === 'light') {
+        document.documentElement.classList.add('light-theme');
+        document.body.classList.add('light-theme');
+      } else {
+        document.documentElement.classList.add('dark-theme');
+        document.body.classList.add('dark-theme');
+      }
+      themeIcons.forEach(ic => ic.classList.toggle('active', ic.dataset.theme === theme));
+    }
+
+    const savedTheme = localStorage.getItem('devcenter_theme') || 'dark';
+    applyTheme(savedTheme);
+
+    themeIcons.forEach(icon => {
+      icon.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const theme = icon.dataset.theme;
+        localStorage.setItem('devcenter_theme', theme);
+        applyTheme(theme);
+      });
+    });
+
+    // Populate user name in account badge
+    const userName = localStorage.getItem('devcenter_user_name') || localStorage.getItem('devcenter_user') || 'Usuario';
+    if (accountText) accountText.textContent = userName;
   }
 
-  // Guardar favoritos en localStorage
-  function saveFavorites() {
-    try {
-      localStorage.setItem('appFavorites', JSON.stringify([...favorites]));
-    } catch (e) {
-      console.warn('Error guardando favoritos:', e);
+  function setupGlobalActions() {
+    const goToCreateApp = () => window.location.href = '/Programar/crear-app';
+    const goToDocs = () => window.location.href = '/docs/';
+
+    if (quickCreateAppBtn) quickCreateAppBtn.addEventListener('click', goToCreateApp);
+    if (emptyCreateAppBtn) emptyCreateAppBtn.addEventListener('click', goToCreateApp);
+    if (mainCreateBtn) mainCreateBtn.addEventListener('click', goToCreateApp);
+    if (quickCreateDocBtn) quickCreateDocBtn.addEventListener('click', goToDocs);
+    if (emptyCreateDocBtn) emptyCreateDocBtn.addEventListener('click', goToDocs);
+
+    // Filter tabs
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentFilter = tab.dataset.filter;
+        renderItems();
+      });
+    });
+
+    // Search input with debounce
+    let debounceTimer;
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        clearTimeout(debounceTimer);
+        const val = e.target.value.trim();
+        if (clearSearchBtn) clearSearchBtn.style.display = val ? 'flex' : 'none';
+        debounceTimer = setTimeout(() => {
+          searchQuery = val.toLowerCase();
+          renderItems();
+        }, 150);
+      });
     }
+
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener('click', () => {
+        if (searchInput) {
+          searchInput.value = '';
+          searchQuery = '';
+          clearSearchBtn.style.display = 'none';
+          renderItems();
+        }
+      });
+    }
+
+    // Sort select
+    if (sortSelect) {
+      sortSelect.addEventListener('change', (e) => {
+        currentSort = e.target.value;
+        renderItems();
+      });
+    }
+
+    // Modal close
+    if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+    if (itemDetailModal) {
+      itemDetailModal.addEventListener('click', (e) => {
+        if (e.target === itemDetailModal) closeModal();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
   }
 
-  // Obtener datos de localStorage o Firestore
-  async function loadAppsData() {
+  // ==================== DATA LOADING ====================
+  async function initData() {
+    if (loadingState) loadingState.style.display = 'flex';
+    if (emptyState) emptyState.style.display = 'none';
+
     try {
-      // Intentar obtener de localStorage (userProjects)
-      const stored = localStorage.getItem('userProjects');
-      let projects = stored ? JSON.parse(stored) : [];
+      allItems = [];
 
-      if (!Array.isArray(projects)) {
-        projects = [];
-      }
+      // 1. Load Local Projects
+      const localProjects = loadLocalProjects();
+      localProjects.forEach(p => {
+        const id = p.id || p.numeroProyecto || p.projectId || `proj-${Date.now()}`;
+        const title = p.title || p.titulo || p.name || p.nombre || 'Proyecto sin título';
+        const description = p.description || p.descripcion || p.desc || 'Aplicación web creada en DevCenterX';
+        const date = parseDate(p.updatedAt || p.createdAt || p.fecha);
+        const status = p.status || p.estado || 'Privada';
+        const isPublished = (status.toLowerCase().includes('public') || status.toLowerCase().includes('published'));
 
-      // Filtrar solo apps públicas
-      allProjects = [];
-      projects.forEach(project => {
-        if (Array.isArray(project.apps)) {
-          project.apps.forEach(app => {
-            // Filtrar solo apps con status 'Pública' o 'publica' o 'published'
-            const status = (app.status || '').toLowerCase();
-            const isPublic = status.includes('publica') || status.includes('public') || status.includes('published');
-            
-            if (isPublic) {
-              allProjects.push({
-                ...app,
-                parentTitle: project.titulo || project.title || project.name || project.nombre,
-                parentId: project.id || project.numeroProyecto
+        allItems.push({
+          id,
+          title,
+          description,
+          date,
+          category: isPublished ? 'published' : 'project',
+          type: 'project',
+          typeLabel: isPublished ? 'App Publicada' : 'Proyecto de Código',
+          status,
+          raw: p,
+          url: isPublished && p.url ? p.url : `/Programar/?pid=${encodeURIComponent(id)}`
+        });
+      });
+
+      // 2. Load Firestore Projects if logged in
+      const uid = localStorage.getItem('devcenter_user_id');
+      const isLogged = localStorage.getItem('devcenter_isLoggedIn') === 'true';
+
+      if (isLogged && uid) {
+        try {
+          const appMod = await import('https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js');
+          const firestoreMod = await import('https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js');
+          const { initializeApp } = appMod;
+          const { getFirestore, doc, getDoc } = firestoreMod;
+
+          const firebaseConfig = {
+            apiKey: "AIzaSyCsgsrFZ_nTMrtK69f6815I0Hcc1kTASHY",
+            authDomain: "devcenter-agent-48c86.firebaseapp.com",
+            projectId: "devcenter-agent-48c86",
+            storageBucket: "devcenter-agent-48c86.firebasestorage.app",
+            messagingSenderId: "911929994293",
+            appId: "1:911929994293:web:1d08f68b4c507ee162557c"
+          };
+
+          if (!window.__DEVCENTER_FIREBASE_APP) {
+            window.__DEVCENTER_FIREBASE_APP = initializeApp(firebaseConfig);
+            window.__DEVCENTER_FIRESTORE = getFirestore(window.__DEVCENTER_FIREBASE_APP);
+          }
+
+          const db = window.__DEVCENTER_FIRESTORE;
+          const snap = await getDoc(doc(db, 'proyectos', uid));
+
+          if (snap.exists()) {
+            const data = snap.data();
+            if (Array.isArray(data.proyectos)) {
+              data.proyectos.forEach(p => {
+                const id = p.id || p.numeroProyecto || p.projectId || `fs-${Math.random().toString(36).slice(2, 8)}`;
+                // Avoid duplicating local projects
+                if (!allItems.some(item => item.id === id)) {
+                  const title = p.title || p.titulo || p.name || p.nombre || 'App en la nube';
+                  const description = p.description || p.descripcion || 'Proyecto sincronizado con la nube';
+                  const date = parseDate(p.updatedAt || p.createdAt || p.fecha);
+                  const status = p.status || p.estado || 'Privada';
+                  const isPublished = (status.toLowerCase().includes('public') || status.toLowerCase().includes('published'));
+
+                  allItems.push({
+                    id,
+                    title,
+                    description,
+                    date,
+                    category: isPublished ? 'published' : 'project',
+                    type: 'project',
+                    typeLabel: isPublished ? 'App Publicada' : 'Proyecto de Código',
+                    status,
+                    raw: p,
+                    url: isPublished && p.url ? p.url : `/Programar/?pid=${encodeURIComponent(id)}`
+                  });
+                }
               });
             }
+          }
+        } catch (fsErr) {
+          console.warn('Error cargando proyectos de Firestore:', fsErr);
+        }
+      }
+
+      // 3. Load Generated Documents (Docs, PowerPoint, Excel, Word)
+      const generatedDocs = loadGeneratedDocs();
+      generatedDocs.forEach(doc => {
+        const id = doc.id || `doc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+        const title = doc.fileName || doc.title || 'Documento sin nombre';
+        const docType = (doc.docType || 'word').toLowerCase();
+        let typeLabel = 'Documento Word';
+        let typeCategory = 'word';
+
+        if (docType.includes('ppt') || docType.includes('powerpoint')) {
+          typeLabel = 'Presentación PowerPoint';
+          typeCategory = 'ppt';
+        } else if (docType.includes('excel') || docType.includes('sheet') || docType.includes('xlsx')) {
+          typeLabel = 'Hoja de Cálculo Excel';
+          typeCategory = 'excel';
+        }
+
+        const date = parseDate(doc.timestamp || doc.updatedAt || doc.createdAt);
+
+        allItems.push({
+          id,
+          title,
+          description: doc.summary || `Archivo ${typeLabel} generado con Inteligencia Artificial.`,
+          date,
+          category: 'docs',
+          type: typeCategory,
+          typeLabel,
+          status: 'Generado',
+          raw: doc,
+          url: '/docs/'
+        });
+      });
+
+      // 4. Load Published Apps Registry (if any)
+      const publishedApps = loadPublishedApps();
+      publishedApps.forEach(pub => {
+        const id = pub.id || pub.slug || `pub-${Date.now()}`;
+        if (!allItems.some(item => item.id === id)) {
+          allItems.push({
+            id,
+            title: pub.name || pub.title || 'App Publicada',
+            description: pub.description || 'Despliegue activo en la nube',
+            date: parseDate(pub.deployedAt || pub.updatedAt || pub.createdAt),
+            category: 'published',
+            type: 'published',
+            typeLabel: 'App Publicada',
+            status: 'En línea',
+            raw: pub,
+            url: pub.url || '#'
           });
         }
       });
 
-      console.log(`✅ ${allProjects.length} apps públicas cargadas`);
-      return true;
-    } catch (error) {
-      console.error('❌ Error cargando datos:', error);
-      return false;
+      updateCounters();
+      renderItems();
+    } catch (e) {
+      console.error('Error inicializando datos de Apps:', e);
+    } finally {
+      if (loadingState) loadingState.style.display = 'none';
     }
   }
 
-  // Obtener título seguro
-  function getAppTitle(app) {
-    return (
-      app.title || 
-      app.titulo || 
-      app.name || 
-      app.nombre || 
-      'App sin nombre'
-    );
+  function loadLocalProjects() {
+    try {
+      const stored = localStorage.getItem('userProjects');
+      const parsed = stored ? JSON.parse(stored) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
   }
 
-  // Obtener descripción segura
-  function getAppDescription(app) {
-    return (
-      app.description || 
-      app.descripcion || 
-      app.desc || 
-      app.detalles || 
-      ''
-    );
+  function loadGeneratedDocs() {
+    try {
+      const stored = localStorage.getItem('devcenter_generated_docs');
+      const parsed = stored ? JSON.parse(stored) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
   }
 
-  // Obtener estado seguro
-  function getAppStatus(app) {
-    return (
-      app.status || 
-      app.estado || 
-      app.state || 
-      app.visibility || 
-      'Pública'
-    );
+  function loadPublishedApps() {
+    try {
+      const stored = localStorage.getItem('devcenter_published_apps');
+      const parsed = stored ? JSON.parse(stored) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
   }
 
-  // Obtener URL segura
-  function getAppUrl(app) {
-    return app.url || app.link || app.enlace || '#';
+  function parseDate(val) {
+    if (!val) return new Date();
+    if (val instanceof Date) return val;
+    if (typeof val === 'number') return new Date(val);
+    const parsed = new Date(val);
+    return isNaN(parsed.getTime()) ? new Date() : parsed;
   }
 
-  // Obtener etiquetas
-  function getAppTags(app) {
-    const tags = app.tags || app.etiquetas || [];
-    return Array.isArray(tags) ? tags : [];
-  }
-
-  // Formatear fecha
-  function formatDate(dateValue) {
-    if (!dateValue) return 'hace poco';
-    
-    const date = new Date(dateValue);
-    if (isNaN(date.getTime())) return 'hace poco';
-    
-    const now = new Date();
-    const diffMs = now - date;
-    const diffMins = Math.floor(diffMs / 60000);
-    const diffHours = Math.floor(diffMs / 3600000);
-    const diffDays = Math.floor(diffMs / 86400000);
-
-    if (diffMins < 1) return 'hace menos de un minuto';
-    if (diffMins < 60) return `hace ${diffMins} min`;
-    if (diffHours < 24) return `hace ${diffHours} h`;
-    if (diffDays < 7) return `hace ${diffDays} d`;
-    
-    return date.toLocaleDateString('es-ES', { 
-      day: 'short', 
+  function formatDate(d) {
+    if (!d) return 'Reciente';
+    return d.toLocaleString('es-MX', {
+      day: '2-digit',
       month: 'short',
-      year: date.getFullYear() !== now.getFullYear() ? 'numeric' : undefined
+      hour: '2-digit',
+      minute: '2-digit'
     });
   }
 
-  // Crear tarjeta de app
-  function createAppCard(app) {
-    const card = document.createElement('div');
-    card.className = 'app-card';
+  // ==================== COUNTERS & RENDERING ====================
+  function updateCounters() {
+    const totalAll = allItems.length;
+    const totalProjects = allItems.filter(i => i.category === 'project').length;
+    const totalDocs = allItems.filter(i => i.category === 'docs').length;
+    const totalPublished = allItems.filter(i => i.category === 'published').length;
+
+    if (countAll) countAll.textContent = totalAll;
+    if (countProjects) countProjects.textContent = totalProjects;
+    if (countDocs) countDocs.textContent = totalDocs;
+    if (countPublished) countPublished.textContent = totalPublished;
+    if (userAppsCount) userAppsCount.textContent = `${totalAll} creadas`;
+  }
+
+  function getFilteredItems() {
+    return allItems.filter(item => {
+      // Category filter
+      if (currentFilter === 'projects' && item.category !== 'project') return false;
+      if (currentFilter === 'docs' && item.category !== 'docs') return false;
+      if (currentFilter === 'published' && item.category !== 'published') return false;
+
+      // Search query filter
+      if (searchQuery) {
+        const titleMatch = item.title.toLowerCase().includes(searchQuery);
+        const descMatch = item.description.toLowerCase().includes(searchQuery);
+        const typeMatch = item.typeLabel.toLowerCase().includes(searchQuery);
+        if (!titleMatch && !descMatch && !typeMatch) return false;
+      }
+
+      return true;
+    });
+  }
+
+  function sortItems(items) {
+    return items.sort((a, b) => {
+      if (currentSort === 'recent') return b.date.getTime() - a.date.getTime();
+      if (currentSort === 'oldest') return a.date.getTime() - b.date.getTime();
+      if (currentSort === 'name_asc') return a.title.localeCompare(b.title);
+      if (currentSort === 'name_desc') return b.title.localeCompare(a.title);
+      if (currentSort === 'type') return a.typeLabel.localeCompare(b.typeLabel);
+      return 0;
+    });
+  }
+
+  function renderItems() {
+    if (!appsGrid) return;
+    appsGrid.innerHTML = '';
+
+    const items = sortItems(getFilteredItems());
+
+    if (items.length === 0) {
+      appsGrid.style.display = 'none';
+      if (emptyState) emptyState.style.display = 'flex';
+      return;
+    }
+
+    if (emptyState) emptyState.style.display = 'none';
+    appsGrid.style.display = 'grid';
+
+    const fragment = document.createDocumentFragment();
+
+    items.forEach(item => {
+      const card = createItemCard(item);
+      fragment.appendChild(card);
+    });
+
+    appsGrid.appendChild(fragment);
+  }
+
+  function getCardIconSvg(type) {
+    if (type === 'word') {
+      return `<i class="fa-solid fa-file-word"></i>`;
+    }
+    if (type === 'ppt') {
+      return `<i class="fa-solid fa-file-powerpoint"></i>`;
+    }
+    if (type === 'excel') {
+      return `<i class="fa-solid fa-file-excel"></i>`;
+    }
+    if (type === 'published') {
+      return `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      `;
+    }
+    // Default project / code
+    return `
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="16 18 22 12 16 6"></polyline>
+        <polyline points="8 6 2 12 8 18"></polyline>
+      </svg>
+    `;
+  }
+
+  function createItemCard(item) {
+    const card = document.createElement('article');
+    card.className = 'apps-card';
+    card.tabIndex = 0;
     card.setAttribute('role', 'button');
-    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', `Abrir ${item.title}`);
 
-    const title = getAppTitle(app);
-    const description = getAppDescription(app);
-    const status = getAppStatus(app);
-    const url = getAppUrl(app);
-    const isFav = favorites.has(title);
-
-    const dateField = app.updatedAt || app.createdAt || app.fecha;
-    const formattedDate = formatDate(dateField);
-
-    // Obtener emoji o usar genérico
-    const emoji = app.emoji || app.icon || '📱';
+    const iconHtml = getCardIconSvg(item.type);
+    const dateFormatted = formatDate(item.date);
 
     card.innerHTML = `
-      <div class="card-header">
-        <div class="card-icon">${emoji}</div>
-        <div class="card-title-section">
-          <h3 class="card-title" title="${title}">${title}</h3>
-          <span class="card-status">Pública</span>
+      <div class="apps-card-header">
+        <div class="apps-card-icon-title">
+          <div class="apps-card-icon type-${item.type}">
+            ${iconHtml}
+          </div>
+          <div class="apps-card-title-text">
+            <h3 title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</h3>
+            <span class="apps-card-type-tag">${escapeHtml(item.typeLabel)}</span>
+          </div>
         </div>
-      </div>
-      <p class="card-description">${description || 'Sin descripción'}</p>
-      <div class="card-footer">
-        <span class="card-date">${formattedDate}</span>
-        <button class="card-fav-btn" aria-label="Añadir a favoritos">
-          ${isFav ? '★' : '☆'}
+        <button class="apps-card-menu-btn" title="Detalles" aria-label="Ver detalles">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="1"/>
+            <circle cx="19" cy="12" r="1"/>
+            <circle cx="5" cy="12" r="1"/>
+          </svg>
         </button>
+      </div>
+      <p class="apps-card-description">${escapeHtml(item.description)}</p>
+      <div class="apps-card-footer">
+        <span>${dateFormatted}</span>
+        <div class="apps-card-actions">
+          <button class="apps-card-btn apps-card-btn-open" title="Abrir">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            <span>Abrir</span>
+          </button>
+          <button class="apps-card-btn apps-card-btn-delete" title="Eliminar" aria-label="Eliminar">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </svg>
+          </button>
+        </div>
       </div>
     `;
 
     // Event listeners
-    card.addEventListener('click', (e) => {
-      if (e.target.classList.contains('card-fav-btn')) {
-        e.stopPropagation();
-        toggleFavorite(app, card);
-      } else {
-        openPanel(app);
-      }
+    const openBtn = card.querySelector('.apps-card-btn-open');
+    const deleteBtn = card.querySelector('.apps-card-btn-delete');
+    const menuBtn = card.querySelector('.apps-card-menu-btn');
+
+    openBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      handleOpenItem(item);
+    });
+
+    deleteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      handleDeleteItem(item);
+    });
+
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openModal(item);
+    });
+
+    card.addEventListener('click', () => {
+      openModal(item);
     });
 
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openPanel(app);
+        openModal(item);
       }
     });
 
     return card;
   }
 
-  // Abrir panel de detalles
-  function openPanel(app) {
-    const title = getAppTitle(app);
-    const description = getAppDescription(app);
-    const status = getAppStatus(app);
-    const url = getAppUrl(app);
-    const emoji = app.emoji || app.icon || '📱';
-    const tags = getAppTags(app);
-    const dateField = app.updatedAt || app.createdAt || app.fecha;
-    const formattedDate = formatDate(dateField);
-
-    document.getElementById('panelIcon').textContent = emoji;
-    document.getElementById('panelTitle').textContent = title;
-    document.getElementById('panelDescription').textContent = description || 'Sin descripción';
-    document.getElementById('panelStatus').textContent = status;
-    document.getElementById('panelDate').textContent = formattedDate;
-
-    const visitBtn = document.getElementById('panelVisit');
-    visitBtn.href = url;
-    if (url === '#') {
-      visitBtn.style.pointerEvents = 'none';
-      visitBtn.style.opacity = '0.5';
-    } else {
-      visitBtn.style.pointerEvents = 'auto';
-      visitBtn.style.opacity = '1';
-    }
-
-    // Botón de favoritos
-    const favBtn = document.getElementById('panelFav');
-    const isFav = favorites.has(title);
-    document.getElementById('favIcon').textContent = isFav ? '★' : '☆';
-    favBtn.onclick = () => toggleFavorite(app);
-
-    // Tags
-    const tagsContainer = document.getElementById('panelTags');
-    tagsContainer.innerHTML = '';
-    tags.forEach(tag => {
-      const tagEl = document.createElement('span');
-      tagEl.className = 'tag';
-      tagEl.textContent = tag;
-      tagsContainer.appendChild(tagEl);
-    });
-
-    appPanel.setAttribute('aria-hidden', 'false');
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str
+      .toString()
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
   }
 
-  // Cerrar panel
-  function closePanel() {
-    appPanel.setAttribute('aria-hidden', 'true');
-  }
+  // ==================== ITEM ACTIONS ====================
+  async function handleOpenItem(item) {
+    if (!item) return;
 
-  // Toggle favorito
-  function toggleFavorite(app, cardElement = null) {
-    const title = getAppTitle(app);
-    if (favorites.has(title)) {
-      favorites.delete(title);
-    } else {
-      favorites.add(title);
-    }
-    saveFavorites();
+    if (item.category === 'docs') {
+      // Download or open generator
+      if (item.raw && item.raw.data && window.DevCenterXDocGenerator) {
+        try {
+          const generator = window.DevCenterXDocGenerator;
+          const typeKey = generator.normalizeDocType ? generator.normalizeDocType(item.type) : item.type;
+          let blob;
+          let ext = 'docx';
 
-    // Actualizar visual
-    if (cardElement) {
-      const favBtn = cardElement.querySelector('.card-fav-btn');
-      favBtn.textContent = favorites.has(title) ? '★' : '☆';
-    }
+          if (typeKey === 'ppt' || typeKey === 'powerpoint') {
+            blob = await generator.generatePptxBlob(item.raw.data);
+            ext = 'pptx';
+          } else if (typeKey === 'excel') {
+            blob = await generator.generateExcelBlob(item.raw.data);
+            ext = 'xlsx';
+          } else {
+            blob = await generator.generateWordBlob(item.raw.data);
+            ext = 'docx';
+          }
 
-    const panelFavIcon = document.getElementById('favIcon');
-    if (panelFavIcon) {
-      panelFavIcon.textContent = favorites.has(title) ? '★' : '☆';
-    }
-  }
-
-  // Actualizar grid
-  function updateGrid(projects) {
-    appsGrid.innerHTML = '';
-    
-    if (projects.length === 0) {
-      emptyState.style.display = 'block';
+          generator.downloadBlob(blob, `${item.title}.${ext}`);
+          return;
+        } catch (err) {
+          console.warn('Error descargando documento:', err);
+        }
+      }
+      window.location.href = '/docs/';
       return;
     }
 
-    emptyState.style.display = 'none';
-    projects.forEach((app, index) => {
-      const card = createAppCard(app);
-      card.style.animationDelay = `${index * 0.05}s`;
-      appsGrid.appendChild(card);
-    });
-  }
-
-  // Filtrar por búsqueda
-  function filterApps() {
-    const query = searchBox.value.toLowerCase().trim();
-    
-    if (!query) {
-      filteredProjects = [...allProjects];
-    } else {
-      filteredProjects = allProjects.filter(app => {
-        const title = getAppTitle(app).toLowerCase();
-        const desc = getAppDescription(app).toLowerCase();
-        const tags = getAppTags(app).join(' ').toLowerCase();
-        
-        return title.includes(query) || desc.includes(query) || tags.includes(query);
-      });
+    if (item.url && item.url !== '#') {
+      window.location.href = item.url;
+      return;
     }
 
-    updateGrid(filteredProjects);
+    window.location.href = `/Programar/?pid=${encodeURIComponent(item.id)}`;
   }
 
-  // Event listeners
-  searchBox.addEventListener('input', filterApps);
-  panelOverlay.addEventListener('click', closePanel);
-  panelClose.addEventListener('click', closePanel);
-  appPanel.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closePanel();
+  async function handleDeleteItem(item) {
+    if (!item) return;
+    const confirmed = confirm(`¿Estás seguro de que deseas eliminar "${item.title}"?`);
+    if (!confirmed) return;
+
+    try {
+      if (item.category === 'docs') {
+        const stored = JSON.parse(localStorage.getItem('devcenter_generated_docs') || '[]');
+        const updated = stored.filter(d => d.id !== item.id);
+        localStorage.setItem('devcenter_generated_docs', JSON.stringify(updated));
+      } else if (item.category === 'project') {
+        const stored = JSON.parse(localStorage.getItem('userProjects') || '[]');
+        const updated = stored.filter(p => (p.id || p.numeroProyecto) !== item.id);
+        localStorage.setItem('userProjects', JSON.stringify(updated));
+
+        // Delete from Firestore if available
+        const uid = localStorage.getItem('devcenter_user_id');
+        if (uid && window.__DEVCENTER_FIRESTORE) {
+          try {
+            const firestoreMod = await import('https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js');
+            const { doc, setDoc } = firestoreMod;
+            await setDoc(doc(window.__DEVCENTER_FIRESTORE, 'proyectos', uid), { proyectos: updated });
+          } catch (e) {
+            console.warn('No se pudo sincronizar borrado en Firestore:', e);
+          }
+        }
+      } else if (item.category === 'published') {
+        const stored = JSON.parse(localStorage.getItem('devcenter_published_apps') || '[]');
+        const updated = stored.filter(p => p.id !== item.id);
+        localStorage.setItem('devcenter_published_apps', JSON.stringify(updated));
+      }
+
+      // Remove from memory and re-render
+      allItems = allItems.filter(i => i.id !== item.id);
+      updateCounters();
+      renderItems();
+      closeModal();
+    } catch (err) {
+      console.error('Error al eliminar elemento:', err);
+      alert('Hubo un error al eliminar el elemento.');
+    }
+  }
+
+  // ==================== MODAL LOGIC ====================
+  function openModal(item) {
+    selectedItem = item;
+    if (!itemDetailModal) return;
+
+    modalTitle.textContent = item.title;
+    modalTypeBadge.textContent = item.typeLabel;
+    modalDate.textContent = formatDate(item.date);
+    modalId.textContent = item.id;
+    modalDescription.textContent = item.description || 'Sin descripción disponible.';
+
+    modalIconWrapper.innerHTML = getCardIconSvg(item.type);
+
+    if (item.category === 'docs') {
+      modalActionOpenText.textContent = 'Abrir en Docs';
+      modalActionDownload.style.display = 'inline-flex';
+    } else {
+      modalActionOpenText.textContent = item.category === 'published' ? 'Ver en Vivo' : 'Editar Código';
+      modalActionDownload.style.display = 'none';
+    }
+
+    modalActionOpen.onclick = () => handleOpenItem(item);
+    modalActionDownload.onclick = () => handleOpenItem(item);
+    modalActionDelete.onclick = () => handleDeleteItem(item);
+
+    itemDetailModal.style.display = 'flex';
+  }
+
+  function closeModal() {
+    if (itemDetailModal) itemDetailModal.style.display = 'none';
+    selectedItem = null;
+  }
+
+  // Storage listener for realtime sync across tabs
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'userProjects' || e.key === 'devcenter_generated_docs' || e.key === 'devcenter_published_apps') {
+      initData();
+    }
   });
 
-  // Inicializar
-  async function init() {
-    loadFavorites();
-    
-    const success = await loadAppsData();
-    loadingState.style.display = 'none';
-
-    if (success && allProjects.length > 0) {
-      filteredProjects = [...allProjects];
-      updateGrid(filteredProjects);
-    } else if (!success) {
-      emptyState.innerHTML = `
-        <div class="empty-icon">⚠️</div>
-        <h2>Error cargando apps</h2>
-        <p>Intenta recargar la página</p>
-      `;
-      emptyState.style.display = 'block';
-    } else {
-      emptyState.style.display = 'block';
-    }
-  }
-
-  init();
 })();

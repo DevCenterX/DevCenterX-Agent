@@ -1,4 +1,4 @@
-﻿// ==================== MENU & NAVIGATION ====================
+// ==================== MENU & NAVIGATION ====================
 // Funciones del menú home y navegación principal
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -490,50 +490,72 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderRecentApps();
 
-  // Cargar nombre de usuario desde Firestore y actualizar greeting
+  // Cargar nombre de usuario desde Firestore con caché para alto tráfico
   async function loadUserAndUpdateGreeting() {
     try {
       const isLoggedIn = localStorage.getItem('devcenter_isLoggedIn');
       const uid = localStorage.getItem('devcenter_user_id');
       
       if (isLoggedIn !== 'true' || !uid) {
-        console.log('⚠️ No hay sesión activa');
         return;
       }
 
-      // Import Firebase modules
-      const appMod = await import('https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js');
-      const authMod = await import('https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js');
-      const firestoreMod = await import('https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js');
-      const { initializeApp } = appMod;
-      const { getAuth, setPersistence, browserLocalPersistence } = authMod;
-      const { getFirestore, doc, getDoc } = firestoreMod;
-
-      const firebaseConfig = {
-        apiKey: "AIzaSyCsgsrFZ_nTMrtK69f6815I0Hcc1kTASHY",
-        authDomain: "devcenter-agent-48c86.firebaseapp.com",
-        projectId: "devcenter-agent-48c86",
-        storageBucket: "devcenter-agent-48c86.firebasestorage.app",
-        messagingSenderId: "911929994293",
-        appId: "1:911929994293:web:1d08f68b4c507ee162557c",
-        measurementId: "G-S5GTYBRVK8"
-      };
-
-      // Initialize app
-      if (!window.__DEVCENTER_FIREBASE_APP) {
-        window.__DEVCENTER_FIREBASE_APP = initializeApp(firebaseConfig);
-        window.__DEVCENTER_FIRESTORE = getFirestore(window.__DEVCENTER_FIREBASE_APP);
-        window.__DEVCENTER_AUTH = getAuth(window.__DEVCENTER_FIREBASE_APP);
-        // Set persistence to local to validate session
-        await setPersistence(window.__DEVCENTER_AUTH, browserLocalPersistence);
+      // Check fast cache (60s validity)
+      const cachedProfileRaw = sessionStorage.getItem('devcenter_cached_profile');
+      let userData = null;
+      if (cachedProfileRaw) {
+        try {
+          const cached = JSON.parse(cachedProfileRaw);
+          if (cached && cached.uid === uid && (Date.now() - cached.timestamp < 60000)) {
+            userData = cached.data;
+          }
+        } catch (e) {}
       }
 
-      const db = window.__DEVCENTER_FIRESTORE;
-      const userRef = doc(db, 'users', uid);
-      const snap = await getDoc(userRef);
+      if (!userData) {
+        // Import Firebase modules dynamically
+        const appMod = await import('https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js');
+        const authMod = await import('https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js');
+        const firestoreMod = await import('https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js');
+        const { initializeApp } = appMod;
+        const { getAuth, setPersistence, browserLocalPersistence } = authMod;
+        const { getFirestore, doc, getDoc } = firestoreMod;
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyCsgsrFZ_nTMrtK69f6815I0Hcc1kTASHY",
+          authDomain: "devcenter-agent-48c86.firebaseapp.com",
+          projectId: "devcenter-agent-48c86",
+          storageBucket: "devcenter-agent-48c86.firebasestorage.app",
+          messagingSenderId: "911929994293",
+          appId: "1:911929994293:web:1d08f68b4c507ee162557c",
+          measurementId: "G-S5GTYBRVK8"
+        };
+
+        // Initialize app singleton
+        if (!window.__DEVCENTER_FIREBASE_APP) {
+          window.__DEVCENTER_FIREBASE_APP = initializeApp(firebaseConfig);
+          window.__DEVCENTER_FIRESTORE = getFirestore(window.__DEVCENTER_FIREBASE_APP);
+          window.__DEVCENTER_AUTH = getAuth(window.__DEVCENTER_FIREBASE_APP);
+          await setPersistence(window.__DEVCENTER_AUTH, browserLocalPersistence);
+        }
+
+        const db = window.__DEVCENTER_FIRESTORE;
+        const userRef = doc(db, 'users', uid);
+        const snap = await getDoc(userRef);
+        
+        if (snap.exists()) {
+          userData = snap.data();
+          try {
+            sessionStorage.setItem('devcenter_cached_profile', JSON.stringify({
+              uid,
+              timestamp: Date.now(),
+              data: userData
+            }));
+          } catch (e) {}
+        }
+      }
       
-      if (!snap.exists()) {
-        console.warn('❌ Usuario no encontrado en Firestore');
+      if (!userData) {
         return;
       }
       
@@ -789,12 +811,48 @@ document.addEventListener('DOMContentLoaded', () => {
 
   console.log('✅ Chat controls ready');
 
-  // Función para mostrar notificaciones personalizadas
-  function showNotification(message, icon = '⚠️') {
+  // Función para mostrar notificaciones personalizadas con iconos SVG vectoriales
+  function showNotification(message, type = 'warning') {
+    const existing = document.querySelector('.custom-notification');
+    if (existing) existing.remove();
+
     const notification = document.createElement('div');
-    notification.className = 'custom-notification';
+    notification.className = `custom-notification notification-${type}`;
+
+    let iconSvg = `
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+    `;
+
+    if (type === 'success') {
+      iconSvg = `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      `;
+    } else if (type === 'error') {
+      iconSvg = `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="15" y1="9" x2="9" y2="15"/>
+          <line x1="9" y1="9" x2="15" y2="15"/>
+        </svg>
+      `;
+    } else if (type === 'info') {
+      iconSvg = `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+      `;
+    }
+
     notification.innerHTML = `
-      <div class="notification-icon">${icon}</div>
+      <div class="notification-icon">${iconSvg}</div>
       <p>${message}</p>
     `;
     document.body.appendChild(notification);
@@ -806,36 +864,50 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
       notification.classList.remove('show');
       setTimeout(() => {
-        document.body.removeChild(notification);
+        if (notification.parentNode) notification.parentNode.removeChild(notification);
       }, 300);
-    }, 3000);
+    }, 3200);
   }
 
   // Estilos para la notificación (inyectados en el head)
   const notificationStyles = `
     .custom-notification {
       position: fixed;
-      top: 20px;
-      right: 20px;
-      background-color: #333;
-      color: white;
-      padding: 15px 20px;
-      border-radius: 8px;
+      top: 24px;
+      right: 24px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      padding: 14px 20px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
-      gap: 15px;
-      z-index: 10000;
+      gap: 14px;
+      z-index: 100000;
       opacity: 0;
-      transform: translateY(-20px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transform: translateY(-20px) scale(0.96);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(12px);
+      font-size: 13.5px;
+      font-weight: 500;
+      max-width: 400px;
+    }
+    body.light-theme .custom-notification {
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: #0f172a;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     }
     .custom-notification.show {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
     .notification-icon {
-      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
   `;
   const styleSheet = document.createElement("style");
@@ -853,18 +925,9 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    console.log('📤 Sending message:', message.substring(0, 50) + '...');
-    console.log('🎯 Modo actual:', selectedMode);
-
     // Guardar el mensaje en localStorage
     localStorage.setItem('devcenter_first_message', message);
-    
-    // Limpiar el input
     searchBox.value = '';
-
-    // Mostrar notificación de que se inició el chat
-    console.log('✅ Chat iniciado con mensaje: ' + message);
-    alert('Chat iniciado. Redirigiendo a la interfaz de chat...');
     window.location.href = 'chat/';
   };
 

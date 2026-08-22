@@ -56,7 +56,7 @@ El JSON debe tener exactamente esta estructura:
   "appName": "nombre corto y creativo para la app (máx 20 caracteres)"
 }
 Reglas:
-- Usa emojis, colores vibrantes y gradientes en el CSS
+- Usa diseño moderno, tipografía estética, colores vibrantes y gradientes en el CSS (sin emojis en la interfaz)
 - El HTML no debe incluir <html>, <head> ni <body>
 - El CSS debe ser completo e independiente (sin imports externos)
 - El JS debe ser funcional y no depender de librerías externas salvo las que cargues vía CDN en el HTML

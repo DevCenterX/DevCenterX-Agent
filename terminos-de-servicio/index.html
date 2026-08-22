@@ -3,107 +3,461 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Términos de Servicio - DevCenterX</title>
+  <title>Términos de Servicio | DevCenterX</title>
+  <meta name="description" content="Términos y condiciones de uso de la plataforma DevCenterX y sus servicios asociados.">
   <link rel="shortcut icon" href="../Images/Agent.webp" type="image/x-icon">
   <link rel="stylesheet" href="style.css">
   <script>
     (function(){
-      try{
-        const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)');
-        const applyTheme = (isLight) => {
-          const root = document.documentElement;
-          if (isLight) { root.classList.add('light-theme'); root.classList.remove('dark-theme'); }
-          else { root.classList.remove('light-theme'); root.classList.add('dark-theme'); }
-        };
-        if (mq) { applyTheme(mq.matches); if (mq.addEventListener) mq.addEventListener('change', e => applyTheme(e.matches)); }
-      } catch (err) { console.error('theme detect error', err); }
+      try {
+        var theme = localStorage.getItem('devcenter_theme');
+        if (theme === 'light') {
+          document.documentElement.classList.add('light-theme');
+          document.body && document.body.classList.add('light-theme');
+        } else {
+          document.documentElement.classList.add('dark-theme');
+          document.body && document.body.classList.add('dark-theme');
+        }
+      } catch (err) {}
     })();
   </script>
 </head>
 <body>
-  <div class="legal-page">
-    <div class="legal-container">
-      <a href="/" class="legal-back">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <!-- Top Navigation Bar -->
+  <header class="legal-navbar">
+    <a href="../" class="legal-nav-brand">
+      <div class="legal-nav-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 1v6m0 6v6m10-11h-6m-6 0H1m18.36 7.36l-4.24-4.24m-6 0L4.64 19.36m14.72 0l-4.24-4.24m-6 0L4.64 4.64"/>
+        </svg>
+      </div>
+      <div class="legal-nav-title-group">
+        <h1>DevCenterX</h1>
+        <span>Legal &amp; Compliance</span>
+      </div>
+    </a>
+
+    <div class="legal-nav-actions">
+      <button class="legal-nav-btn theme-toggle-btn" id="themeToggleBtn" title="Cambiar tema">
+        <svg id="themeIconDark" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg id="themeIconLight" style="display: none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <button class="legal-nav-btn" id="printDocBtn" title="Imprimir o guardar PDF">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 6 2 18 2 18 9"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>
+        <span>Imprimir</span>
+      </button>
+      <button class="legal-nav-btn" id="copyLinkBtn" title="Copiar enlace">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span>Compartir</span>
+      </button>
+      <a href="../" class="legal-nav-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="19" y1="12" x2="5" y2="12"/>
           <polyline points="12 19 5 12 12 5"/>
         </svg>
-        Volver
+        <span>Volver a Inicio</span>
       </a>
+    </div>
+  </header>
 
-      <h1 class="legal-title">Términos de Servicio</h1>
-      <div class="update-banner">
-        <span>🚀 Actualización Importante: Nueva sección sobre términos del bot de WhatsApp agregada.</span>
+  <!-- Main Content Wrapper -->
+  <main class="legal-main-wrapper">
+    <!-- Hero Banner -->
+    <div class="legal-hero">
+      <div class="legal-badge-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>Documento Oficial — Vigente 2026</span>
       </div>
-      <p class="legal-updated">Última actualización: 7 de marzo de 2026</p>
-
-      <section class="legal-section">
-        <h2>1. Aceptación de Términos</h2>
-        <p>Al acceder y utilizar DevCenterX, aceptas estos Términos de Servicio en su totalidad. Si no estás de acuerdo con alguno de estos términos, te rogamos que no utilices nuestros servicios.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>2. Descripción del Servicio</h2>
-        <p>DevCenterX es una plataforma de desarrollo y gestión de aplicaciones. Proporcionamos herramientas y servicios para ayudarte a crear, publicar y mantener aplicaciones web y móviles.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>3. Uso Permitido</h2>
-        <p>Te comprometemos a utilizar DevCenterX solo para fines legales y de conformidad con todas las leyes aplicables. No debes:</p>
-        <ul>
-          <li>Usar el servicio para actividades ilegales o fraudulentas</li>
-          <li>Infringir derechos de propiedad intelectual de terceros</li>
-          <li>Acceder no autorizadamente a sistemas o datos</li>
-          <li>Interferir con el funcionamiento del servicio</li>
-          <li>Distribuir malware o código malicioso</li>
-        </ul>
-      </section>
-
-      <section class="legal-section">
-        <h2>4. Cuenta de Usuario</h2>
-        <p>Eres responsable de mantener la confidencialidad de tus credenciales de acceso. Acepta que eres responsable de toda actividad realizada bajo tu cuenta. Debes notificarnos inmediatamente de cualquier uso no autorizado de tu cuenta.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>5. Contenido del Usuario</h2>
-        <p>Retienes todos los derechos sobre el contenido que cargues en DevCenterX. Al subir contenido, nos otorgas una licencia para utilizarlo con el fin de proporcionar y mejorar nuestros servicios.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>6. Limitación de Responsabilidad</h2>
-        <p>DevCenterX se proporciona "tal cual" sin garantías de ningún tipo. No somos responsables por daños indirectos, incidentales, especiales o consecuentes derivados del uso de nuestro servicio.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>7. Cambios en los Términos</h2>
-        <p>Nos reservamos el derecho de modificar estos términos en cualquier momento. Los cambios entrarán en vigencia inmediatamente después de la publicación. Tu uso continuado del servicio implica aceptación de los términos revisados.</p>
-      </section>
-
-      <section class="legal-section whatsapp-section">
-        <h2>8. Términos del Bot de WhatsApp</h2>
-        <p>El bot de WhatsApp (+1 555 184 4455) es una herramienta de asistencia proporcionada por DevCenterX. Al utilizar el bot, aceptas que:</p>
-        <ul>
-          <li>Las interacciones se limitan a consultas de soporte y asistencia técnica.</li>
-          <li>No utilizarás el bot para enviar spam, contenido ofensivo o solicitudes ilegales.</li>
-          <li>DevCenterX no garantiza respuestas inmediatas, pero nos esforzamos por responder en un plazo razonable.</li>
-          <li>El uso del bot está sujeto a la misma limitación de responsabilidad que el resto de nuestros servicios.</li>
-        </ul>
-        <p>Si violas estos términos, podemos suspender o bloquear tu acceso al bot. Para soporte, contáctanos a través del bot o por correo electrónico.</p>
-      </section>
-
-      <section class="legal-section">
-        <h2>9. Contacto</h2>
-        <p>Si tienes preguntas sobre estos Términos de Servicio, contáctanos en <a href="mailto:justininventor.dev@gmail.com">justininventor.dev@gmail.com</a> o a través de nuestro bot de WhatsApp al +1 555 184 4455.</p>
-      </section>
+      <h1>Términos de Servicio</h1>
+      <p>Regulan el acceso, uso de la plataforma DevCenterX, creación de aplicaciones con IA, despliegues y servicios de mensajería automatizada.</p>
     </div>
 
-    <!-- Floating Chat Button -->
-    <a href="https://wa.me/15551844455" class="chat-button" target="_blank" aria-label="Chatear con el bot de WhatsApp">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+    <!-- Update notice banner (NO emojis) -->
+    <div class="legal-update-card">
+      <div class="legal-update-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <div class="legal-update-content">
+        <h4>Última actualización: 7 de marzo de 2026</h4>
+        <p>Se integraron cláusulas específicas para el servicio del asistente inteligente vía WhatsApp (+1 555 184 4455), límites de consumo de IA y políticas de despliegue en Vercel.</p>
+      </div>
+    </div>
+
+    <!-- Search in terms -->
+    <div class="legal-search-container">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
-      <span>Chatear</span>
-    </a>
+      <input type="text" id="termsSearch" class="legal-search-input" placeholder="Buscar en los términos (ej: cuenta, bot, código, responsabilidad)...">
+    </div>
+
+    <!-- Grid: TOC Sidebar + Clauses Content -->
+    <div class="legal-grid-layout">
+      <!-- Table of contents sticky sidebar -->
+      <aside class="legal-toc-sidebar">
+        <div class="toc-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6"/>
+            <line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/>
+            <line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          <span>Índice de Contenido</span>
+        </div>
+        <ul class="toc-nav-list" id="tocList">
+          <li><a href="#sec-1" class="toc-link active"><span class="toc-num">01.</span> Aceptación de Términos</a></li>
+          <li><a href="#sec-2" class="toc-link"><span class="toc-num">02.</span> Descripción del Servicio</a></li>
+          <li><a href="#sec-3" class="toc-link"><span class="toc-num">03.</span> Uso Permitido y Restricciones</a></li>
+          <li><a href="#sec-4" class="toc-link"><span class="toc-num">04.</span> Cuentas y Credenciales</a></li>
+          <li><a href="#sec-5" class="toc-link"><span class="toc-num">05.</span> Propiedad Intelectual y Código</a></li>
+          <li><a href="#sec-6" class="toc-link"><span class="toc-num">06.</span> Planes y Límites de Consumo</a></li>
+          <li><a href="#sec-7" class="toc-link"><span class="toc-num">07.</span> Limitación de Responsabilidad</a></li>
+          <li><a href="#sec-8" class="toc-link"><span class="toc-num">08.</span> Asistente y Bot de WhatsApp</a></li>
+          <li><a href="#sec-9" class="toc-link"><span class="toc-num">09.</span> Modificaciones y Vigencia</a></li>
+          <li><a href="#sec-10" class="toc-link"><span class="toc-num">10.</span> Canales de Contacto</a></li>
+        </ul>
+
+        <!-- WhatsApp Support Mini Card -->
+        <div class="whatsapp-support-card">
+          <div class="whatsapp-support-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+            </svg>
+            <span>Asistencia WhatsApp</span>
+          </div>
+          <p>Consulta sobre términos o soporte técnico con nuestro bot verificado.</p>
+          <a href="https://wa.me/15551844455" target="_blank" rel="noopener" class="whatsapp-btn">
+            <span>Iniciar Consulta</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Clauses Area -->
+      <div class="legal-content-area" id="clausesContainer">
+        <!-- Section 1 -->
+        <article class="legal-section-card" id="sec-1">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <h2>1. Aceptación de Términos</h2>
+          </div>
+          <p>Al acceder, navegar, registrarte o utilizar cualquier servicio proporcionado por <strong>DevCenterX</strong> (incluyendo el generador de código, el generador de documentos y el asistente de WhatsApp), aceptas quedar legalmente vinculado por los presentes Términos de Servicio y por nuestra <a href="../politica-de-privacidad/">Política de Privacidad</a>.</p>
+          <p>Si no estás de acuerdo con alguna de las disposiciones aquí establecidas, debes abstenerte de utilizar la plataforma y los servicios relacionados.</p>
+        </article>
+
+        <!-- Section 2 -->
+        <article class="legal-section-card" id="sec-2">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                <polyline points="2 17 12 22 22 17"/>
+                <polyline points="2 12 12 17 22 12"/>
+              </svg>
+            </div>
+            <h2>2. Descripción del Servicio</h2>
+          </div>
+          <p>DevCenterX es un ecosistema avanzado de desarrollo asistido por Inteligencia Artificial que permite:</p>
+          <ul>
+            <li>Generar, previsualizar y editar código fuente frontend (HTML5, CSS3, JavaScript).</li>
+            <li>Generar automáticamente documentos ejecutivos (Word .docx, PowerPoint .pptx, Excel .xlsx).</li>
+            <li>Publicar aplicaciones estáticas directamente en la infraestructura en la nube (Vercel).</li>
+            <li>Interaccionar con agentes inteligentes para soporte, programación y resolución de dudas técnicas.</li>
+          </ul>
+        </article>
+
+        <!-- Section 3 -->
+        <article class="legal-section-card" id="sec-3">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <h2>3. Uso Permitido y Restricciones</h2>
+          </div>
+          <p>Te comprometes a utilizar DevCenterX exclusivamente para fines lícitos y profesionales. Queda terminantemente prohibido:</p>
+          <ul>
+            <li>Generar código malicioso, exploits, scripts de phishing, malware o contenido diseñado para vulnerar sistemas de terceros.</li>
+            <li>Intentar realizar ataques de denegación de servicio (DoS/DDoS), scraping masivo no autorizado o evasión de límites de consumo.</li>
+            <li>Utilizar los modelos de IA para generar contenido que viole derechos humanos, leyes internacionales de derechos de autor o privacidad.</li>
+            <li>Revender el acceso no autorizado a las API internas o claves de servicio de DevCenterX.</li>
+          </ul>
+          <div class="legal-callout">
+            <strong>Importante:</strong> Cualquier incumplimiento de estas normas facultará a DevCenterX para suspender de forma inmediata e indefinida la cuenta infractora.
+          </div>
+        </article>
+
+        <!-- Section 4 -->
+        <article class="legal-section-card" id="sec-4">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <h2>4. Cuentas de Usuario y Seguridad</h2>
+          </div>
+          <p>Para acceder a funciones completas como guardado en la nube y despliegues, es necesario iniciar sesión mediante autenticación segura. Eres el único responsable de salvaguardar tus credenciales y de toda actividad realizada desde tu perfil.</p>
+          <p>Si detectas cualquier brecha de seguridad o acceso no autorizado, debes notificar de inmediato al equipo de DevCenterX.</p>
+        </article>
+
+        <!-- Section 5 -->
+        <article class="legal-section-card" id="sec-5">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+            <h2>5. Propiedad Intelectual y Derechos sobre el Código</h2>
+          </div>
+          <p><strong>Código y Archivos del Usuario:</strong> Conservas la plena titularidad y derechos sobre los prompts, proyectos, código fuente y documentos que crees en DevCenterX.</p>
+          <p><strong>Plataforma y Marcas:</strong> La arquitectura, diseño, marca, logotipos, interfaz gráfica y código del motor de DevCenterX son propiedad exclusiva de DevCenterX y sus desarrolladores.</p>
+        </article>
+
+        <!-- Section 6 -->
+        <article class="legal-section-card" id="sec-6">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M16 8l-8 8"/>
+                <path d="M8 8l8 8"/>
+              </svg>
+            </div>
+            <h2>6. Planes y Límites de Consumo</h2>
+          </div>
+          <p>DevCenterX opera bajo cuotas de uso según el nivel de suscripción del usuario (Plan Inicial, Premium y Pro). Estas cuotas incluyen límites de proyectos simultáneos, peticiones a modelos generativos y cuotas de despliegue.</p>
+          <p>DevCenterX se reserva el derecho de ajustar razonablemente las cuotas para garantizar la estabilidad y alta disponibilidad de la infraestructura para todos los usuarios.</p>
+        </article>
+
+        <!-- Section 7 -->
+        <article class="legal-section-card" id="sec-7">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <h2>7. Limitación de Responsabilidad</h2>
+          </div>
+          <p>DevCenterX se ofrece bajo la modalidad "tal cual" (as is) y "según disponibilidad". Dado que el código y documentos son producidos mediante modelos de Inteligencia Artificial estocásticos, el usuario debe revisar y validar la idoneidad del código antes de desplegarlo en entornos de producción críticos.</p>
+          <p>DevCenterX no será responsable por pérdidas económicas, interrupciones de negocio o daños indirectos derivados del uso o imposibilidad de uso del servicio.</p>
+        </article>
+
+        <!-- Section 8 -->
+        <article class="legal-section-card" id="sec-8">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+              </svg>
+            </div>
+            <h2>8. Términos del Asistente y Bot de WhatsApp</h2>
+          </div>
+          <p>El bot de WhatsApp (+1 555 184 4455) es un canal complementario automatizado para asistencia técnica y resolución de consultas. Al interactuar con el bot:</p>
+          <ul>
+            <li>Aceptas que las respuestas son procesadas mediante modelos automatizados de IA.</li>
+            <li>Te comprometes a no enviar spam, material no solicitado ni contenido ofensivo o fraudulento.</li>
+            <li>Reconoces que el tiempo de respuesta puede variar según la demanda del servicio y disponibilidad de red.</li>
+          </ul>
+        </article>
+
+        <!-- Section 9 -->
+        <article class="legal-section-card" id="sec-9">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"/>
+                <polyline points="1 20 1 14 7 14"/>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+              </svg>
+            </div>
+            <h2>9. Modificaciones y Vigencia</h2>
+          </div>
+          <p>DevCenterX podrá actualizar estos Términos periódicamente para reflejar mejoras en la plataforma o cambios legislativos. Cualquier modificación sustancial se publicará en esta página indicando la fecha de última revisión.</p>
+        </article>
+
+        <!-- Section 10: Contact -->
+        <article class="legal-section-card" id="sec-10">
+          <div class="section-header">
+            <div class="section-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <h2>10. Canales de Contacto</h2>
+          </div>
+          <p>Para consultas legales, aclaraciones sobre estos términos o asistencia técnica, puedes contactar con nuestro equipo a través de los canales oficiales:</p>
+          
+          <div class="legal-contact-card">
+            <h3>¿Tienes dudas sobre los Términos?</h3>
+            <p>Nuestro equipo legal y de soporte técnico está disponible para atender cualquier requerimiento de forma directa.</p>
+            <div class="contact-channels">
+              <a href="mailto:justininventor.dev@gmail.com" class="contact-channel-btn channel-email">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <span>justininventor.dev@gmail.com</span>
+              </a>
+              <a href="https://wa.me/15551844455" target="_blank" rel="noopener" class="contact-channel-btn channel-whatsapp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                </svg>
+                <span>WhatsApp: +1 555 184 4455</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toastMessage" class="legal-toast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toastText">Enlace copiado al portapapeles</span>
   </div>
+
+  <script>
+    (function () {
+      // Theme Toggle
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIconDark = document.getElementById('themeIconDark');
+      const themeIconLight = document.getElementById('themeIconLight');
+
+      function updateThemeIcons(isLight) {
+        if (themeIconDark && themeIconLight) {
+          themeIconDark.style.display = isLight ? 'none' : 'block';
+          themeIconLight.style.display = isLight ? 'block' : 'none';
+        }
+      }
+
+      function applyTheme(isLight) {
+        if (isLight) {
+          document.documentElement.classList.add('light-theme');
+          document.body.classList.add('light-theme');
+          localStorage.setItem('devcenter_theme', 'light');
+        } else {
+          document.documentElement.classList.remove('light-theme');
+          document.body.classList.remove('light-theme');
+          localStorage.setItem('devcenter_theme', 'dark');
+        }
+        updateThemeIcons(isLight);
+      }
+
+      const initialTheme = localStorage.getItem('devcenter_theme') || 'dark';
+      applyTheme(initialTheme === 'light');
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const isCurrentLight = document.documentElement.classList.contains('light-theme');
+          applyTheme(!isCurrentLight);
+        });
+      }
+
+      // Print Button
+      const printBtn = document.getElementById('printDocBtn');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => window.print());
+      }
+
+      // Copy Link Button
+      const copyBtn = document.getElementById('copyLinkBtn');
+      const toast = document.getElementById('toastMessage');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(window.location.href).then(() => {
+            if (toast) {
+              toast.classList.add('show');
+              setTimeout(() => toast.classList.remove('show'), 2800);
+            }
+          });
+        });
+      }
+
+      // Search functionality
+      const searchInput = document.getElementById('termsSearch');
+      const cards = document.querySelectorAll('.legal-section-card');
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          const query = e.target.value.toLowerCase().trim();
+          cards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            if (!query || text.includes(query)) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      }
+
+      // ScrollSpy for Table of Contents
+      const tocLinks = document.querySelectorAll('.toc-link');
+      window.addEventListener('scroll', () => {
+        let current = '';
+        cards.forEach(card => {
+          const sectionTop = card.offsetTop - 120;
+          if (window.scrollY >= sectionTop) {
+            current = card.getAttribute('id');
+          }
+        });
+
+        tocLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
