@@ -559,7 +559,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       
-      const userData = snap.data();
+      userData = snap.data();
       const username = (userData.username && userData.username.trim().length > 0) 
         ? userData.username 
         : (userData.email && userData.email.trim().length > 0 ? userData.email : 'Usuario');
