@@ -4276,13 +4276,13 @@ function renderMarkdown(text) {
     html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (match, alt, rawUrl) => {
         const url = safeMarkdownUrl(rawUrl);
         return url
-            ? \`<img src="\${escapeMarkdownAttribute(url)}" alt="\${escapeMarkdownAttribute(alt)}" loading="lazy" referrerpolicy="no-referrer" style="max-width: 100%; height: auto;">\`
+            ? '<img src="' + escapeMarkdownAttribute(url) + '" alt="' + escapeMarkdownAttribute(alt) + '" loading="lazy" referrerpolicy="no-referrer" style="max-width: 100%; height: auto;">'
             : escapeHtml(alt);
     });
     html = html.replace(/\[([^\]]*)\]\(([^)]+)\)/g, (match, label, rawUrl) => {
         const url = safeMarkdownUrl(rawUrl);
         return url
-            ? \`<a href="\${escapeMarkdownAttribute(url)}" target="_blank" rel="noopener noreferrer nofollow">\${label}</a>\`
+            ? '<a href="' + escapeMarkdownAttribute(url) + '" target="_blank" rel="noopener noreferrer nofollow">' + label + '</a>'
             : label;
     });
 
@@ -4385,9 +4385,9 @@ function renderMarkdown(text) {
         try {
             const url = safeMarkdownUrl(atob(base64Url));
             return url
-                ? `<img src="${escapeMarkdownAttribute(url)}" alt="Imagen" loading="lazy" referrerpolicy="no-referrer" style="max-width: 100%; height: auto; border-radius: 8px; margin: 10px 0; display: block;">`
+                ? '<img src="' + escapeMarkdownAttribute(url) + '" alt="Imagen" loading="lazy" referrerpolicy="no-referrer" style="max-width: 100%; height: auto; border-radius: 8px; margin: 10px 0; display: block;">'
                 : '';
-        } catch (e) {
+        } catch {
             return '';
         }
     });
