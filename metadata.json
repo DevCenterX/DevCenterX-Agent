@@ -1,6 +1,6 @@
 {
-  "name": "PromptDJ",
-  "description": "Steer a continuous stream of music with text prompts",
+  "name": "DevCenterX Agent",
+  "description": "Plataforma web para crear, editar, publicar y gestionar aplicaciones con inteligencia artificial.",
   "requestFramePermissions": [],
   "prompt": ""
 }
