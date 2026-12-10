@@ -892,10 +892,14 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     }
 
-    notification.innerHTML = `
-      <div class="notification-icon">${iconSvg}</div>
-      <p>${message}</p>
-    `;
+    const iconContainer = document.createElement('div');
+    iconContainer.className = 'notification-icon';
+    iconContainer.innerHTML = iconSvg; // Fixed local SVG selected by notification type.
+
+    const messageElement = document.createElement('p');
+    messageElement.textContent = String(message ?? '');
+
+    notification.append(iconContainer, messageElement);
     document.body.appendChild(notification);
 
     setTimeout(() => {
