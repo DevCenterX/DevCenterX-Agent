@@ -41,6 +41,9 @@ test('trusted origins are exact and preview-scoped', () => {
   assert.equal(isAllowedOrigin('https://devcenterx.vercel.app.attacker.example'), false);
   assert.equal(isAllowedOrigin('https://devcenterx-agent-abc123.vercel.app.attacker.example'), false);
   assert.equal(isAllowedOrigin('http://devcenterx.com'), false);
+  assert.equal(isAllowedOrigin('http://localhost:5173', 'development'), true);
+  assert.equal(isAllowedOrigin('http://127.0.0.1:5173', 'development'), true);
+  assert.equal(isAllowedOrigin('http://localhost:5173', 'production'), false);
 });
 
 test('deployment names are stable and scoped to one Firebase UID', () => {
