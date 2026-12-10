@@ -1,101 +1,118 @@
-# DevCenterX
+# DevCenterX Agent
 
-Panel web completo para crear, editar, publicar y gestionar aplicaciones web con IA.
+Plataforma web para crear, programar, editar, documentar y publicar aplicaciones con asistencia de inteligencia artificial.
 
-## Descripción
+## Arquitectura actual
 
-DevCenterX es un dashboard de desarrollo diseñado como una plataforma de creación de aplicaciones con inteligencia artificial. Incluye un entorno de administración, páginas específicas para creación de apps, publicación, estadísticas, acceso y páginas legales.
+El proyecto mantiene una arquitectura multipágina basada en HTML, CSS y JavaScript, con endpoints serverless de Vercel y Firebase Authentication / Firestore para cuentas y persistencia.
 
-## Estructura principal del proyecto
+| Área | Ubicación |
+| --- | --- |
+| Landing pública | \`agent.html\`, \`agent.css\`, \`agent.js\` |
+| Dashboard | \`index.html\`, \`style.css\`, \`script.js\` |
+| Sistema visual compartido | \`styles/design-system.css\`, \`styles/module-polish.css\` |
+| Chat | \`chat/\` |
+| Editor full-stack | \`Programar/\` |
+| Creación de proyectos | \`Programar/crear-app/\` |
+| Apps y archivos | \`Apps/\` |
+| Publicaciones | \`Published-apps/\` |
+| Consumo y uso | \`Usage/\` |
+| Preferencias | \`Ajustes/\` |
+| Cuenta | \`account/\` |
+| Acceso y registro | \`login/\`, \`create/\` |
+| Documentación | \`docs/\` |
+| API de servidor | \`api/\` |
+| Seguridad y validadores de API | \`lib/api-security.js\` |
 
-- `index.html`: página principal del dashboard.
-- `style.css`: estilos globales del sitio.
-- `script.js`: lógica general de la plataforma, navegación, menú lateral, temas y control de sesión.
-- `agent.html`, `agent.js`, `agent.css`: pantalla de acceso / agente inicial.
-- `metadata.json`: metadatos del proyecto principal y configuración del prompt.
-- `package.json`: dependencias y scripts de desarrollo.
-- `vercel.json`: reglas de despliegue, encabezados y reescrituras para Vercel.
-- `tailwind-input.css` y `tailwind.config.js`: configuración y entrada de Tailwind para generar estilos en `docs/assets/tailwind.css`.
+Las rutas heredadas se conservan mientras se comprueba su uso. No se deben eliminar directorios duplicados ni archivos estáticos hasta confirmar todas sus referencias y los enlaces publicados.
 
-## Carpetas importantes
+## Requisitos
 
-- `api/`: endpoints y utilidades del lado servidor.
-  - `ChatGemini.js`: integración con Gemini.
-  - `delete-project.js`: borrado de proyectos.
-  - `deploy.js`: despliegue y publicación.
-  - `gemini.js`: funciones relacionadas con Gemini.
-  - `getGeminiKey.js`: obtención de claves de API.
+- Node.js 20 o posterior.
+- npm compatible con el lockfile v3.
+- Cuenta Firebase configurada para Authentication y Firestore.
+- Variables de entorno server-side necesarias para las funciones que se utilicen.
 
-- `Apps/`: sección de gestión de aplicaciones.
-- `Programar/`: flujo principal de creación de apps, incluyendo `Programar/crear-app`.
-- `Published-apps/`: página para apps publicadas.
-- `Usage/`: panel de uso o tutoriales.
-- `Ajustes/`: configuración de la plataforma.
-- `login/`: lógica y páginas de inicio de sesión.
-- `account/`: página de cuenta de usuario.
-- `chat/`: sistema de chat y prompts con respaldo en `backup_prompts/`.
-- `docs/`: documentación interna y generador de documentos.
-- `public/`: recursos estáticos como `robots.txt` y `sitemap.xml`.
+## Desarrollo local
 
-## Dependencias y tecnología
+Instala dependencias usando el lockfile:
 
-- Framework: HTML, CSS, JavaScript vanilla.
-- Build / dev:
-  - `vite`
-  - `typescript`
-  - `tailwindcss`
-- Dependencias runtime:
-  - `lit`
-  - `@google/genai`
-- Librerías de cliente incluidas via CDN:
-  - `Font Awesome`
-  - `Chart.js`
-  - `ExcelJS`
-  - `JSZip`
-  - `PptxGenJS`
-  - `docx`
+\`\`\`bash
+npm ci
+\`\`\`
 
-## Uso local
+Inicia Vite:
 
-1. Abrir `index.html` o `agent.html` en el navegador.
-2. Si se requiere un servidor local, usar un servidor estático o Vite para desarrollo.
-3. La página principal revisa `localStorage` para verificar la sesión y redirige a `agent.html` si no hay inicio de sesión válido.
+\`\`\`bash
+npm run dev
+\`\`\`
 
-## Scripts disponibles
+Para validar los archivos JavaScript y JSON:
 
-- `npm run dev`: inicia el servidor de desarrollo de Vite.
-- `npm run build`: construye el proyecto con Vite.
-- `npm run preview`: vista previa local de la aplicación construida.
-- `npm run build:tailwind`: genera `docs/assets/tailwind.css` desde `tailwind-input.css`.
+\`\`\`bash
+npm run check
+\`\`\`
 
-## Despliegue
+Para ejecutar las pruebas:
 
-El proyecto está preparado para Vercel:
+\`\`\`bash
+npm test
+\`\`\`
 
-- `vercel.json` define los encabezados de seguridad y CORS para rutas importantes.
-- Reescribe `Programar/crear-app` a `Programar/crear-app/index.html`.
-- Configura `Cache-Control`, `X-Content-Type-Options`, `Referrer-Policy`, y políticas de contenido para carpetas como `/api/`, `/create/`, `/Programar/`, y `/login/`.
+Para generar la compilación de Vite:
 
-## Funcionalidades clave
+\`\`\`bash
+npm run build
+\`\`\`
 
-- Dashboard principal con navegación lateral.
-- Creación y gestión de apps en `Programar/crear-app`.
-- Publicación de aplicaciones en `Published-apps/`.
-- Estadísticas y uso en `Usage/`.
-- Login y cuenta de usuario en `login/` y `account/`.
-- Documentación interna en `docs/`.
-- Chat y prompts guardados en `chat/`.
-- Páginas legales en `politica-de-privacidad/` y `terminos-de-servicio/`.
+Para servir la compilación local:
 
-## Notas adicionales
+\`\`\`bash
+npm run preview
+\`\`\`
 
-- La carpeta `dist/` parece contener archivos generados de compilación.
-- `todo.md` incluye ideas y tareas pendientes del proyecto.
-- Mantén la estructura de carpetas tal como está para que las rutas estén correctas.
-- `metadata.json` puede usarse para configurar títulos y permisos de aplicaciones adicionales.
+## API y seguridad
 
-## Recomendaciones
+Los endpoints privados requieren un token de Firebase Authentication enviado como:
 
-- Probar en dispositivos móviles y escritorio.
-- Revisar `vercel.json` si el proyecto se despliega desde un dominio distinto.
-- Actualizar dependencias en `package.json` según sea necesario.
+\`\`\`http
+Authorization: Bearer <Firebase ID token>
+\`\`\`
+
+El servidor verifica la firma RS256 del token, las claims de Firebase (proyecto, emisor, expiración e identidad) y obtiene el UID desde el token validado. Un ID escrito en \`localStorage\` no autentica una solicitud.
+
+| Ruta | Método | Uso |
+| --- | --- | --- |
+| \`/api/ChatGemini\` | POST | Proxy autenticado para conversaciones con Gemini |
+| \`/api/gemini\` | POST | Generación de código y contenido |
+| \`/api/deploy\` | POST | Despliegue de proyectos estáticos |
+| \`/api/delete-project\` | DELETE | Eliminación de despliegues propios |
+| \`/api/getGeminiKey\` | GET | Endpoint legado deshabilitado (410) |
+
+La capa de servidor también controla el origen, valida esquemas y tamaños, limita solicitudes por usuario, aplica tiempo máximo a llamadas externas y normaliza errores. El limitador en memoria sirve como protección básica por instancia; para cuotas globales se necesita un almacén compartido como Redis o Vercel KV.
+
+El servicio de publicación crea nombres de proyecto con un espacio de nombres derivado del UID autenticado. La API solo permite borrar proyectos con dicho espacio de nombres. Las publicaciones anteriores deben volver a publicarse antes de habilitar su eliminación desde la nueva interfaz.
+
+## Variables de entorno
+
+Configura estos valores en Vercel, nunca en el código del navegador:
+
+- \`VERCEL_TOKEN\`: token utilizado exclusivamente por las funciones de servidor para crear y eliminar despliegues.
+- \`GEMINI_API_PG\`: clave del proveedor usada por el generador.
+- \`GEMINI_KEY_CHAT\`: clave fallback para el proxy de chat cuando el usuario no aporta su propia clave.
+- \`FIREBASE_PROJECT_ID\`: opcional; por defecto el proyecto Firebase usado por la aplicación.
+
+La configuración web de Firebase visible en el cliente es configuración pública del SDK. No sustituyas esta configuración por credenciales de cuenta de servicio ni publiques claves de servicio, tokens de Vercel o secretos privados.
+
+## Despliegue y CI
+
+Vercel sirve la aplicación desde el directorio raíz y ejecuta las funciones de \`api/\`. GitHub Actions ejecuta validación de sintaxis, pruebas de seguridad y build de Vite para cada push y pull request.
+
+La vista previa se despliega desde ramas distintas de \`main\`. Los cambios visuales, de backend y de estructura deben verificarse en preview antes de integrarse a producción.
+
+## Documentación de mantenimiento
+
+- [Sistema visual](docs/UI-REDESIGN.md)
+- [Seguridad de API](docs/API-SECURITY.md)
+
+Antes de modificar rutas, autenticación, Firestore o publicación, revisa estos contratos y conserva compatibilidad con los proyectos existentes.
