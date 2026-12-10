@@ -184,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
         projectId: 'devcenter-agent-48c86',
         storageBucket: 'devcenter-agent-48c86.firebasestorage.app',
         messagingSenderId: '911929994293',
-        appId: '1:929994293:web:1d08f68b4c507ee162557c'
+        appId: '1:911929994293:web:1d08f68b4c507ee162557c'
       };
       const app = window.__DCX_APP || window.__DEVCENTER_FIREBASE_APP ||
         appModule.getApps().find(entry => entry.options.projectId === config.projectId) ||
