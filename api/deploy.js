@@ -43,7 +43,7 @@ export default async function handler(request, response) {
     catch { return response.status(502).json({ error: 'Vercel devolvió una respuesta no válida.' }); }
     if (!vercelResponse.ok) {
       const status = [400, 402, 403, 409, 429].includes(vercelResponse.status) ? vercelResponse.status : 502;
-      return response.status(status).json({ error: data?.error?.message || 'No se pudo crear el despliegue.' });
+      return response.status(status).json({ error: 'No se pudo crear el despliegue. Inténtalo nuevamente.' });
     }
     return response.status(200).json({
       id: data.id || null, url: data.url || null,
