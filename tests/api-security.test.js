@@ -1,6 +1,35 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { authenticateFirebaseRequest, buildProjectSlug, isAllowedOrigin, isOwnedProjectSlug, isValidGeminiModelUrl, validateDeploymentFiles } from '../lib/api-security.js';
+import chatHandler from '../api/ChatGemini.js';
+import geminiHandler from '../api/gemini.js';
+import deployHandler from '../api/deploy.js';
+import deleteProjectHandler from '../api/delete-project.js';
+
+function createMockResponse() {
+  return {
+    statusCode: null,
+    headers: {},
+    body: null,
+    ended: false,
+    setHeader(name, value) {
+      this.headers[name.toLowerCase()] = value;
+      return this;
+    },
+    status(code) {
+      this.statusCode = code;
+      return this;
+    },
+    json(body) {
+      this.body = body;
+      return this;
+    },
+    end() {
+      this.ended = true;
+      return this;
+    },
+  };
+}
 
 test('trusted origins are exact and preview-scoped', () => {
   assert.equal(isAllowedOrigin('https://devcenterx.vercel.app'), true);
@@ -53,4 +82,46 @@ test('private API authentication rejects requests without a Firebase bearer toke
   assert.equal(result.status, 401);
   assert.equal(result.user, null);
   assert.match(result.error, /sesión válida/i);
+});
+
+
+test('all private API handlers reject requests without a Firebase session', async () => {
+  const handlers = [
+    ['ChatGemini', chatHandler, 'POST'],
+    ['Gemini generator', geminiHandler, 'POST'],
+    ['Vercel deployment', deployHandler, 'POST'],
+    ['Vercel deletion', deleteProjectHandler, 'DELETE'],
+  ];
+
+  for (const [name, handler, method] of handlers) {
+    const response = createMockResponse();
+    await handler({ method, headers: {}, body: {}, query: {} }, response);
+    assert.equal(response.statusCode, 401, name);
+    assert.match(response.body?.error || '', /sesión válida/i, name);
+    assert.equal(response.headers['cache-control'], 'no-store', name);
+  }
+});
+
+test('private API handlers reject untrusted browser origins before processing input', async () => {
+  const response = createMockResponse();
+  await deployHandler({
+    method: 'POST',
+    headers: { origin: 'https://devcenterx.vercel.app.attacker.example' },
+    body: {},
+  }, response);
+
+  assert.equal(response.statusCode, 403);
+  assert.match(response.body?.error || '', /origen no permitido/i);
+});
+
+test('private API preflight advertises only the methods required by that endpoint', async () => {
+  const response = createMockResponse();
+  await deleteProjectHandler({
+    method: 'OPTIONS',
+    headers: { origin: 'https://devcenterx.vercel.app' },
+  }, response);
+
+  assert.equal(response.statusCode, 204);
+  assert.equal(response.headers['access-control-allow-origin'], 'https://devcenterx.vercel.app');
+  assert.equal(response.headers['access-control-allow-methods'], 'DELETE, OPTIONS');
 });
