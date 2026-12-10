@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildProjectSlug, isAllowedOrigin, isOwnedProjectSlug, isValidGeminiModelUrl, validateDeploymentFiles } from '../lib/api-security.js';
+import { authenticateFirebaseRequest, buildProjectSlug, isAllowedOrigin, isOwnedProjectSlug, isValidGeminiModelUrl, validateDeploymentFiles } from '../lib/api-security.js';
 
 test('trusted origins are exact and preview-scoped', () => {
   assert.equal(isAllowedOrigin('https://devcenterx.vercel.app'), true);
@@ -46,4 +46,11 @@ test('Gemini proxy accepts only the exact Google model endpoint', () => {
   assert.equal(isValidGeminiModelUrl('https://evilgenerativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent'), false);
   assert.equal(isValidGeminiModelUrl('http://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent'), false);
   assert.equal(isValidGeminiModelUrl('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent'), false);
+});
+
+test('private API authentication rejects requests without a Firebase bearer token', async () => {
+  const result = await authenticateFirebaseRequest({ headers: {} });
+  assert.equal(result.status, 401);
+  assert.equal(result.user, null);
+  assert.match(result.error, /sesión válida/i);
 });

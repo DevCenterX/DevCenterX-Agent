@@ -1,0 +1,17 @@
+# Dependencies and generated output
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Local Vercel and environment configuration
+.vercel/
+.env
+.env.*
+!.env.example
+
+# Logs, caches and operating-system metadata
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

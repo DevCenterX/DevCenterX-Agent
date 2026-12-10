@@ -8,21 +8,21 @@ El proyecto mantiene una arquitectura multipágina basada en HTML, CSS y JavaScr
 
 | Área | Ubicación |
 | --- | --- |
-| Landing pública | \`agent.html\`, \`agent.css\`, \`agent.js\` |
-| Dashboard | \`index.html\`, \`style.css\`, \`script.js\` |
-| Sistema visual compartido | \`styles/design-system.css\`, \`styles/module-polish.css\` |
-| Chat | \`chat/\` |
-| Editor full-stack | \`Programar/\` |
-| Creación de proyectos | \`Programar/crear-app/\` |
-| Apps y archivos | \`Apps/\` |
-| Publicaciones | \`Published-apps/\` |
-| Consumo y uso | \`Usage/\` |
-| Preferencias | \`Ajustes/\` |
-| Cuenta | \`account/\` |
-| Acceso y registro | \`login/\`, \`create/\` |
-| Documentación | \`docs/\` |
-| API de servidor | \`api/\` |
-| Seguridad y validadores de API | \`lib/api-security.js\` |
+| Landing pública | `agent.html`, `agent.css`, `agent.js` |
+| Dashboard | `index.html`, `style.css`, `script.js` |
+| Sistema visual compartido | `styles/design-system.css`, `styles/module-polish.css` |
+| Chat | `chat/` |
+| Editor full-stack | `Programar/` |
+| Creación de proyectos | `Programar/crear-app/` |
+| Apps y archivos | `Apps/` |
+| Publicaciones | `Published-apps/` |
+| Consumo y uso | `Usage/` |
+| Preferencias | `Ajustes/` |
+| Cuenta | `account/` |
+| Acceso y registro | `login/`, `create/` |
+| Documentación | `docs/` |
+| API de servidor | `api/` |
+| Seguridad y validadores de API | `lib/api-security.js` |
 
 Las rutas heredadas se conservan mientras se comprueba su uso. No se deben eliminar directorios duplicados ni archivos estáticos hasta confirmar todas sus referencias y los enlaces publicados.
 
@@ -37,57 +37,57 @@ Las rutas heredadas se conservan mientras se comprueba su uso. No se deben elimi
 
 Instala dependencias usando el lockfile:
 
-\`\`\`bash
+```bash
 npm ci
-\`\`\`
+```
 
 Inicia Vite:
 
-\`\`\`bash
+```bash
 npm run dev
-\`\`\`
+```
 
 Para validar los archivos JavaScript y JSON:
 
-\`\`\`bash
+```bash
 npm run check
-\`\`\`
+```
 
 Para ejecutar las pruebas:
 
-\`\`\`bash
+```bash
 npm test
-\`\`\`
+```
 
 Para generar la compilación de Vite:
 
-\`\`\`bash
+```bash
 npm run build
-\`\`\`
+```
 
 Para servir la compilación local:
 
-\`\`\`bash
+```bash
 npm run preview
-\`\`\`
+```
 
 ## API y seguridad
 
 Los endpoints privados requieren un token de Firebase Authentication enviado como:
 
-\`\`\`http
+```http
 Authorization: Bearer <Firebase ID token>
-\`\`\`
+```
 
-El servidor verifica la firma RS256 del token, las claims de Firebase (proyecto, emisor, expiración e identidad) y obtiene el UID desde el token validado. Un ID escrito en \`localStorage\` no autentica una solicitud.
+El servidor verifica la firma RS256 del token, las claims de Firebase (proyecto, emisor, expiración e identidad) y obtiene el UID desde el token validado. Un ID escrito en `localStorage` no autentica una solicitud.
 
 | Ruta | Método | Uso |
 | --- | --- | --- |
-| \`/api/ChatGemini\` | POST | Proxy autenticado para conversaciones con Gemini |
-| \`/api/gemini\` | POST | Generación de código y contenido |
-| \`/api/deploy\` | POST | Despliegue de proyectos estáticos |
-| \`/api/delete-project\` | DELETE | Eliminación de despliegues propios |
-| \`/api/getGeminiKey\` | GET | Endpoint legado deshabilitado (410) |
+| `/api/ChatGemini` | POST | Proxy autenticado para conversaciones con Gemini |
+| `/api/gemini` | POST | Generación de código y contenido |
+| `/api/deploy` | POST | Despliegue de proyectos estáticos |
+| `/api/delete-project` | DELETE | Eliminación de despliegues propios |
+| `/api/getGeminiKey` | GET | Endpoint legado deshabilitado (410) |
 
 La capa de servidor también controla el origen, valida esquemas y tamaños, limita solicitudes por usuario, aplica tiempo máximo a llamadas externas y normaliza errores. El limitador en memoria sirve como protección básica por instancia; para cuotas globales se necesita un almacén compartido como Redis o Vercel KV.
 
@@ -97,18 +97,18 @@ El servicio de publicación crea nombres de proyecto con un espacio de nombres d
 
 Configura estos valores en Vercel, nunca en el código del navegador:
 
-- \`VERCEL_TOKEN\`: token utilizado exclusivamente por las funciones de servidor para crear y eliminar despliegues.
-- \`GEMINI_API_PG\`: clave del proveedor usada por el generador.
-- \`GEMINI_KEY_CHAT\`: clave fallback para el proxy de chat cuando el usuario no aporta su propia clave.
-- \`FIREBASE_PROJECT_ID\`: opcional; por defecto el proyecto Firebase usado por la aplicación.
+- `VERCEL_TOKEN`: token utilizado exclusivamente por las funciones de servidor para crear y eliminar despliegues.
+- `GEMINI_API_PG`: clave del proveedor usada por el generador.
+- `GEMINI_KEY_CHAT`: clave fallback para el proxy de chat cuando el usuario no aporta su propia clave.
+- `FIREBASE_PROJECT_ID`: opcional; por defecto el proyecto Firebase usado por la aplicación.
 
 La configuración web de Firebase visible en el cliente es configuración pública del SDK. No sustituyas esta configuración por credenciales de cuenta de servicio ni publiques claves de servicio, tokens de Vercel o secretos privados.
 
 ## Despliegue y CI
 
-Vercel sirve la aplicación desde el directorio raíz y ejecuta las funciones de \`api/\`. GitHub Actions ejecuta validación de sintaxis, pruebas de seguridad y build de Vite para cada push y pull request.
+Vercel sirve la aplicación desde el directorio raíz y ejecuta las funciones de `api/`. GitHub Actions ejecuta validación de sintaxis, pruebas de seguridad y build de Vite para cada push y pull request.
 
-La vista previa se despliega desde ramas distintas de \`main\`. Los cambios visuales, de backend y de estructura deben verificarse en preview antes de integrarse a producción.
+La vista previa se despliega desde ramas distintas de `main`. Los cambios visuales, de backend y de estructura deben verificarse en preview antes de integrarse a producción.
 
 ## Documentación de mantenimiento
 
