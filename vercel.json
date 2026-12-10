@@ -142,5 +142,10 @@
       "destination": "/Programar/crear-app/:path*",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 45
+    }
+  }
 }
