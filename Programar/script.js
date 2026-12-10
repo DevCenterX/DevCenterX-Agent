@@ -1515,7 +1515,7 @@ function openDeployHistory() {
                             <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6C2 3.8 3.8 2 6 2c1.2 0 2.3.5 3 1.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M10 6c0 2.2-1.8 4-4 4-1.2 0-2.3-.5-3-1.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M9 1.5v2.3H6.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10.5V8.2h2.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             Re-deploy
                         </button>
-                        <button class="dhm-btn dhm-btn-del" data-idx="${i}" data-slug="${d.slug}" title="Eliminar proyecto de Vercel">
+                        <button class="dhm-btn dhm-btn-del" data-idx="${i}" data-slug="${d.slug}" ${/^dcx-[a-f0-9]{16}-[a-z0-9-]+$/.test(d.slug || '') ? '' : 'disabled'} title="${/^dcx-[a-f0-9]{16}-[a-z0-9-]+$/.test(d.slug || '') ? 'Eliminar proyecto de Vercel' : 'Vuelve a publicar esta app para activar la eliminación segura'}">
                             <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                                 <path d="M2 3H10M4.5 3V2h3V3M9 3l-.5 7.5H3.5L3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
                                 <path d="M5 5.5v3M7 5.5v3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
