@@ -1,0 +1,306 @@
+/* DevCenterX · module polish layer 2026
+   Module-specific surfaces; interactions remain owned by the original modules. */
+
+/* Authentication */
+html[data-dcx-layout="auth"] body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(42, 118, 219, .14), transparent 32rem),
+    var(--dcx-bg);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="auth"] .split-auth-left {
+  background: var(--dcx-bg);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="auth"] .split-auth-right {
+  background:
+    radial-gradient(ellipse at 50% 80%, rgba(24, 206, 251, .16), transparent 55%),
+    linear-gradient(145deg, #0d192b, #080d16 72%);
+}
+
+html[data-dcx-layout="auth"] .split-auth-content {
+  max-width: 440px;
+}
+
+html[data-dcx-layout="auth"] .split-submit-btn {
+  min-height: 48px;
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 12px;
+  background: linear-gradient(110deg, #246ce0, #168fb9);
+  box-shadow: 0 9px 22px rgba(31, 112, 215, .20);
+  font-weight: 700;
+  transition: transform var(--dcx-motion), filter var(--dcx-motion), box-shadow var(--dcx-motion);
+}
+
+html[data-dcx-layout="auth"] .split-submit-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+  box-shadow: 0 12px 26px rgba(31, 112, 215, .25);
+}
+
+html[data-dcx-layout="auth"] .social-auth-btn {
+  min-height: 46px;
+  border-radius: 12px;
+  border-color: var(--dcx-border);
+  background: var(--dcx-surface);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="auth"] .social-auth-btn:hover {
+  border-color: var(--dcx-border-strong);
+  background: var(--dcx-surface-hover);
+}
+
+html[data-dcx-layout="auth"] .password-input-wrapper input,
+html[data-dcx-layout="auth"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-dcx-layout="auth"] select {
+  min-height: 44px;
+  border: 1px solid var(--dcx-border);
+  border-radius: 11px;
+  background: var(--dcx-input);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="auth"] input:focus,
+html[data-dcx-layout="auth"] select:focus {
+  border-color: var(--dcx-accent);
+  box-shadow: 0 0 0 3px var(--dcx-accent-soft);
+}
+
+/* Chat workspace */
+html[data-dcx-layout="chat"] body {
+  background: var(--dcx-bg);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="chat"] .header {
+  border-bottom: 1px solid var(--dcx-border);
+  background: rgba(12, 19, 31, .88);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+
+html[data-dcx-layout="chat"] .header-title h1 {
+  color: var(--dcx-text);
+  font-weight: 720;
+  letter-spacing: -.035em;
+}
+
+html[data-dcx-layout="chat"] .header-title p {
+  color: var(--dcx-muted);
+}
+
+html[data-dcx-layout="chat"] .sidebar {
+  border-right: 1px solid var(--dcx-border);
+  background: var(--dcx-sidebar);
+  box-shadow: 16px 0 38px rgba(0, 0, 0, .18);
+  backdrop-filter: blur(22px);
+}
+
+html[data-dcx-layout="chat"] .input-container {
+  border: 1px solid var(--dcx-border-strong);
+  border-radius: 18px;
+  background: var(--dcx-surface);
+  box-shadow: var(--dcx-shadow-soft);
+}
+
+html[data-dcx-layout="chat"] .input-container:focus-within {
+  border-color: rgba(57, 132, 247, .58);
+  box-shadow: 0 0 0 4px rgba(57, 132, 247, .08), var(--dcx-shadow-soft);
+}
+
+html[data-dcx-layout="chat"] .input-container textarea,
+html[data-dcx-layout="chat"] .input-container input {
+  color: var(--dcx-text);
+  background: transparent;
+}
+
+html[data-dcx-layout="chat"] .input-container textarea::placeholder,
+html[data-dcx-layout="chat"] .input-container input::placeholder {
+  color: var(--dcx-subtle);
+}
+
+html[data-dcx-layout="chat"] .message {
+  animation-duration: 220ms;
+}
+
+/* Full-stack editor */
+html[data-dcx-layout="editor"] body {
+  background: var(--dcx-bg);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="editor"] .top-nav,
+html[data-dcx-layout="editor"] .secondary-nav {
+  border-bottom: 1px solid var(--dcx-border);
+  background: var(--dcx-surface);
+}
+
+html[data-dcx-layout="editor"] .top-nav {
+  min-height: 52px;
+  padding-inline: 16px;
+}
+
+html[data-dcx-layout="editor"] .secondary-nav {
+  min-height: 44px;
+  padding-inline: 10px;
+}
+
+html[data-dcx-layout="editor"] .app-title {
+  color: var(--dcx-text);
+  font-weight: 750;
+  letter-spacing: -.035em;
+}
+
+html[data-dcx-layout="editor"] .nav-btn,
+html[data-dcx-layout="editor"] .file-tab {
+  border-radius: 9px;
+  transition: background var(--dcx-motion), color var(--dcx-motion), border-color var(--dcx-motion);
+}
+
+html[data-dcx-layout="editor"] .nav-btn:hover,
+html[data-dcx-layout="editor"] .file-tab:hover {
+  background: var(--dcx-surface-hover);
+}
+
+html[data-dcx-layout="editor"] .file-tab.active {
+  border-color: var(--dcx-border);
+  background: var(--dcx-bg-soft);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="editor"] .left-sidebar {
+  border-right: 1px solid var(--dcx-border);
+  background: var(--dcx-surface);
+}
+
+html[data-dcx-layout="editor"] .editor-container {
+  background: var(--dcx-bg);
+}
+
+html[data-dcx-layout="editor"] .save-btn,
+html[data-dcx-layout="editor"] .publish-btn {
+  min-height: 34px;
+  border-radius: 9px;
+  font-weight: 650;
+}
+
+/* Project creation pages */
+html[data-dcx-layout="create-app"] body {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(35, 105, 190, .10), transparent 34rem),
+    var(--dcx-bg);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="create-app"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-dcx-layout="create-app"] textarea,
+html[data-dcx-layout="create-app"] select {
+  border-color: var(--dcx-border);
+  border-radius: 11px;
+  background: var(--dcx-input);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="create-app"] input:focus,
+html[data-dcx-layout="create-app"] textarea:focus,
+html[data-dcx-layout="create-app"] select:focus {
+  border-color: var(--dcx-accent);
+  box-shadow: 0 0 0 3px var(--dcx-accent-soft);
+}
+
+/* Account */
+html[data-dcx-layout="account"] body {
+  min-height: 100vh;
+  background: var(--dcx-bg);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="account"] .page-wrapper {
+  background: transparent;
+}
+
+html[data-dcx-layout="account"] .page-header {
+  border-bottom-color: var(--dcx-border);
+}
+
+html[data-dcx-layout="account"] .page-header h1 {
+  color: var(--dcx-text);
+  font-weight: 760;
+  letter-spacing: -.05em;
+}
+
+html[data-dcx-layout="account"] .card {
+  border: 1px solid var(--dcx-border);
+  border-radius: var(--dcx-radius-lg);
+  background: var(--dcx-surface);
+  box-shadow: none;
+}
+
+html[data-dcx-layout="account"] .card:hover {
+  border-color: var(--dcx-border-strong);
+  box-shadow: var(--dcx-shadow-soft);
+}
+
+html[data-dcx-layout="account"] .btn-back {
+  border: 1px solid var(--dcx-border);
+  border-radius: 10px;
+  background: var(--dcx-surface);
+}
+
+/* Documentation and legal pages */
+html[data-dcx-layout="docs"] body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(35, 105, 190, .12), transparent 34rem),
+    var(--dcx-bg) !important;
+  color: var(--dcx-text) !important;
+}
+
+html[data-dcx-layout="legal"] body {
+  background: var(--dcx-bg);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="legal"] main,
+html[data-dcx-layout="legal"] article {
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="legal"] h1,
+html[data-dcx-layout="legal"] h2,
+html[data-dcx-layout="legal"] h3 {
+  color: var(--dcx-text);
+  letter-spacing: -.035em;
+}
+
+html[data-dcx-layout="legal"] p,
+html[data-dcx-layout="legal"] li {
+  color: var(--dcx-muted);
+  line-height: 1.8;
+}
+
+@media (max-width: 760px) {
+  html[data-dcx-layout="auth"] .split-auth-left {
+    padding: 24px 18px;
+  }
+
+  html[data-dcx-layout="chat"] .header {
+    padding-inline: 12px;
+  }
+
+  html[data-dcx-layout="editor"] .top-nav {
+    padding-inline: 9px;
+  }
+
+  html[data-dcx-layout="editor"] .app-title {
+    font-size: 13px;
+  }
+
+  html[data-dcx-layout="account"] .page-wrapper {
+    padding-inline: 16px;
+  }
+}
