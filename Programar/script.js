@@ -1103,8 +1103,10 @@ async function generateCode(prompt){
 // ── Result card shown after auto-generation ─────────────────────────────────
 function showGenerationResultCard(parsed){
     const existing=document.getElementById('dcxResultCard');if(existing)existing.remove();
-    const svgSafe = parsed.svgIcon || `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#6366f1"/><text x="32" y="42" font-size="32" text-anchor="middle" fill="white">✦</text></svg>`;
-    const appName = parsed.appName || localStorage.getItem('dcx_autogen_name') || 'Mi App';
+    const fallbackSvg = '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#6366f1"/><text x="32" y="42" font-size="32" text-anchor="middle" fill="white">✦</text></svg>';
+    const svgSafe = sanitizeSvgMarkup(parsed.svgIcon || '') || sanitizeSvgMarkup(fallbackSvg);
+    const appName = dcxEscapeHtml(parsed.appName || localStorage.getItem('dcx_autogen_name') || 'Mi App');
+    const appMessage = dcxEscapeHtml(parsed.message || 'Tu app está lista.');
     const hasHTML = !!(parsed.html), hasCSS = !!(parsed.css), hasJS = !!(parsed.js), hasSVG = !!(parsed.svgIcon);
     const badge = t => `<span style="font-size:11px;padding:4px 10px;border-radius:6px;font-family:var(--font-mono);" class="dcx-badge-${t}">${t.toUpperCase()}</span>`;
     const card=document.createElement('div');card.id='dcxResultCard';
@@ -1127,7 +1129,7 @@ function showGenerationResultCard(parsed){
             <div style="font-size:19px;font-weight:700;color:var(--text0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${appName}</div>
           </div>
         </div>
-        <p style="font-size:12.5px;color:var(--text2);margin:0 0 18px;line-height:1.6;padding:10px 13px;background:var(--bg2);border-radius:10px;border-left:3px solid #6366f1;">${parsed.message||'Tu app está lista.'}</p>
+        <p style="font-size:12.5px;color:var(--text2);margin:0 0 18px;line-height:1.6;padding:10px 13px;background:var(--bg2);border-radius:10px;border-left:3px solid #6366f1;">${appMessage}</p>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;">
           ${hasHTML?badge('html'):''}${hasCSS?badge('css'):''}${hasJS?badge('js'):''}${hasSVG?badge('svg'):''}
         </div>
@@ -2574,7 +2576,7 @@ document.addEventListener('DOMContentLoaded', async function init(){
         renderSvgToBoxes(dcxAppSvgIcon.trim());
         // Refresh icon in result card if visible
         const cardIcon = document.getElementById('dcxCardIcon');
-        if(cardIcon) try{ cardIcon.innerHTML = dcxAppSvgIcon.trim(); } catch(_){}
+        if(cardIcon) try{ cardIcon.innerHTML = sanitizeSvgMarkup(dcxAppSvgIcon.trim()); } catch(_){}
     });
 
     // ── Auto-generate mode (coming from crear-app) ───────────────────────────
