@@ -33,7 +33,10 @@ function createMockResponse() {
 
 test('trusted origins are exact and preview-scoped', () => {
   assert.equal(isAllowedOrigin('https://devcenterx.vercel.app'), true);
+  assert.equal(isAllowedOrigin('https://devcenterx-agent.vercel.app'), true);
   assert.equal(isAllowedOrigin('https://devcenterx.com'), true);
+  assert.equal(isAllowedOrigin('https://devcenterx-devcenterx.vercel.app'), true);
+  assert.equal(isAllowedOrigin('https://devcenterx-git-main-devcenterx.vercel.app'), true);
   assert.equal(isAllowedOrigin('https://devcenterx-agent-abc123-devcenterx.vercel.app'), true);
   assert.equal(isAllowedOrigin('https://devcenterx.vercel.app.attacker.example'), false);
   assert.equal(isAllowedOrigin('https://devcenterx-agent-abc123.vercel.app.attacker.example'), false);
