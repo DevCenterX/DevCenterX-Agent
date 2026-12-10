@@ -70,8 +70,8 @@ async function createProjectInFirestore(name, description, tags) {
   const { doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp } =
     await import('https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js');
 
-  const uid = user?.uid || localStorage.getItem('devcenter_user_id');
-  if (!uid) throw new Error('Sesión inválida. Inicia sesión para crear proyectos.');
+  const uid = user?.uid;
+  if (!user || !uid) throw new Error('Sesión de Firebase inválida. Inicia sesión nuevamente para crear proyectos.');
 
   const projectId = 'proj_' + Date.now();
   const now = new Date().toISOString(); // ISO string — safe inside arrays
