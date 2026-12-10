@@ -125,5 +125,22 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/crear-app",
+      "destination": "/Programar/crear-app/",
+      "permanent": true
+    },
+    {
+      "source": "/crear-app/",
+      "destination": "/Programar/crear-app/",
+      "permanent": true
+    },
+    {
+      "source": "/crear-app/:path*",
+      "destination": "/Programar/crear-app/:path*",
+      "permanent": true
+    }
   ]
 }
