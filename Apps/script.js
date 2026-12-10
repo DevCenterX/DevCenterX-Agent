@@ -553,8 +553,10 @@
     card.setAttribute('aria-label', `Abrir ${item.title}`);
 
     const iconHtml = getCardIconSvg(item.type);
-    const dateFormatted = formatDate(item.date);
-    const iconClass = `icon-${item.type || 'project'}`;
+    const dateFormatted = escapeHtml(formatDate(item.date));
+    const allowedIconTypes = new Set(['project', 'word', 'powerpoint', 'excel', 'published']);
+    const safeIconType = allowedIconTypes.has(item.type) ? item.type : 'project';
+    const iconClass = `icon-${safeIconType}`;
 
     card.innerHTML = `
       <div class="app-catalog-header">
