@@ -584,7 +584,7 @@ html[data-dcx-layout="landing"] .landing-header {
   top: 0;
   z-index: 50;
   border-bottom: 1px solid var(--dcx-border);
-  background: rgba(8, 13, 22, .76);
+  background: var(--dcx-sidebar) !important;
   backdrop-filter: blur(20px) saturate(145%);
   -webkit-backdrop-filter: blur(20px) saturate(145%);
 }
