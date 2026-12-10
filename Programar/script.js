@@ -1,5 +1,26 @@
 'use strict';
 
+function dcxEscapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[char]);
+}
+
+function dcxSafeExternalUrl(value) {
+    if (typeof value !== 'string' || !value.trim() || value.length > 2048) return null;
+    try {
+        const url = new URL(value.trim());
+        if (url.protocol !== 'https:' || url.username || url.password) return null;
+        return url.href;
+    } catch {
+        return null;
+    }
+}
+
 // ==================== UTILITY: DEBOUNCE ====================
 function debounce(fn, ms) {
     let id;
@@ -1554,6 +1575,16 @@ function openDeployHistory() {
             const fmt  = date.toLocaleDateString('es', {day:'2-digit', month:'short', year:'numeric'}) +
                          ' · ' + date.toLocaleTimeString('es', {hour:'2-digit', minute:'2-digit'});
             const isCurrent = (d.sourceSlug || d.slug) === curSlug;
+            const safeUrl = dcxSafeExternalUrl(d.fullUrl);
+            const safeName = dcxEscapeHtml(d.projectName || 'Proyecto');
+            const safeShortUrl = dcxEscapeHtml(d.shortUrl || (safeUrl ? new URL(safeUrl).host : ''));
+            const safeSlug = dcxEscapeHtml(d.slug || '');
+            const urlMarkup = safeUrl
+                ? '<a class="dhm-card-url" href="' + dcxEscapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer">' + safeShortUrl + '</a>'
+                : '<span class="dhm-card-url">Enlace no disponible</span>';
+            const openMarkup = safeUrl
+                ? '<a class="dhm-btn dhm-btn-open" href="' + dcxEscapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 9L9 2M9 2H4M9 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Abrir</a>'
+                : '<span class="dhm-btn dhm-btn-open" aria-disabled="true">Abrir</span>';
 
             const card = document.createElement('div');
             card.className = 'dhm-card' + (isCurrent ? ' dhm-card-current' : '');
@@ -1562,21 +1593,18 @@ function openDeployHistory() {
                     <div class="dhm-card-info">
                         <div class="dhm-card-name">
                             ${isCurrent ? '<span class="dhm-badge">actual</span>' : ''}
-                            ${d.projectName}
+                            ${safeName}
                         </div>
-                        <a class="dhm-card-url" href="${d.fullUrl}" target="_blank" rel="noopener">${d.shortUrl}</a>
+                        ${urlMarkup}
                         <div class="dhm-card-date">${fmt}</div>
                     </div>
                     <div class="dhm-card-actions">
-                        <a class="dhm-btn dhm-btn-open" href="${d.fullUrl}" target="_blank" rel="noopener">
-                            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 9L9 2M9 2H4M9 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                            Abrir
-                        </a>
+                        ${openMarkup}
                         <button class="dhm-btn dhm-btn-redeploy" data-idx="${i}" title="Re-deploy">
                             <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6C2 3.8 3.8 2 6 2c1.2 0 2.3.5 3 1.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M10 6c0 2.2-1.8 4-4 4-1.2 0-2.3-.5-3-1.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M9 1.5v2.3H6.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10.5V8.2h2.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             Re-deploy
                         </button>
-                        <button class="dhm-btn dhm-btn-del" data-idx="${i}" data-slug="${d.slug}" ${/^dcx-[a-f0-9]{16}-[a-z0-9-]+$/.test(d.slug || '') ? '' : 'disabled'} title="${/^dcx-[a-f0-9]{16}-[a-z0-9-]+$/.test(d.slug || '') ? 'Eliminar proyecto de Vercel' : 'Vuelve a publicar esta app para activar la eliminación segura'}">
+                        <button class="dhm-btn dhm-btn-del" data-idx="${i}" data-slug="${safeSlug}" ${/^dcx-[a-f0-9]{16}-[a-z0-9-]+$/.test(d.slug || '') ? '' : 'disabled'} title="${/^dcx-[a-f0-9]{16}-[a-z0-9-]+$/.test(d.slug || '') ? 'Eliminar proyecto de Vercel' : 'Vuelve a publicar esta app para activar la eliminación segura'}">
                             <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                                 <path d="M2 3H10M4.5 3V2h3V3M9 3l-.5 7.5H3.5L3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
                                 <path d="M5 5.5v3M7 5.5v3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
@@ -1605,8 +1633,8 @@ function openDeployHistory() {
 
                 // Show confirmation
                 const confirmed = await showConfirm(
-                    `¿Eliminar "${d.projectName}" de Vercel?`,
-                    `Esto eliminará el proyecto <strong>${slug}.vercel.app</strong> de la nube permanentemente. No se puede deshacer.`
+                    `¿Eliminar "${dcxEscapeHtml(d.projectName || 'Proyecto')}" de Vercel?`,
+                    `Esto eliminará el proyecto <strong>${dcxEscapeHtml(slug)}.vercel.app</strong> de la nube permanentemente. No se puede deshacer.`
                 );
                 if (!confirmed) return;
 
@@ -1771,33 +1799,39 @@ async function setupProjectSwitcher() {
                 const isCurrent = proj.id === dcxProjectId;
                 const item = document.createElement('div');
                 item.className = 'psp-item' + (isCurrent ? ' active' : '');
-                const initials = (proj.name || 'P').substring(0, 2).toUpperCase();
-                const date = proj.createdAt
+                const projectName = typeof proj?.name === 'string' ? proj.name : 'Proyecto';
+                const projectId = typeof proj?.id === 'string' ? proj.id : '';
+                const initials = dcxEscapeHtml(projectName.substring(0, 2).toUpperCase());
+                const safeProjectName = dcxEscapeHtml(projectName);
+                const safeDate = dcxEscapeHtml(proj.createdAt
                     ? new Date(proj.createdAt?.seconds ? proj.createdAt.seconds * 1000 : proj.createdAt).toLocaleDateString('es', {day:'2-digit', month:'short'})
-                    : '—';
+                    : '—');
                 item.innerHTML = `
                     <div class="psp-item-icon">${initials}</div>
                     <div class="psp-item-info">
-                        <div class="psp-item-name">${proj.name}</div>
-                        <div class="psp-item-date">${date}</div>
+                        <div class="psp-item-name">${safeProjectName}</div>
+                        <div class="psp-item-date">${safeDate}</div>
                     </div>
-                    <button class="psp-item-open" title="Abrir proyecto">
+                    <button class="psp-item-open" type="button" title="Abrir proyecto">
                         <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 9L9 2M9 2H4M9 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                     </button>`;
 
-                item.querySelector('.psp-item-open').addEventListener('click', e => {
-                    e.stopPropagation();
+                const openProject = () => {
+                    if (!projectId) return;
                     panel.style.display = 'none';
-                    window.location.href = `/Programar/?pid=${proj.id}`;
+                    window.location.href = '/Programar/?pid=' + encodeURIComponent(projectId);
+                };
+                item.querySelector('.psp-item-open').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openProject();
                 });
                 item.addEventListener('click', () => {
-                    panel.style.display = 'none';
-                    if (!isCurrent) window.location.href = `/Programar/?pid=${proj.id}`;
+                    if (!isCurrent) openProject();
                 });
                 list.appendChild(item);
             });
         } catch(e) {
-            list.innerHTML = `<div class="psp-loading">Error: ${e.message}</div>`;
+            list.innerHTML = `<div class="psp-loading">Error: ${dcxEscapeHtml(e?.message || 'No fue posible cargar los proyectos.')}</div>`;
         }
     }
 }
@@ -1834,29 +1868,31 @@ function setupProjectInfoModal() {
             } catch { return String(iso); }
         };
 
-        const tagsHtml = (proj.tags || []).length
-            ? proj.tags.map(t => `<span class="pim-tag">#${t}</span>`).join('')
+        const tags = Array.isArray(proj.tags) ? proj.tags.slice(0, 30) : [];
+        const tagsHtml = tags.length
+            ? tags.map(tag => `<span class="pim-tag">#${dcxEscapeHtml(tag)}</span>`).join('')
             : '<span class="pim-no-value">Sin etiquetas</span>';
 
-        const deployHtml = proj.deployUrl
-            ? `<a href="${proj.deployUrl}" target="_blank" class="pim-deploy-link">
+        const safeDeployUrl = dcxSafeExternalUrl(proj.deployUrl);
+        const deployHtml = safeDeployUrl
+            ? `<a href="${dcxEscapeHtml(safeDeployUrl)}" target="_blank" rel="noopener noreferrer" class="pim-deploy-link">
                 <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 9L9 2M9 2H4M9 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                ${proj.deployUrl.replace('https://', '')}
+                ${dcxEscapeHtml(new URL(safeDeployUrl).host)}
               </a>`
             : '<span class="pim-no-value">No publicado aún</span>';
 
         body.innerHTML = `
             <div class="pim-row">
                 <div class="pim-label">Nombre</div>
-                <div class="pim-value">${proj.name || '—'}</div>
+                <div class="pim-value">${dcxEscapeHtml(proj.name || '—')}</div>
             </div>
             <div class="pim-row">
                 <div class="pim-label">ID del proyecto</div>
-                <div class="pim-value mono">${proj.id || '—'}</div>
+                <div class="pim-value mono">${dcxEscapeHtml(proj.id || '—')}</div>
             </div>
             <div class="pim-row">
                 <div class="pim-label">Descripción</div>
-                <div class="pim-value">${proj.description || '<span class="pim-no-value">Sin descripción</span>'}</div>
+                <div class="pim-value">${proj.description ? dcxEscapeHtml(proj.description) : '<span class="pim-no-value">Sin descripción</span>'}</div>
             </div>
             <div class="pim-row">
                 <div class="pim-label">Etiquetas</div>
@@ -1864,11 +1900,11 @@ function setupProjectInfoModal() {
             </div>
             <div class="pim-row">
                 <div class="pim-label">Creado</div>
-                <div class="pim-value">${fmt(proj.createdAt)}</div>
+                <div class="pim-value">${dcxEscapeHtml(fmt(proj.createdAt))}</div>
             </div>
             <div class="pim-row">
                 <div class="pim-label">Última modificación</div>
-                <div class="pim-value">${fmt(proj.updatedAt)}</div>
+                <div class="pim-value">${dcxEscapeHtml(fmt(proj.updatedAt))}</div>
             </div>
             <div class="pim-row">
                 <div class="pim-label">Deploy URL</div>
