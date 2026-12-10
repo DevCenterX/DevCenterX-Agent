@@ -464,17 +464,17 @@ async function dcxInit() {
         if (user) {
             dcxUser = user;
             dcxUid  = user.uid;
-            // Keep localStorage in sync
+            // Refresh the short-lived token used by authenticated API requests.
+            const idToken = await user.getIdToken();
+            sessionStorage.setItem('devcenter_firebase_id_token', idToken);
             localStorage.setItem('devcenter_user_id', user.uid);
             localStorage.setItem('devcenter_isLoggedIn', 'true');
             localStorage.setItem('devcenter_user_name', user.displayName || user.email?.split('@')[0] || 'Usuario');
         } else {
-            // No Firebase session — check localStorage as fallback
-            const lsUid = localStorage.getItem('devcenter_user_id');
-            const lsLoggedIn = localStorage.getItem('devcenter_isLoggedIn') === 'true';
-            if (lsUid && lsLoggedIn) {
-                dcxUid = lsUid; // will likely get permissions error but we try
-            }
+            // A browser-stored UID is not proof of identity.
+            dcxUser = null;
+            dcxUid = null;
+            sessionStorage.removeItem('devcenter_firebase_id_token');
         }
 
         return dcxUser;
@@ -975,7 +975,11 @@ async function generateCode(prompt){
         const htmlCode=document.getElementById('htmlEditor')?.value||'',cssCode=document.getElementById('cssEditor')?.value||'',jsCode=document.getElementById('jsEditor')?.value||'';
         const context=htmlCode||cssCode||jsCode?`Código actual:\nHTML:\n${htmlCode}\nCSS:\n${cssCode}\nJS:\n${jsCode}\n\n`:'';
         const fullPrompt=`${context}Solicitud: ${prompt}\n\nGenera una app web completa con HTML, CSS, JS, un icono SVG representativo y un nombre creativo para la app.`;
-        const res=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:fullPrompt,mode:'programar'})});
+        const authenticatedUser = await dcxInit();
+        if (!authenticatedUser) throw new Error('Inicia sesión nuevamente para generar código.');
+        const idToken = await authenticatedUser.getIdToken();
+        sessionStorage.setItem('devcenter_firebase_id_token', idToken);
+        const res=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+idToken},body:JSON.stringify({message:fullPrompt,mode:'programar'})});
         if(!res.ok){const ed=await res.json().catch(()=>({}));throw new Error(`API ${res.status}: ${ed?.error||res.statusText}`);}
         const data=await res.json();const rawText=data.reply||'';
         // API now uses Gemini JSON mode — parse is always valid
@@ -1291,7 +1295,7 @@ function saveDeployHistory(list) {
 function restoreDeployBar() {
     const slug    = projectNameToSlug(getProjectName());
     const history = loadDeployHistory();
-    const latest  = history.find(d => d.slug === slug);
+    const latest  = history.find(d => (d.sourceSlug || d.slug) === slug);
     if (latest) {
         showDeployBar(latest.shortUrl, latest.fullUrl);
         updatePublishButtonState(true);
@@ -1377,35 +1381,46 @@ ${html}
 </html>`;
 
     try {
+        const authenticatedUser = await dcxInit();
+        if (!authenticatedUser) throw new Error('Inicia sesión nuevamente antes de publicar.');
+        const idToken = await authenticatedUser.getIdToken();
+        sessionStorage.setItem('devcenter_firebase_id_token', idToken);
+
         const res = await fetch('/api/deploy', {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + idToken
             },
             body: JSON.stringify({
                 name: slug,
                 files: [
-                    { file: 'index.html', data: indexHtml,   encoding: 'utf-8' },
-                    { file: 'style.css',  data: css || '',   encoding: 'utf-8' },
-                    { file: 'script.js',  data: js  || '',   encoding: 'utf-8' }
+                    { file: 'index.html', data: indexHtml, encoding: 'utf-8' },
+                    { file: 'style.css', data: css || '', encoding: 'utf-8' },
+                    { file: 'script.js', data: js || '', encoding: 'utf-8' }
                 ],
-                projectSettings: { framework: null },
                 target: 'production'
             })
         });
 
         const data = await res.json();
-        if (!res.ok || !data.url) throw new Error(data?.error || `HTTP ${res.status}`);
+        if (!res.ok || !data.url || !data.projectSlug) throw new Error(data?.error || `HTTP ${res.status}`);
 
-        // Short canonical URL based on project slug
-        const shortUrl = slug + '.vercel.app';
-        const fullUrl  = 'https://' + shortUrl;
+        const deployedUrl = new URL(data.url.startsWith('http') ? data.url : 'https://' + data.url);
+        if (!deployedUrl.hostname.endsWith('.vercel.app') || deployedUrl.protocol !== 'https:') {
+            throw new Error('Vercel devolvió una URL de publicación no válida.');
+        }
+        const shortUrl = deployedUrl.host;
+        const fullUrl = deployedUrl.origin;
 
-        // Save to history (replace existing entry for this slug)
-        const history = loadDeployHistory().filter(d => d.slug !== slug);
+        // The backend owns the deployment namespace; retain the readable source slug for UI matching.
+        const history = loadDeployHistory().filter(d => (d.sourceSlug || d.slug) !== slug);
         history.unshift({
-            slug, projectName, shortUrl, fullUrl,
-            aliasUrl: 'https://' + data.url,
+            slug: data.projectSlug,
+            sourceSlug: slug,
+            projectName,
+            shortUrl,
+            fullUrl,
             deployId: data.id || null,
             deployedAt: Date.now()
         });
@@ -1439,12 +1454,23 @@ ${html}
 // Delete project from Vercel cloud
 async function deleteVercelProject(slug) {
     try {
+        const user = await dcxInit();
+        if (!user) throw new Error('La sesión ha caducado. Inicia sesión nuevamente.');
+        const idToken = await user.getIdToken();
+        sessionStorage.setItem('devcenter_firebase_id_token', idToken);
+
         const res = await fetch(`/api/delete-project?slug=${encodeURIComponent(slug)}`, {
-            method: 'DELETE'
+            method: 'DELETE',
+            headers: { 'Authorization': 'Bearer ' + idToken }
         });
         const data = await res.json();
-        return res.ok && data.success;
+        if (!res.ok) {
+            showToast(data?.error || 'No fue posible eliminar el proyecto.', 'warn');
+            return false;
+        }
+        return Boolean(data.success);
     } catch(e) {
+        showToast(e?.message || 'No fue posible verificar tu sesión.', 'warn');
         return false;
     }
 }
@@ -1466,7 +1492,7 @@ function openDeployHistory() {
             const date = new Date(d.deployedAt);
             const fmt  = date.toLocaleDateString('es', {day:'2-digit', month:'short', year:'numeric'}) +
                          ' · ' + date.toLocaleTimeString('es', {hour:'2-digit', minute:'2-digit'});
-            const isCurrent = d.slug === curSlug;
+            const isCurrent = (d.sourceSlug || d.slug) === curSlug;
 
             const card = document.createElement('div');
             card.className = 'dhm-card' + (isCurrent ? ' dhm-card-current' : '');
@@ -1530,14 +1556,14 @@ function openDeployHistory() {
                 if (ok) {
                     list.splice(idx, 1);
                     saveDeployHistory(list);
-                    if (slug === projectNameToSlug(getProjectName())) {
+                    if ((d.sourceSlug || slug) === projectNameToSlug(getProjectName())) {
                         hideDeployBar();
                         updatePublishButtonState(false);
                     }
                     showToast('Proyecto eliminado de Vercel.', 'info');
                     openDeployHistory(); // refresh
                 } else {
-                    showToast('No se pudo eliminar. Puede que ya no exista.', 'warn');
+                    showToast('No se pudo eliminar. Vuelve a publicar el proyecto si pertenece a una versión anterior.', 'warn');
                     openDeployHistory();
                 }
             });

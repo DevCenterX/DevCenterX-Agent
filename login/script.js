@@ -258,6 +258,16 @@ async function saveFinalUserData(username) {
 async function handleAuthSuccess(user, provider) {
   currentUser = user;
   authProvider = provider;
+
+  // Keep a short-lived Firebase token for authenticated API calls in this tab.
+  // The backend verifies its signature and claims; the local UID is never an auth credential.
+  try {
+    const idToken = await user.getIdToken();
+    sessionStorage.setItem('devcenter_firebase_id_token', idToken);
+  } catch (error) {
+    console.warn('No se pudo preparar la sesión segura:', error);
+  }
+
   NotificationSystem.success('Autenticación exitosa');
   showOnboardingModal(user, provider);
 }

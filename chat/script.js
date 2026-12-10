@@ -65,10 +65,12 @@ async function callChatGemini({ url, payload, apiKeyOverride, contextLabel }) {
         requestBody.apiKey = apiKeyOverride;
     }
 
+    const idToken = window.DCXAuth.getIdToken();
     const response = await fetch('/api/ChatGemini', {
         method: 'POST',
         headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + idToken
         },
         body: JSON.stringify(requestBody)
     });

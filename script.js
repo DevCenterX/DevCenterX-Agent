@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const keys = [
         'devcenter_user_id','devcenter_isLoggedIn','devcenter_user','devcenter_user_name',
         'devcenter_email','devcenter_avatar','devcenter_plan','devcenter_limit',
-        'devcenter_login_time','devcenter_datos','devcenter_session','supabase_nombrepersona'
+        'devcenter_login_time','devcenter_datos','devcenter_session','devcenter_firebase_id_token','supabase_nombrepersona'
       ];
       keys.forEach(k => localStorage.removeItem(k));
       console.log('✅ Sesión cerrada (localStorage limpiado)');
