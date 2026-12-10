@@ -13,7 +13,7 @@ test('trusted origins are exact and preview-scoped', () => {
 
 test('deployment names are stable and scoped to one Firebase UID', () => {
   const slug = buildProjectSlug('firebase-user-123', 'My Example App');
-  assert.match(slug, /^dcx-[a-f0-9]{10}-my-example-app$/);
+  assert.match(slug, /^dcx-[a-f0-9]{16}-my-example-app$/);
   assert.equal(isOwnedProjectSlug('firebase-user-123', slug), true);
   assert.equal(isOwnedProjectSlug('different-user', slug), false);
   assert.equal(isOwnedProjectSlug('firebase-user-123', 'different-user-project'), false);
