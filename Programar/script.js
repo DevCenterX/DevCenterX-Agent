@@ -28,44 +28,36 @@ function sanitizeSvgMarkup(svgRaw) {
         ]);
 
         Array.from(root.querySelectorAll('*')).forEach((node) => {
-            const tag = node.localName.toLowerCase();
-            if (blockedElements.has(tag)) {
+            if (blockedElements.has(node.localName.toLowerCase())) {
                 node.remove();
                 return;
             }
+        });
 
+        const elements = [root, ...Array.from(root.querySelectorAll('*'))];
+        elements.forEach((node) => {
             Array.from(node.attributes).forEach((attribute) => {
                 const name = attribute.name.toLowerCase();
                 const value = attribute.value.trim();
 
-                if (name.startsWith('on')) {
+                if (
+                    name.startsWith('on') ||
+                    /(?:javascript|vbscript|data:text\/html):/i.test(value) ||
+                    /url\s*\(\s*(?!#)/i.test(value)
+                ) {
                     node.removeAttribute(attribute.name);
                     return;
                 }
-                if (/(?:javascript|vbscript|data:text\/html):/i.test(value)) {
-                    node.removeAttribute(attribute.name);
-                    return;
-                }
+
                 if (['href', 'xlink:href', 'src'].includes(name) && value && !value.startsWith('#')) {
                     node.removeAttribute(attribute.name);
                     return;
                 }
-                if (name === 'style' && (
-                    /expression\s*\(/i.test(value) ||
-                    /@import/i.test(value) ||
-                    /url\s*\(\s*(?!#)/i.test(value)
-                )) {
+
+                if (name === 'style' && (/expression\s*\(/i.test(value) || /@import/i.test(value))) {
                     node.removeAttribute(attribute.name);
                 }
             });
-        });
-
-        Array.from(root.attributes).forEach((attribute) => {
-            const name = attribute.name.toLowerCase();
-            const value = attribute.value.trim();
-            if (name.startsWith('on') || /(?:javascript|vbscript|data:text\/html):/i.test(value)) {
-                root.removeAttribute(attribute.name);
-            }
         });
 
         return new XMLSerializer().serializeToString(root);
@@ -86,10 +78,10 @@ function renderSvgToBoxes(svgRaw) {
         try {
             const ns = 'dcx_' + id + '_';
             const isolated = safeSvg
-                .replace(/\bid="([^"]+)"/g, (_, gid) => \`id="\${ns}\${gid}"\`)
-                .replace(/url\(#([^)]+)\)/g, (_, gid) => \`url(#\${ns}\${gid})\`)
-                .replace(/href="#([^"]+)"/g, (_, gid) => \`href="#\${ns}\${gid}"\`)
-                .replace(/xlink:href="#([^"]+)"/g, (_, gid) => \`xlink:href="#\${ns}\${gid}"\`);
+                .replace(/\bid="([^"]+)"/g, (_, gid) => 'id="' + ns + gid + '"')
+                .replace(/url\(#([^)]+)\)/g, (_, gid) => 'url(#' + ns + gid + ')')
+                .replace(/href="#([^"]+)"/g, (_, gid) => 'href="#' + ns + gid + '"')
+                .replace(/xlink:href="#([^"]+)"/g, (_, gid) => 'xlink:href="#' + ns + gid + '"');
             el.innerHTML = isolated;
             const svg = el.querySelector('svg');
             if (svg) {
