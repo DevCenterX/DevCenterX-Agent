@@ -1947,52 +1947,76 @@ function updateCurrentChat(updates) {
 
 // Renderizado
 function renderSidebar() {
+    const host = elements.sidebarContent;
+    if (!host) return;
+    host.replaceChildren();
+
     if (chats.length === 0) {
-        elements.sidebarContent.innerHTML = `
-            <div class="no-chats">
-                <p>No hay chats aún</p>
-                <small>Crea un nuevo chat para empezar</small>
-            </div>
-        `;
+        const empty = document.createElement('div');
+        empty.className = 'no-chats';
+        const title = document.createElement('p');
+        title.textContent = 'No hay chats aún';
+        const hint = document.createElement('small');
+        hint.textContent = 'Crea un nuevo chat para empezar';
+        empty.append(title, hint);
+        host.appendChild(empty);
         return;
     }
-    const chatItems = chats.map(chat => {
-        const isActive = chat.id === currentChatId;
-        const date = new Date(chat.updatedAt).toLocaleDateString('es-ES', {
-            day: 'numeric',
-            month: 'short'
+
+    chats.forEach((chat) => {
+        const item = document.createElement('div');
+        item.className = 'chat-item' + (chat.id === currentChatId ? ' active' : '');
+        item.dataset.chatId = String(chat.id || '');
+
+        const content = document.createElement('div');
+        content.className = 'chat-item-content';
+
+        const name = document.createElement('div');
+        name.className = 'chat-item-name';
+        name.textContent = String(chat.name || 'Nuevo chat');
+
+        const date = document.createElement('div');
+        date.className = 'chat-item-date';
+        const parsedDate = new Date(chat.updatedAt);
+        date.textContent = Number.isNaN(parsedDate.getTime())
+            ? ''
+            : parsedDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+
+        content.append(name, date);
+
+        const actions = document.createElement('div');
+        actions.className = 'chat-item-actions';
+
+        const renameButton = document.createElement('button');
+        renameButton.type = 'button';
+        renameButton.className = 'chat-action-btn';
+        renameButton.title = 'Renombrar';
+        renameButton.setAttribute('aria-label', 'Renombrar conversación');
+        renameButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>';
+
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'chat-action-btn';
+        deleteButton.title = 'Eliminar';
+        deleteButton.setAttribute('aria-label', 'Eliminar conversación');
+        deleteButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3,6 5,6 21,6"></polyline><path d="m19,6v14a2,2 0,0,1-2,2H7a2,2 0,0,1-2-2V6m3,0V4a2,2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>';
+
+        actions.append(renameButton, deleteButton);
+        item.append(content, actions);
+
+        item.addEventListener('click', (event) => {
+            if (!event.target.closest('.chat-action-btn')) switchChat(chat.id);
         });
-        return `
-            <div class="chat-item ${isActive ? 'active' : ''}" data-chat-id="${chat.id}">
-                <div class="chat-item-content">
-                    <div class="chat-item-name">${escapeHtml(chat.name)}</div>
-                    <div class="chat-item-date">${date}</div>
-                </div>
-                <div class="chat-item-actions">
-                    <button class="chat-action-btn" onclick="renameChat('${chat.id}')" title="Renombrar">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                        </svg>
-                    </button>
-                    <button class="chat-action-btn" onclick="deleteChat('${chat.id}')" title="Eliminar">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <polyline points="3,6 5,6 21,6"></polyline>
-                            <path d="m19,6v14a2,2 0,0,1-2,2H7a2,2 0,0,1-2-2V6m3,0V4a2,2 0,0,1,2-2h4a2,2 0,0,1,2,2v2"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        `;
-    }).join('');
-    elements.sidebarContent.innerHTML = chatItems;
-    elements.sidebarContent.querySelectorAll('.chat-item').forEach(item => {
-        item.addEventListener('click', (e) => {
-            if (!e.target.closest('.chat-action-btn')) {
-                const chatId = item.dataset.chatId;
-                switchChat(chatId);
-            }
+        renameButton.addEventListener('click', (event) => {
+            event.stopPropagation();
+            renameChat(chat.id);
         });
+        deleteButton.addEventListener('click', (event) => {
+            event.stopPropagation();
+            deleteChat(chat.id);
+        });
+
+        host.appendChild(item);
     });
 }
 
@@ -5479,75 +5503,98 @@ function hideSavedNotesModal() {
 function renderSavedNotes() {
     const notesBody = document.getElementById('savedNotesBody');
     if (!notesBody) return;
-    
+
     const notes = loadSavedNotes();
-    
-    if (notes.length === 0) {
-        notesBody.innerHTML = `
-            <div class="no-notes">
-                <div class="no-notes-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="64" height="64">
-                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
-                        <rect x="9" y="3" width="6" height="4" rx="1"/>
-                        <line x1="9" y1="12" x2="15" y2="12"/>
-                        <line x1="9" y1="16" x2="12" y2="16"/>
-                    </svg>
-                </div>
-                <p>No hay notas guardadas aún</p>
-                <small>Cuando la IA guarde información importante usando {GUARDAR: ...}, aparecerá aquí</small>
-            </div>
-        `;
+    notesBody.replaceChildren();
+
+    if (!notes.length) {
+        const empty = document.createElement('div');
+        empty.className = 'no-notes';
+
+        const icon = document.createElement('div');
+        icon.className = 'no-notes-icon';
+        icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="64" height="64"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="12" y2="16"/></svg>';
+
+        const title = document.createElement('p');
+        title.textContent = 'No hay notas guardadas aún';
+        const hint = document.createElement('small');
+        hint.textContent = 'Cuando la IA guarde información importante aparecerá aquí';
+
+        empty.append(icon, title, hint);
+        notesBody.appendChild(empty);
         return;
     }
-    
-    notesBody.innerHTML = notes.map(note => {
-        const date = new Date(note.timestamp).toLocaleString('es-ES', {
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit'
-        });
-        
+
+    notes.forEach((note) => {
+        const item = document.createElement('div');
+        item.className = 'saved-note-item';
+        item.dataset.noteId = String(note.id || '');
+
+        const header = document.createElement('div');
+        header.className = 'note-header';
+
+        const heading = document.createElement('div');
+        heading.className = 'note-title';
+        heading.appendChild(document.createTextNode('Nota guardada '));
+
         const isManual = note.type === 'manual';
-        const badgeText = isManual ? 'Manual' : 'Auto';
-        const badgeClass = isManual ? 'manual' : 'auto';
-        
-        return `
-            <div class="saved-note-item" data-note-id="${note.id}">
-                <div class="note-header">
-                    <div class="note-title">
-                        Nota guardada
-                        <span class="saved-note-badge ${badgeClass}">${badgeText}</span>
-                    </div>
-                    <div class="note-date">${date}</div>
-                </div>
-                <div class="note-content">${escapeHtml(note.content)}</div>
-                <div class="note-actions">
-                    <button class="note-action-btn" onclick="copyNote('${note.id}')" title="Copiar al portapapeles">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                        </svg>
-                    </button>
-                    ${isManual ? `
-                    <button class="note-action-btn" onclick="editNote('${note.id}')" title="Editar nota">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                        </svg>
-                    </button>
-                    ` : ''}
-                    <button class="note-action-btn delete" onclick="deleteNote('${note.id}')" title="Eliminar nota">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="3 6 5 6 21 6"></polyline>
-                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        `;
-    }).join('');
+        const badge = document.createElement('span');
+        badge.className = 'saved-note-badge ' + (isManual ? 'manual' : 'auto');
+        badge.textContent = isManual ? 'Manual' : 'Auto';
+        heading.appendChild(badge);
+
+        const date = document.createElement('div');
+        date.className = 'note-date';
+        const parsedDate = new Date(note.timestamp);
+        date.textContent = Number.isNaN(parsedDate.getTime())
+            ? ''
+            : parsedDate.toLocaleString('es-ES', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+        header.append(heading, date);
+
+        const content = document.createElement('div');
+        content.className = 'note-content';
+        content.textContent = String(note.content || '');
+
+        const actions = document.createElement('div');
+        actions.className = 'note-actions';
+
+        const copyButton = document.createElement('button');
+        copyButton.type = 'button';
+        copyButton.className = 'note-action-btn';
+        copyButton.title = 'Copiar al portapapeles';
+        copyButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+        copyButton.addEventListener('click', () => copyNote(note.id));
+
+        actions.appendChild(copyButton);
+
+        if (isManual) {
+            const editButton = document.createElement('button');
+            editButton.type = 'button';
+            editButton.className = 'note-action-btn';
+            editButton.title = 'Editar nota';
+            editButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>';
+            editButton.addEventListener('click', () => editNote(note.id));
+            actions.appendChild(editButton);
+        }
+
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'note-action-btn delete';
+        deleteButton.title = 'Eliminar nota';
+        deleteButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>';
+        deleteButton.addEventListener('click', () => deleteNote(note.id));
+        actions.appendChild(deleteButton);
+
+        item.append(header, content, actions);
+        notesBody.appendChild(item);
+    });
 }
 
 // Copiar nota al portapapeles
