@@ -180,7 +180,8 @@ document.addEventListener('DOMContentLoaded', () => {
         'devcenter_login_time','devcenter_datos','devcenter_session','devcenter_firebase_id_token','supabase_nombrepersona'
       ];
       keys.forEach(k => localStorage.removeItem(k));
-      console.log('✅ Sesión cerrada (localStorage limpiado)');
+      sessionStorage.removeItem('devcenter_firebase_id_token');
+      console.log('✅ Sesión cerrada y token temporal eliminado');
     } catch (e) {
       console.warn('Error al limpiar sesión:', e);
     }
