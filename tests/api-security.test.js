@@ -70,10 +70,10 @@ test('deployment validation rejects unsupported encodings and oversized assets',
 });
 
 test('Gemini proxy accepts only the exact Google model endpoint', () => {
-  assert.equal(isValidGeminiModelUrl('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent'), true);
-  assert.equal(isValidGeminiModelUrl('https://generativelanguage.googleapis.com.evil.test/v1beta/models/gemini-2.5-flash:generateContent'), false);
-  assert.equal(isValidGeminiModelUrl('https://evilgenerativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent'), false);
-  assert.equal(isValidGeminiModelUrl('http://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent'), false);
+  assert.equal(isValidGeminiModelUrl('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent'), true);
+  assert.equal(isValidGeminiModelUrl('https://generativelanguage.googleapis.com.evil.test/v1beta/models/gemini-3.8-flash:generateContent'), false);
+  assert.equal(isValidGeminiModelUrl('https://evilgenerativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent'), false);
+  assert.equal(isValidGeminiModelUrl('http://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent'), false);
   assert.equal(isValidGeminiModelUrl('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent'), false);
 });
 

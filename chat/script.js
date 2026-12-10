@@ -2,10 +2,10 @@
 // ================= URLs DE LOS MODELOS DE IA =======================
 // URLs base para cada modelo de IA. Facilita la actualización si las URLs cambian en el futuro.
 const MODEL_URLS = {
-    program: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent',
-    memory: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
-    info: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent',
-    agent: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent'
+    program: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent',
+    memory: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent',
+    info: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
+    agent: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent'
 };
 
 // ================= CONFIGURACIÓN DE GENERACIÓN INTELIGENTE ================

@@ -71,6 +71,11 @@ Para servir la compilación local:
 npm run preview
 ```
 
+
+## Modelos Gemini
+
+El asistente usa identificadores estables actuales para evitar depender de modelos retirados o alias que pueden cambiar: Gemini 3.8 Flash para programación, agente y tareas generales; Gemini 3.5 Flash-Lite para consultas ligeras. Los modelos los puede actualizar el equipo cuando Google publique nuevas versiones estables.
+
 ## API y seguridad
 
 Los endpoints privados requieren un token de Firebase Authentication enviado como:
