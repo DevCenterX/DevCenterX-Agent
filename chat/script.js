@@ -4254,9 +4254,37 @@ function renderMarkdown(text) {
 
     // (URLs de imagen ya procesadas antes del escape HTML)
 
-    // Enlaces e imágenes de Markdown  
-    html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" style="max-width: 100%; height: auto;">');
-    html = html.replace(/\[([^\]]*)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    // Permitir solo enlaces web seguros. Nunca convertir javascript:, data: o vbscript: en atributos.
+    const safeMarkdownUrl = (value) => {
+        const raw = String(value || '').trim();
+        if (!raw || raw.length > 2048 || /[\u0000-\u001f\u007f]/.test(raw)) return null;
+        try {
+            const parsed = new URL(raw, window.location.origin);
+            if (!['https:', 'http:'].includes(parsed.protocol)) return null;
+            if (parsed.protocol === 'http:' && window.location.protocol === 'https:') return null;
+            if (parsed.username || parsed.password) return null;
+            return parsed.href;
+        } catch {
+            return null;
+        }
+    };
+    const escapeMarkdownAttribute = (value) => escapeHtml(String(value ?? ''))
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+    // Enlaces e imágenes de Markdown
+    html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (match, alt, rawUrl) => {
+        const url = safeMarkdownUrl(rawUrl);
+        return url
+            ? \`<img src="\${escapeMarkdownAttribute(url)}" alt="\${escapeMarkdownAttribute(alt)}" loading="lazy" referrerpolicy="no-referrer" style="max-width: 100%; height: auto;">\`
+            : escapeHtml(alt);
+    });
+    html = html.replace(/\[([^\]]*)\]\(([^)]+)\)/g, (match, label, rawUrl) => {
+        const url = safeMarkdownUrl(rawUrl);
+        return url
+            ? \`<a href="\${escapeMarkdownAttribute(url)}" target="_blank" rel="noopener noreferrer nofollow">\${label}</a>\`
+            : label;
+    });
 
     // Encabezados
     html = html.replace(/^######\s+(.*$)/gim, '<h6>$1</h6>');
@@ -4355,10 +4383,12 @@ function renderMarkdown(text) {
     // PASO FINAL: Convertir marcadores de imagen de vuelta a elementos HTML
     html = html.replace(/__IMAGEN_AUTO_([A-Za-z0-9+/=]+)_IMAGEN_AUTO__/g, (match, base64Url) => {
         try {
-            const url = atob(base64Url);
-            return `<img src="${url}" alt="Imagen" style="max-width: 100%; height: auto; border-radius: 8px; margin: 10px 0; display: block;">`;
+            const url = safeMarkdownUrl(atob(base64Url));
+            return url
+                ? `<img src="${escapeMarkdownAttribute(url)}" alt="Imagen" loading="lazy" referrerpolicy="no-referrer" style="max-width: 100%; height: auto; border-radius: 8px; margin: 10px 0; display: block;">`
+                : '';
         } catch (e) {
-            return match; // Si hay error, devolver el marcador original
+            return '';
         }
     });
 

@@ -9,25 +9,94 @@ function debounce(fn, ms) {
     };
 }
 
-// ==================== SVG PREVIEW HELPER ====================
-// Renders SVG into all preview boxes, namespacing gradient/filter IDs per box
-// so identical defs across different size previews don't conflict.
+// ==================== SAFE SVG PREVIEW HELPER ====================
+// SVG may contain active content. Remove executable elements, event handlers,
+// external references and dangerous CSS before adding generated icons to the DOM.
+function sanitizeSvgMarkup(svgRaw) {
+    if (typeof svgRaw !== 'string' || !svgRaw.trim() || svgRaw.length > 180000) return '';
+
+    try {
+        const parsed = new DOMParser().parseFromString(svgRaw, 'image/svg+xml');
+        if (parsed.querySelector('parsererror')) return '';
+        const root = parsed.documentElement;
+        if (!root || root.localName.toLowerCase() !== 'svg') return '';
+
+        const blockedElements = new Set([
+            'script', 'foreignobject', 'iframe', 'object', 'embed',
+            'audio', 'video', 'image', 'feimage', 'style',
+            'animate', 'animatemotion', 'animatetransform', 'set'
+        ]);
+
+        Array.from(root.querySelectorAll('*')).forEach((node) => {
+            const tag = node.localName.toLowerCase();
+            if (blockedElements.has(tag)) {
+                node.remove();
+                return;
+            }
+
+            Array.from(node.attributes).forEach((attribute) => {
+                const name = attribute.name.toLowerCase();
+                const value = attribute.value.trim();
+
+                if (name.startsWith('on')) {
+                    node.removeAttribute(attribute.name);
+                    return;
+                }
+                if (/(?:javascript|vbscript|data:text\/html):/i.test(value)) {
+                    node.removeAttribute(attribute.name);
+                    return;
+                }
+                if (['href', 'xlink:href', 'src'].includes(name) && value && !value.startsWith('#')) {
+                    node.removeAttribute(attribute.name);
+                    return;
+                }
+                if (name === 'style' && (
+                    /expression\s*\(/i.test(value) ||
+                    /@import/i.test(value) ||
+                    /url\s*\(\s*(?!#)/i.test(value)
+                )) {
+                    node.removeAttribute(attribute.name);
+                }
+            });
+        });
+
+        Array.from(root.attributes).forEach((attribute) => {
+            const name = attribute.name.toLowerCase();
+            const value = attribute.value.trim();
+            if (name.startsWith('on') || /(?:javascript|vbscript|data:text\/html):/i.test(value)) {
+                root.removeAttribute(attribute.name);
+            }
+        });
+
+        return new XMLSerializer().serializeToString(root);
+    } catch {
+        return '';
+    }
+}
+
+// Renders a sanitized SVG into all preview boxes, namespacing local gradient/filter IDs
+// so identical definitions across different sizes do not conflict.
 function renderSvgToBoxes(svgRaw) {
-    if (!svgRaw || !svgRaw.trim()) return;
+    const safeSvg = sanitizeSvgMarkup(svgRaw);
+    if (!safeSvg) return;
+
     ['svgLivePreview', 'svgLivePreview48', 'svgLivePreview24'].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
         try {
             const ns = 'dcx_' + id + '_';
-            let isolated = svgRaw
-                .replace(/\bid="([^"]+)"/g, (_, gid) => `id="${ns}${gid}"`)
-                .replace(/\burl\(#([^)]+)\)/g, (_, gid) => `url(#${ns}${gid})`)
-                .replace(/\bhref="#([^"]+)"/g, (_, gid) => `href="#${ns}${gid}"`)
-                .replace(/\bxlink:href="#([^"]+)"/g, (_, gid) => `xlink:href="#${ns}${gid}"`);
+            const isolated = safeSvg
+                .replace(/\bid="([^"]+)"/g, (_, gid) => \`id="\${ns}\${gid}"\`)
+                .replace(/url\(#([^)]+)\)/g, (_, gid) => \`url(#\${ns}\${gid})\`)
+                .replace(/href="#([^"]+)"/g, (_, gid) => \`href="#\${ns}\${gid}"\`)
+                .replace(/xlink:href="#([^"]+)"/g, (_, gid) => \`xlink:href="#\${ns}\${gid}"\`);
             el.innerHTML = isolated;
-            const s = el.querySelector('svg');
-            if (s) { s.style.width = '100%'; s.style.height = '100%'; }
-        } catch(_) {}
+            const svg = el.querySelector('svg');
+            if (svg) {
+                svg.style.width = '100%';
+                svg.style.height = '100%';
+            }
+        } catch {}
     });
 }
 
