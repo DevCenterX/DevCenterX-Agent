@@ -172,20 +172,42 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Logout helper to keep behavior consistent
-  function performLogout() {
+  async function performLogout() {
     try {
-      const keys = [
-        'devcenter_user_id','devcenter_isLoggedIn','devcenter_user','devcenter_user_name',
-        'devcenter_email','devcenter_avatar','devcenter_plan','devcenter_limit',
-        'devcenter_login_time','devcenter_datos','devcenter_session','devcenter_firebase_id_token','supabase_nombrepersona'
-      ];
-      keys.forEach(k => localStorage.removeItem(k));
-      sessionStorage.removeItem('devcenter_firebase_id_token');
-      console.log('✅ Sesión cerrada y token temporal eliminado');
-    } catch (e) {
-      console.warn('Error al limpiar sesión:', e);
+      const [appModule, authModule] = await Promise.all([
+        import('https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js')
+      ]);
+      const config = {
+        apiKey: 'AIzaSyCsgsrFZ_nTMrtK69f6815I0Hcc1kTASHY',
+        authDomain: 'devcenter-agent-48c86.firebaseapp.com',
+        projectId: 'devcenter-agent-48c86',
+        storageBucket: 'devcenter-agent-48c86.firebasestorage.app',
+        messagingSenderId: '911929994293',
+        appId: '1:929994293:web:1d08f68b4c507ee162557c'
+      };
+      const app = window.__DCX_APP || window.__DEVCENTER_FIREBASE_APP ||
+        appModule.getApps().find(entry => entry.options.projectId === config.projectId) ||
+        appModule.initializeApp(config);
+      await authModule.signOut(authModule.getAuth(app));
+    } catch (error) {
+      console.warn('No se pudo cerrar la sesión Firebase de forma remota:', error);
+    } finally {
+      try {
+        const keys = [
+          'devcenter_user_id','devcenter_isLoggedIn','devcenter_user','devcenter_user_name',
+          'devcenter_email','devcenter_avatar','devcenter_plan','devcenter_limit',
+          'devcenter_login_time','devcenter_datos','devcenter_session','devcenter_firebase_id_token','supabase_nombrepersona'
+        ];
+        keys.forEach(key => localStorage.removeItem(key));
+        sessionStorage.removeItem('devcenter_firebase_id_token');
+        sessionStorage.removeItem('devcenter_cached_profile');
+        console.log('✅ Sesión Firebase cerrada y datos temporales limpiados');
+      } catch (error) {
+        console.warn('Error al limpiar datos de sesión:', error);
+      }
+      window.location.replace('/agent.html');
     }
-    window.location.href = '/agent.html';
   }
 
   // Theme icons
