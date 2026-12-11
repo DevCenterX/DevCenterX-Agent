@@ -104,46 +104,95 @@
               </div>
             </div>
 
-            <div class="product-workspace">
-              <aside class="product-rail" aria-label="Herramientas del espacio">
-                <span class="product-rail-brand"><img src="/Images/DevCenter.png" alt="" width="22" height="22"></span>
-                <a class="product-rail-item active" href="/Programar/" aria-label="Abrir Programar" title="Programar"><i class="fa-solid fa-code" aria-hidden="true"></i></a>
-                <a class="product-rail-item" href="/chat/" aria-label="Abrir Chat" title="Chat"><i class="fa-regular fa-comments" aria-hidden="true"></i></a>
-                <a class="product-rail-item" href="/docs/" aria-label="Abrir Documentos" title="Documentos"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></a>
-                <span class="product-rail-spacer" aria-hidden="true"></span>
-                <a class="product-rail-item" href="/Ajustes/" aria-label="Abrir Ajustes" title="Ajustes"><i class="fa-solid fa-gear" aria-hidden="true"></i></a>
-              </aside>
-
+            <div class="product-workspace product-workspace--demo">
               <div class="product-workspace-main">
                 <div class="product-workspace-head">
-                  <strong>Vista del proyecto</strong>
-                  <span class="product-state"><span></span> En línea</span>
+                  <div>
+                    <span class="product-overline">DEMO EN VIVO</span>
+                    <strong>De una idea a una app</strong>
+                  </div>
+                  <span class="product-state"><span></span> Proyecto listo</span>
                 </div>
 
-                <div class="product-mode-tabs" role="tablist" aria-label="Ver una función">
-                  <button id="demoTabProgramar" class="product-mode-tab active" type="button" role="tab" aria-selected="true" aria-controls="productDemoPanel" data-mode="programar">Web</button>
-                  <button id="demoTabChat" class="product-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="productDemoPanel" data-mode="chat">IA</button>
-                  <button id="demoTabDocs" class="product-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="productDemoPanel" data-mode="docs">Docs</button>
-                </div>
+                <div class="product-demo-content product-demo-content--showcase">
+                  <div class="demo-request-card">
+                    <span class="demo-request-avatar" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.3" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 20c.6-3.5 2.8-5.3 6.5-5.3s5.9 1.8 6.5 5.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </span>
+                    <div class="demo-request-copy">
+                      <span>ALGUIEN PIDE</span>
+                      <p>«Crea una tienda online para una marca de café artesanal».</p>
+                    </div>
+                    <span class="demo-request-status">
+                      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      Listo
+                    </span>
+                  </div>
 
-                <div class="product-demo-content" id="productDemoPanel" role="tabpanel" aria-labelledby="demoTabProgramar">
-                  <div class="product-output">
-                    <div class="product-preview-panel">
-                      <div class="product-panel-head">
-                        <span><i class="fa-regular fa-window-maximize" aria-hidden="true"></i> Vista previa</span>
-                        <a class="preview-expand" href="/Programar/" aria-label="Abrir el espacio de programación" title="Abrir Programar"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></a>
-                      </div>
-                      <div class="mini-site">
-                        <div class="mini-site-nav">
-                          <span class="mini-site-mark">DX</span>
-                          <div class="mini-site-links" aria-hidden="true"><span>Proyectos</span><span>Contacto</span></div>
+                  <div class="demo-flow" aria-label="Petición recibida, creación automática y aplicación terminada">
+                    <span class="demo-flow-step"><span class="demo-flow-check">1</span> Idea</span>
+                    <span class="demo-flow-line" aria-hidden="true"></span>
+                    <span class="demo-flow-step"><span class="demo-flow-check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg></span> DevCenterX crea</span>
+                    <span class="demo-flow-line" aria-hidden="true"></span>
+                    <span class="demo-flow-step"><span class="demo-flow-check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg></span> App lista</span>
+                  </div>
+
+                  <div class="product-preview-panel demo-result-panel">
+                    <div class="product-panel-head">
+                      <span><i class="fa-solid fa-check-circle" aria-hidden="true"></i> Resultado generado</span>
+                      <a class="preview-expand" href="/Programar/" aria-label="Probar DevCenterX" title="Probar DevCenterX"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="demo-store">
+                      <nav class="demo-store-nav" aria-label="Navegación de la tienda de ejemplo">
+                        <span class="demo-store-brand">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.8 3.4C11.7 2.7 5.2 5.1 4 11.2c-.7 3.7 1.5 6.6 4.8 6.6 6.1 0 9.1-6.9 10-14.4Z" fill="currentColor"/><path d="M5 21c2.4-6.3 5.8-9.8 10.7-13.1" fill="none" stroke="#f7f2e9" stroke-width="1.5" stroke-linecap="round"/></svg>
+                          BRUMA
+                        </span>
+                        <div class="demo-store-links" aria-hidden="true"><span>Inicio</span><span>Tienda</span><span>Nosotros</span></div>
+                        <span class="demo-store-cart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 8H6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.2" fill="currentColor"/><circle cx="18" cy="20" r="1.2" fill="currentColor"/></svg></span>
+                      </nav>
+
+                      <section class="demo-store-hero" aria-label="Portada de la tienda creada">
+                        <div class="demo-store-copy">
+                          <span class="demo-store-eyebrow">CAFÉ DE ORIGEN · TOSTADO LOCAL</span>
+                          <h2>Un buen día empieza con buen café.</h2>
+                          <p>Granos selectos, tueste fresco y momentos para disfrutar.</p>
+                          <a href="/Published-apps/" class="demo-store-cta">Explorar café <span aria-hidden="true">↗</span></a>
+                          <div class="demo-store-note"><span aria-hidden="true">✳</span> De la finca a tu taza</div>
                         </div>
-                        <div class="mini-site-content">
-                          <span class="mini-site-eyebrow">DISEÑO · DESARROLLO</span>
-                          <strong id="demoPreviewTitle">Ideas claras. Proyectos que destacan.</strong>
-                          <p id="demoPreviewDescription">Diseña, construye y publica desde un mismo espacio.</p>
-                          <a class="mini-site-button" href="/Published-apps/">Ver proyectos <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        <div class="demo-store-art" role="img" aria-label="Ilustración de una taza de café rodeada de granos">
+                          <svg viewBox="0 0 320 250" aria-hidden="true">
+                            <defs>
+                              <radialGradient id="coffeeGlow" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#f6dfbb"/><stop offset="1" stop-color="#ddc09b"/></radialGradient>
+                              <linearGradient id="coffeeCup" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#ded4c5"/></linearGradient>
+                              <linearGradient id="coffeeLiquid" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#91522d"/><stop offset="1" stop-color="#422316"/></linearGradient>
+                            </defs>
+                            <circle cx="160" cy="124" r="104" fill="url(#coffeeGlow)"/>
+                            <circle cx="160" cy="124" r="88" fill="none" stroke="#fff8ed" stroke-width="1.5" stroke-dasharray="3 7" opacity=".8"/>
+                            <g fill="#68402b">
+                              <ellipse cx="53" cy="57" rx="13" ry="8" transform="rotate(-32 53 57)"/><path d="M46 52q8 5 15 10" fill="none" stroke="#d0a47c" stroke-width="2"/>
+                              <ellipse cx="265" cy="62" rx="13" ry="8" transform="rotate(34 265 62)"/><path d="M258 56q8 5 15 10" fill="none" stroke="#d0a47c" stroke-width="2"/>
+                              <ellipse cx="64" cy="188" rx="12" ry="7" transform="rotate(26 64 188)"/><path d="M57 183q8 5 14 10" fill="none" stroke="#d0a47c" stroke-width="2"/>
+                              <ellipse cx="253" cy="193" rx="14" ry="8" transform="rotate(-24 253 193)"/><path d="M245 188q8 5 15 10" fill="none" stroke="#d0a47c" stroke-width="2"/>
+                            </g>
+                            <ellipse cx="160" cy="207" rx="83" ry="12" fill="#9e7856" opacity=".22"/>
+                            <path d="M203 102h18c18 0 23 27 4 37l-22 7" fill="none" stroke="#fdfaf4" stroke-width="14" stroke-linecap="round"/>
+                            <path d="M203 102h18c18 0 23 27 4 37l-22 7" fill="none" stroke="#c7b7a3" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M91 92h124l-12 88c-2 17-14 26-31 26h-39c-17 0-29-9-31-26L91 92Z" fill="url(#coffeeCup)" stroke="#c7b7a3" stroke-width="2"/>
+                            <ellipse cx="153" cy="93" rx="62" ry="17" fill="#e5d7c6"/>
+                            <ellipse cx="153" cy="93" rx="53" ry="12" fill="url(#coffeeLiquid)"/>
+                            <path d="M142 90c-11-5-9-13-1-16m19 15c-10-7-5-13 1-17" fill="none" stroke="#fff1df" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+                            <path d="M111 131q41 12 83 0" fill="none" stroke="#e9dfd2" stroke-width="2"/>
+                            <path d="M137 151q16-12 32 0-16 13-32 0Z" fill="#c7a47f" opacity=".75"/>
+                          </svg>
                         </div>
+                      </section>
+
+                      <div class="demo-products-head"><span>UNA SELECCIÓN ESPECIAL</span><strong>Los favoritos</strong></div>
+                      <div class="demo-products">
+                        <article class="demo-product-card"><span class="demo-product-art demo-product-art--one"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M12 9h24l3 37H9l3-37Z" fill="#c68d59"/><path d="M12 9h24v7H12z" fill="#523524"/><path d="M16 27h16v11H16z" fill="#f8ebd7"/><path d="M19 32q5-6 10 0-5 7-10 0Z" fill="#825637"/></svg></span><span><strong>Origen Chiapas</strong><small>Tueste medio</small></span></article>
+                        <article class="demo-product-card"><span class="demo-product-art demo-product-art--two"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M12 9h24l3 37H9l3-37Z" fill="#a4a27a"/><path d="M12 9h24v7H12z" fill="#434b34"/><path d="M16 27h16v11H16z" fill="#f8ebd7"/><path d="M19 32q5-6 10 0-5 7-10 0Z" fill="#825637"/></svg></span><span><strong>Reserva Oaxaca</strong><small>Tueste claro</small></span></article>
+                        <article class="demo-product-card"><span class="demo-product-art demo-product-art--three"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M12 9h24l3 37H9l3-37Z" fill="#b7774b"/><path d="M12 9h24v7H12z" fill="#493025"/><path d="M16 27h16v11H16z" fill="#f8ebd7"/><path d="M19 32q5-6 10 0-5 7-10 0Z" fill="#825637"/></svg></span><span><strong>Finca Niebla</strong><small>Tueste intenso</small></span></article>
                       </div>
                     </div>
                   </div>

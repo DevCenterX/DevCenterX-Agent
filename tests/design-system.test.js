@@ -117,11 +117,12 @@ test('public landing clearly explains the product and offers a direct start acti
   assert.match(landingHtml, /href="#preguntas"/);
 });
 
-test('landing product preview exposes accessible tabs and expandable answers', () => {
-  assert.match(landingHtml, /role="tablist"/);
-  assert.match(landingHtml, /role="tab" aria-selected="true"/);
+test('landing product preview explains the complete request-to-result flow and keeps FAQ controls accessible', () => {
+  assert.match(landingHtml, /class="demo-request-card"/);
+  assert.match(landingHtml, /class="demo-flow" aria-label=/);
+  assert.match(landingHtml, /class="product-preview-panel demo-result-panel"/);
   assert.match(landingHtml, /class="faq-question" type="button" aria-expanded="false"/);
-  assert.match(landing, /aria-selected/);
+  assert.match(landing, /aria-expanded/);
   assert.match(landing, /answer\.hidden = !shouldOpen/);
 });
 
@@ -189,19 +190,21 @@ test('landing keeps the brand clear and moves all technologies in two horizontal
 });
 
 test('landing project preview is clean, readable and has no decorative card strip', () => {
-  assert.match(landingHtml, /class="product-preview-panel"/);
-  assert.match(landingHtml, /id="demoPreviewTitle"/);
+  assert.match(landingHtml, /class="product-preview-panel demo-result-panel"/);
+  assert.match(landingHtml, /class="demo-store-hero"/);
+  assert.match(landingHtml, /Un buen día empieza con buen café\./);
+  assert.match(landingHtml, /class="demo-products"/);
   assert.doesNotMatch(landingHtml, /mini-site-cards/);
-  assert.match(motionCss, /\.mini-site-content strong[\s\S]*?font-size:\s*clamp\(19px/);
-  assert.match(motionCss, /\.product-output[\s\S]*?grid-template-columns:\s*minmax\(0,\s*\.76fr\)/);
+  assert.match(motionCss, /\.demo-store-copy h2[\s\S]*?font-size:\s*clamp\(21px/);
+  assert.match(motionCss, /\.demo-products[\s\S]*?grid-template-columns:\s*repeat\(3/);
 });
 
 test('landing preview is uncluttered and has no pause-animation control', () => {
   assert.doesNotMatch(landingHtml, /hero-product-stage|hero-scene-image|hero-orbit-track|product-code-panel/);
-  assert.doesNotMatch(landingHtml, /data-motion-toggle|dcx-motion-toggle|product-request|demoPrompt/);
-  assert.match(landingHtml, /id=\"demoPreviewTitle\"/);
+  assert.doesNotMatch(landingHtml, /data-motion-toggle|dcx-motion-toggle|product-mode-tabs|demoTabProgramar|demoPreviewTitle|product-request/);
+  assert.match(landingHtml, /class=\"demo-request-card\"/);
   assert.match(motionCss, /\.hero-product \.product-window[\s\S]*?width:\s*100%/);
-  assert.match(motionCss, /\.product-output[\s\S]*?display:\s*block/);
+  assert.match(motionCss, /\.product-workspace--demo[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 });
 
 test('landing footer shows every configured DevCenterX social account and no WhatsApp', () => {
@@ -222,11 +225,11 @@ test('favicon artwork uses the original transparent brand mark without a forced 
 });
 
 test('landing feature cards, shortcuts and preview controls navigate to real routes', () => {
-  for (const route of ['/Programar/', '/chat/', '/docs/', '/Ajustes/', '/Published-apps/', '/Programar/crear-app/']) {
+  for (const route of ['/Programar/', '/chat/', '/docs/', '/Published-apps/', '/Programar/crear-app/']) {
     assert.ok(landingHtml.includes('href="' + route + '"'), 'Missing landing shortcut: ' + route);
   }
   assert.match(landingHtml, /class="capability-item" href="\/Programar\/"/);
   assert.match(landingHtml, /class="workflow-step-link" href="\/Programar\/crear-app\/"/);
   assert.match(landingHtml, /class="tool-link" href="\/chat\/"/);
-  assert.match(landingHtml, /role="tabpanel" aria-labelledby="demoTabProgramar"/);
+  assert.match(landingHtml, /href="\/Programar\/" aria-label="Probar DevCenterX"/);
 });

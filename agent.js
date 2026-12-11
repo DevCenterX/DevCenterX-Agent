@@ -32,50 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const demoModes = {
-    programar: {
-      title: 'Ideas claras. Proyectos que destacan.',
-      description: 'Diseña, construye y publica desde un mismo espacio.'
-    },
-    chat: {
-      title: 'Resuelve ideas con IA.',
-      description: 'Pregunta, conversa y avanza con contexto.'
-    },
-    docs: {
-      title: 'Todo tu trabajo, en orden.',
-      description: 'Crea documentos listos para compartir.'
-    }
-  };
-
-  const modeButtons = [...document.querySelectorAll('.product-mode-tab')];
-  const demoPreviewTitle = document.getElementById('demoPreviewTitle');
-  const demoPreviewDescription = document.getElementById('demoPreviewDescription');
-
-  modeButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      const mode = button.dataset.mode;
-      const content = demoModes[mode];
-      if (!content) return;
-
-      modeButtons.forEach(item => {
-        const active = item === button;
-        item.classList.toggle('active', active);
-        item.setAttribute('aria-selected', String(active));
-      });
-
-      if (demoPreviewTitle) demoPreviewTitle.textContent = content.title;
-      if (demoPreviewDescription) demoPreviewDescription.textContent = content.description;
-      const demoPanel = document.getElementById('productDemoPanel');
-      if (demoPanel) demoPanel.setAttribute('aria-labelledby', button.id);
-      const demoContent = document.querySelector('.product-demo-content');
-      if (demoContent) {
-        demoContent.classList.remove('demo-refresh');
-        void demoContent.offsetWidth;
-        demoContent.classList.add('demo-refresh');
-      }
-    });
-  });
-
   document.querySelectorAll('.faq-question').forEach(button => {
     button.addEventListener('click', () => {
       const item = button.closest('.faq-item');
