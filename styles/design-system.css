@@ -623,7 +623,7 @@ html[data-dcx-layout="landing"] .hero-content {
 html[data-dcx-layout="landing"] .badge-pill {
   border: 1px solid var(--dcx-border);
   border-radius: 999px;
-  background: rgba(16, 26, 41, .76);
+  background: var(--dcx-surface);
   color: var(--dcx-accent-strong);
 }
 
@@ -1011,7 +1011,7 @@ html[data-dcx-layout="dashboard"] :is(.apps-container, .settings-container, .usa
 html[data-dcx-layout="dashboard"] :is(.apps-card, .settings-card, .usage-card, .published-card) {
   border: 1px solid var(--dcx-border);
   border-radius: var(--dcx-radius-lg);
-  background: linear-gradient(145deg, var(--dcx-surface), rgba(16, 27, 43, .92));
+  background: linear-gradient(145deg, var(--dcx-surface-raised), var(--dcx-surface));
   box-shadow: 0 4px 18px rgba(0, 0, 0, .055);
   transition: border-color var(--dcx-motion), background var(--dcx-motion), box-shadow var(--dcx-motion), transform var(--dcx-motion);
 }
@@ -1195,7 +1195,7 @@ html[data-dcx-ui="2026"] :is(.fast-launch-card, .app-catalog-card, .feature-card
   }
 
   html[data-dcx-ui="2026"] :is(.modal, .modal-content, .preview-modal, .preview-modal-content) {
-    width: min(100% - 24px, 560px);
+    width: min(calc(100% - 24px), 560px);
     max-width: calc(100vw - 24px);
     max-height: calc(100dvh - 24px);
     overflow: auto;

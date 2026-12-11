@@ -597,7 +597,7 @@ html[data-dcx-layout="legal"] body {
 
 html[data-dcx-layout="legal"] main,
 html[data-dcx-layout="legal"] article {
-  width: min(100% - 32px, 920px);
+  width: min(calc(100% - 32px), 920px);
   margin-inline: auto;
   padding-block: clamp(28px, 5vw, 60px);
 }
@@ -656,5 +656,33 @@ html[data-dcx-layout="legal"] h2 {
   html[data-dcx-ui="2026"] .landing-main * {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+
+/* Final token parity: keep surfaces correct in both theme modes. */
+html[data-dcx-layout="chat"] .header {
+  background: var(--dcx-sidebar);
+}
+
+html[data-dcx-layout="chat"] .input-container {
+  background: var(--dcx-surface);
+}
+
+@media (max-width: 760px) {
+  html[data-dcx-layout="editor"] .nav-center {
+    display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+
+  html[data-dcx-layout="editor"] .app-title {
+    max-width: 116px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 10px;
   }
 }
