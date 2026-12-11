@@ -161,11 +161,17 @@ test('landing reveal sections stay visible without requiring scroll or animation
   assert.match(motionCss, /\.will-reveal\s*\{[\s\S]*?opacity:\s*1\s*!important;[\s\S]*?transform:\s*none\s*!important/);
 });
 
-test('landing keeps the brand clear and shows all technologies as visible links', () => {
+test('landing keeps the brand clear and moves all technologies in two horizontal lanes', () => {
   assert.match(landingHtml, /class="landing-brand-symbol"/);
   assert.doesNotMatch(landingHtml, /landing-brand-social-orbit/);
-  assert.match(landingHtml, /class="tech-grid"/);
-  assert.equal((landingHtml.match(/class="tech-pill"/g) || []).length, 11);
+  assert.match(landingHtml, /class="tech-marquee-stack"/);
+  assert.equal((landingHtml.match(/class="tech-marquee-row /g) || []).length, 2);
+  assert.equal((landingHtml.match(/class="tech-pill"/g) || []).length, 22);
+  assert.match(landingHtml, /aria-hidden="true" inert/);
+  assert.match(motionCss, /@keyframes dcxTechnologyDrift/);
+  assert.match(motionCss, /tech-marquee-row--services \.tech-marquee-track[\s\S]*?animation-direction:\s*reverse/);
+  assert.match(motionCss, /prefers-reduced-motion:\s*reduce[\s\S]*?tech-marquee-track/);
+  assert.match(motionCss, /data-motion-paused="true"[\s\S]*?tech-marquee-track/);
   for (const url of [
     'https://developer.mozilla.org/en-US/docs/Web/HTML',
     'https://developer.mozilla.org/en-US/docs/Web/CSS',
@@ -179,6 +185,22 @@ test('landing keeps the brand clear and shows all technologies as visible links'
     'https://github.com/DevCenterX',
     'https://docs.github.com/en/actions'
   ]) assert.ok(landingHtml.includes('href="' + url + '"'), 'Missing technology link: ' + url);
+});
+
+test('landing project preview is clean, readable and has no decorative card strip', () => {
+  assert.match(landingHtml, /class="product-preview-panel"/);
+  assert.match(landingHtml, /id="demoPreviewTitle"/);
+  assert.doesNotMatch(landingHtml, /mini-site-cards/);
+  assert.match(motionCss, /\.mini-site-content strong[\s\S]*?font-size:\s*clamp\(19px/);
+  assert.match(motionCss, /\.product-output[\s\S]*?grid-template-columns:\s*minmax\(0,\s*\.76fr\)/);
+});
+
+test('landing preview prioritizes the project result and keeps a real motion control', () => {
+  assert.doesNotMatch(landingHtml, /hero-product-stage|hero-scene-image|hero-orbit-track/);
+  assert.doesNotMatch(landingHtml, /product-code-panel/);
+  assert.match(landingHtml, /product-window-actions[\s\S]*?data-motion-toggle/);
+  assert.match(motionCss, /\.hero-product \.product-window[\s\S]*?width:\s*100%/);
+  assert.match(motionCss, /\.product-output[\s\S]*?display:\s*block/);
 });
 
 test('landing feature cards, shortcuts and preview controls navigate to real routes', () => {

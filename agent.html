@@ -94,18 +94,6 @@
         </div>
 
         <div class="hero-product" data-enter>
-          <div class="hero-product-stage" aria-label="Entorno de desarrollo de DevCenterX">
-            <img class="hero-scene-image" src="/Images/dcx-workspace-scene.svg" alt="Espacio de desarrollo con una pantalla de código y rutas de conexión">
-            <div class="hero-scene-scrim" aria-hidden="true"></div>
-            <div class="hero-orbit-core" aria-hidden="true"><img src="/Images/DevCenter.png" alt=""></div>
-            <div class="hero-orbit-track" aria-hidden="true">
-              <span class="hero-orbit-node hero-orbit-gemini"><img src="/assets/icons/gemini.svg" alt=""></span>
-              <span class="hero-orbit-node hero-orbit-firebase"><img src="/assets/icons/firebase.svg" alt=""></span>
-              <span class="hero-orbit-node hero-orbit-vercel"><img src="/assets/icons/vercel.svg" alt=""></span>
-            </div>
-            <div class="hero-scene-meta" aria-hidden="true"><span class="hero-scene-meta-line"></span><span>Programa · Conversa · Construye</span></div>
-          </div>
-          <button class="dcx-motion-toggle" type="button" data-motion-toggle aria-label="Pausar animaciones" aria-pressed="false"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
           <div class="product-window" data-ui="true">
             <div class="product-window-bar">
               <div class="product-window-brand">
@@ -114,8 +102,11 @@
                 <span class="product-window-divider">/</span>
                 <span class="product-project-name">Mi proyecto</span>
               </div>
-              <div class="product-window-actions" aria-hidden="true">
-                <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
+              <div class="product-window-actions">
+                <button class="dcx-motion-toggle" type="button" data-motion-toggle aria-label="Pausar animaciones" aria-pressed="false" title="Pausar o reanudar el movimiento">
+                  <i class="fa-solid fa-pause" aria-hidden="true"></i>
+                  <span>Movimiento</span>
+                </button>
               </div>
             </div>
 
@@ -155,22 +146,6 @@
                   </div>
 
                   <div class="product-output">
-                    <div class="product-code-panel">
-                      <div class="product-panel-head">
-                        <span><i class="fa-solid fa-code" aria-hidden="true"></i> Editor</span>
-                        <span class="product-file-tab">index.html</span>
-                      </div>
-                      <div class="product-code" aria-label="Vista de código">
-                        <div><span class="code-number">01</span><span class="code-tag">&lt;main&gt;</span></div>
-                        <div><span class="code-number">02</span><span class="code-indent"></span><span class="code-tag">&lt;section</span> <span class="code-attr">class</span>=<span class="code-value">"inicio"</span><span class="code-tag">&gt;</span></div>
-                        <div><span class="code-number">03</span><span class="code-indent"></span><span class="code-tag">&lt;h1&gt;</span>Mi portafolio<span class="code-tag">&lt;/h1&gt;</span></div>
-                        <div><span class="code-number">04</span><span class="code-indent"></span><span class="code-tag">&lt;p&gt;</span>Mis proyectos<span class="code-tag">&lt;/p&gt;</span></div>
-                        <div><span class="code-number">05</span><span class="code-indent"></span><span class="code-tag">&lt;/section&gt;</span></div>
-                        <div><span class="code-number">06</span><span class="code-tag">&lt;/main&gt;</span></div>
-                      </div>
-                      <div class="product-code-footer"><span>HTML</span><span>Vista ilustrativa</span></div>
-                    </div>
-
                     <div class="product-preview-panel">
                       <div class="product-panel-head">
                         <span><i class="fa-regular fa-window-maximize" aria-hidden="true"></i> Vista previa</span>
@@ -184,7 +159,6 @@
                           <p id="demoPreviewDescription">Una página para mostrar mi trabajo y compartir mis ideas.</p>
                           <a class="mini-site-button" href="/Published-apps/">Ver proyectos</a>
                         </div>
-                        <div class="mini-site-cards"><span></span><span></span><span></span></div>
                       </div>
                     </div>
                   </div>
@@ -212,18 +186,45 @@
           </div>
           <span class="tech-ribbon-status"><span></span> Ecosistema de desarrollo</span>
         </div>
-        <div class="tech-grid" aria-label="Tecnologías y servicios oficiales">
-          <a class="tech-pill" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-html5 tech-logo tech-logo--html" aria-hidden="true"></i><span>HTML5</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
-          <a class="tech-pill" href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-css3-alt tech-logo tech-logo--css" aria-hidden="true"></i><span>CSS3</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
-          <a class="tech-pill" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-js tech-logo tech-logo--js" aria-hidden="true"></i><span>JavaScript</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
-          <a class="tech-pill" href="https://lit.dev/" target="_blank" rel="noopener noreferrer"><span class="tech-monogram tech-monogram--lit">Lit</span><span>Lit</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
-          <a class="tech-pill" href="https://vite.dev/" target="_blank" rel="noopener noreferrer"><span class="tech-monogram tech-monogram--vite">V</span><span>Vite</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
-          <a class="tech-pill" href="https://nodejs.org/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-node-js tech-logo tech-logo--node" aria-hidden="true"></i><span>Node.js</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
-          <a class="tech-pill" href="https://ai.google.dev/" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/gemini.svg" class="tech-logo tech-logo--gemini" alt="" loading="lazy"><span>Google Gemini</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
-          <a class="tech-pill" href="https://firebase.google.com/docs" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/firebase.svg" class="tech-logo tech-logo--firebase" alt="" loading="lazy"><span>Firebase · Firestore</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
-          <a class="tech-pill" href="https://vercel.com/docs" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/vercel.svg" class="tech-logo tech-logo--vercel" alt="" loading="lazy"><span>Vercel</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
-          <a class="tech-pill" href="https://github.com/DevCenterX" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github tech-logo tech-logo--github" aria-hidden="true"></i><span>GitHub</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
-          <a class="tech-pill" href="https://docs.github.com/en/actions" target="_blank" rel="noopener noreferrer"><span class="tech-monogram tech-monogram--actions">GH</span><span>GitHub Actions</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+        <div class="tech-marquee-stack" aria-label="Tecnologías y servicios oficiales">
+        <div class="tech-marquee-row tech-marquee-row--core" aria-label="Lenguajes y herramientas de desarrollo">
+          <div class="tech-marquee-track">
+          <div class="tech-marquee-group">
+<a class="tech-pill" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-html5 tech-logo tech-logo--html" aria-hidden="true"></i><span>HTML5</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-css3-alt tech-logo tech-logo--css" aria-hidden="true"></i><span>CSS3</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-js tech-logo tech-logo--js" aria-hidden="true"></i><span>JavaScript</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" href="https://lit.dev/" target="_blank" rel="noopener noreferrer"><span class="tech-monogram tech-monogram--lit">Lit</span><span>Lit</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" href="https://vite.dev/" target="_blank" rel="noopener noreferrer"><span class="tech-monogram tech-monogram--vite">V</span><span>Vite</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" href="https://nodejs.org/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-node-js tech-logo tech-logo--node" aria-hidden="true"></i><span>Node.js</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+          </div>
+          <div class="tech-marquee-group" aria-hidden="true" inert>
+<a class="tech-pill" tabindex="-1" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-html5 tech-logo tech-logo--html" aria-hidden="true"></i><span>HTML5</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" tabindex="-1" href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-css3-alt tech-logo tech-logo--css" aria-hidden="true"></i><span>CSS3</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" tabindex="-1" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-js tech-logo tech-logo--js" aria-hidden="true"></i><span>JavaScript</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" tabindex="-1" href="https://lit.dev/" target="_blank" rel="noopener noreferrer"><span class="tech-monogram tech-monogram--lit">Lit</span><span>Lit</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" tabindex="-1" href="https://vite.dev/" target="_blank" rel="noopener noreferrer"><span class="tech-monogram tech-monogram--vite">V</span><span>Vite</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" tabindex="-1" href="https://nodejs.org/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-node-js tech-logo tech-logo--node" aria-hidden="true"></i><span>Node.js</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+          </div>
+          </div>
+        </div>
+        <div class="tech-marquee-row tech-marquee-row--services" aria-label="Servicios de IA, nube y despliegue">
+          <div class="tech-marquee-track">
+          <div class="tech-marquee-group">
+<a class="tech-pill" href="https://ai.google.dev/" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/gemini.svg" class="tech-logo tech-logo--gemini" alt="" loading="lazy"><span>Google Gemini</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" href="https://firebase.google.com/docs" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/firebase.svg" class="tech-logo tech-logo--firebase" alt="" loading="lazy"><span>Firebase · Firestore</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" href="https://vercel.com/docs" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/vercel.svg" class="tech-logo tech-logo--vercel" alt="" loading="lazy"><span>Vercel</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" href="https://github.com/DevCenterX" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github tech-logo tech-logo--github" aria-hidden="true"></i><span>GitHub</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" href="https://docs.github.com/en/actions" target="_blank" rel="noopener noreferrer"><span class="tech-monogram tech-monogram--actions">GH</span><span>GitHub Actions</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+          </div>
+          <div class="tech-marquee-group" aria-hidden="true" inert>
+<a class="tech-pill" tabindex="-1" href="https://ai.google.dev/" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/gemini.svg" class="tech-logo tech-logo--gemini" alt="" loading="lazy"><span>Google Gemini</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" tabindex="-1" href="https://firebase.google.com/docs" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/firebase.svg" class="tech-logo tech-logo--firebase" alt="" loading="lazy"><span>Firebase · Firestore</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" tabindex="-1" href="https://vercel.com/docs" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/vercel.svg" class="tech-logo tech-logo--vercel" alt="" loading="lazy"><span>Vercel</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" tabindex="-1" href="https://github.com/DevCenterX" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github tech-logo tech-logo--github" aria-hidden="true"></i><span>GitHub</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+<a class="tech-pill" tabindex="-1" href="https://docs.github.com/en/actions" target="_blank" rel="noopener noreferrer"><span class="tech-monogram tech-monogram--actions">GH</span><span>GitHub Actions</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+          </div>
+          </div>
+        </div>
         </div>
       </div>
     </section>
