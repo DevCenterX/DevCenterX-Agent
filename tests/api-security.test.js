@@ -32,11 +32,11 @@ function createMockResponse() {
 }
 
 test('trusted origins are exact and preview-scoped', () => {
-  assert.equal(isAllowedOrigin('https://devcenterx.vercel.app'), true);
   assert.equal(isAllowedOrigin('https://devcenterx-agent.vercel.app'), true);
+  assert.equal(isAllowedOrigin('https://devcenterx.vercel.app'), false);
+  assert.equal(isAllowedOrigin('https://devcenterx-devcenterx.vercel.app'), false);
+  assert.equal(isAllowedOrigin('https://devcenterx-git-main-devcenterx.vercel.app'), false);
   assert.equal(isAllowedOrigin('https://devcenterx.com'), true);
-  assert.equal(isAllowedOrigin('https://devcenterx-devcenterx.vercel.app'), true);
-  assert.equal(isAllowedOrigin('https://devcenterx-git-main-devcenterx.vercel.app'), true);
   assert.equal(isAllowedOrigin('https://devcenterx-agent-abc123-devcenterx.vercel.app'), true);
   assert.equal(isAllowedOrigin('https://devcenterx.vercel.app.attacker.example'), false);
   assert.equal(isAllowedOrigin('https://devcenterx-agent-abc123.vercel.app.attacker.example'), false);
@@ -124,10 +124,10 @@ test('private API preflight advertises only the methods required by that endpoin
   const response = createMockResponse();
   await deleteProjectHandler({
     method: 'OPTIONS',
-    headers: { origin: 'https://devcenterx.vercel.app' },
+    headers: { origin: 'https://devcenterx-agent.vercel.app' },
   }, response);
 
   assert.equal(response.statusCode, 204);
-  assert.equal(response.headers['access-control-allow-origin'], 'https://devcenterx.vercel.app');
+  assert.equal(response.headers['access-control-allow-origin'], 'https://devcenterx-agent.vercel.app');
   assert.equal(response.headers['access-control-allow-methods'], 'DELETE, OPTIONS');
 });

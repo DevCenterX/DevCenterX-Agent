@@ -1,7 +1,7 @@
 
 
 # Estructura de Firebase Firestore - DevCenterX (Referencia)
-Web: https://devcenterx.vercel.app
+Web: https://devcenterx-agent.vercel.app
 
 
 Tu base de datos Firebase (`devcenter-agent-48c86`) tiene 3 colecciones principales:

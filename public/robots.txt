@@ -9,7 +9,7 @@ Allow: /terminos-de-servicio/
 Allow: /politica-de-privacidad/
 Disallow: /api/
 Disallow: /admin/
-Sitemap: https://devcenterx.vercel.app/sitemap.xml
+Sitemap: https://devcenterx-agent.vercel.app/sitemap.xml
 
 # Google
 User-agent: Googlebot
