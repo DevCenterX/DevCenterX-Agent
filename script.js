@@ -90,9 +90,10 @@ document.addEventListener('DOMContentLoaded', () => {
     try { const v = localStorage.getItem('devcenter_theme'); return v ? JSON.parse(v) : null; } catch(e) { return null; }
   }
   function applyTheme(theme) {
-    document.body.classList.remove('dark-theme','light-theme');
-    if (theme === 'dark') document.body.classList.add('dark-theme');
-    if (theme === 'light') document.body.classList.add('light-theme');
+    const themeRoots = [document.documentElement, document.body].filter(Boolean);
+    themeRoots.forEach(root => root.classList.remove('dark-theme', 'light-theme'));
+    if (theme === 'dark') themeRoots.forEach(root => root.classList.add('dark-theme'));
+    if (theme === 'light') themeRoots.forEach(root => root.classList.add('light-theme'));
     // marcar iconos activos
     optionsThemeIcons.forEach(ic => ic.classList.toggle('active', ic.dataset.theme === theme));
     document.querySelectorAll('.theme-icon').forEach(ic => ic.classList.toggle('active', ic.dataset.theme === theme));

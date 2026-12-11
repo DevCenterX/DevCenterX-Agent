@@ -31,6 +31,7 @@
 }
 
 :root[data-dcx-ui="2026"].light-theme,
+html[data-dcx-ui="2026"][data-theme="light"],
 html[data-dcx-ui="2026"] body.light-theme {
   color-scheme: light;
   --dcx-bg: #f4f7fb;
@@ -797,6 +798,7 @@ html[data-dcx-layout="landing"] .landing-footer {
 }
 
 :root[data-dcx-ui="2026"].light-theme,
+html[data-dcx-ui="2026"][data-theme="light"],
 html[data-dcx-ui="2026"] body.light-theme {
   --dcx-bg: #f5f8fc;
   --dcx-bg-soft: #edf3f9;
@@ -1199,5 +1201,38 @@ html[data-dcx-ui="2026"] :is(.fast-launch-card, .app-catalog-card, .feature-card
     max-width: calc(100vw - 24px);
     max-height: calc(100dvh - 24px);
     overflow: auto;
+  }
+}
+
+
+/* Follow the operating system until a user explicitly chooses a theme. */
+@media (prefers-color-scheme: light) {
+  html[data-dcx-ui="2026"][data-dcx-layout="dashboard"]:not(.dark-theme):not(.light-theme),
+  html[data-dcx-ui="2026"][data-dcx-layout="landing"]:not(.dark-theme):not(.light-theme) {
+    color-scheme: light;
+    --dcx-bg: #f5f8fc;
+    --dcx-bg-soft: #edf3f9;
+    --dcx-sidebar: rgba(255, 255, 255, .94);
+    --dcx-surface: #ffffff;
+    --dcx-surface-raised: #ffffff;
+    --dcx-surface-hover: #f1f6fc;
+    --dcx-input: #f8fafd;
+    --dcx-text: #111c2d;
+    --dcx-muted: #52647c;
+    --dcx-subtle: #78879b;
+    --dcx-border: rgba(27, 52, 85, .10);
+    --dcx-border-strong: rgba(27, 52, 85, .17);
+    --dcx-accent: #176bdd;
+    --dcx-accent-strong: #008caf;
+    --dcx-accent-soft: rgba(23, 107, 221, .09);
+    --dcx-shadow: 0 22px 58px rgba(28, 55, 91, .10);
+    --dcx-shadow-soft: 0 10px 30px rgba(28, 55, 91, .07);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-dcx-layout="landing"] .flow-hidden {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

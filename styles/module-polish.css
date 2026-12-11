@@ -686,3 +686,61 @@ html[data-dcx-layout="chat"] .input-container {
     font-size: 10px;
   }
 }
+
+/* Chat welcome illustration: keep injected SVG artwork within its icon slot. */
+html[data-dcx-layout="chat"] .welcome-message .welcome-icon {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  flex: 0 0 80px;
+  margin: 0 auto 1.5rem;
+}
+
+html[data-dcx-layout="chat"] .welcome-message .welcome-icon > svg {
+  display: block;
+  width: 80px !important;
+  height: 80px !important;
+  max-width: 80px;
+  max-height: 80px;
+}
+
+/* Creator light theme: retain readable text instead of the dark-surface gradient. */
+html[data-dcx-layout="create-app"][data-theme="light"] .topbar {
+  background: rgba(255, 255, 255, .88);
+  border-bottom-color: var(--dcx-border);
+}
+
+html[data-dcx-layout="create-app"][data-theme="light"] .logo,
+html[data-dcx-layout="create-app"][data-theme="light"] .back-btn {
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="create-app"][data-theme="light"] .status-pill {
+  border-color: var(--dcx-border);
+  background: var(--dcx-surface);
+  color: var(--dcx-muted);
+}
+
+html[data-dcx-layout="create-app"][data-theme="light"] .back-btn {
+  border-color: var(--dcx-border-strong);
+  background: var(--dcx-surface);
+}
+
+html[data-dcx-layout="create-app"][data-theme="light"] .card {
+  border-color: var(--dcx-border-strong);
+  background: rgba(255, 255, 255, .94);
+  box-shadow: var(--dcx-shadow);
+}
+
+html[data-dcx-layout="create-app"][data-theme="light"] .card-title {
+  background: none;
+  background-clip: border-box;
+  color: var(--dcx-text);
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: var(--dcx-text);
+}
+
+html[data-dcx-layout="create-app"][data-theme="light"] .card-subtitle {
+  color: var(--dcx-muted);
+}

@@ -171,36 +171,43 @@
         rootMargin: "0px 0px -50px 0px"
       };
 
-      const flowObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('flow-visible');
-            flowObserver.unobserve(entry.target);
-          }
-        });
-      }, observerOptions);
+      const flowObserver = typeof IntersectionObserver === 'function'
+        ? new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('flow-visible');
+                flowObserver.unobserve(entry.target);
+              }
+            });
+          }, observerOptions)
+        : null;
+
+      const revealFlowElement = (element) => {
+        if (flowObserver) flowObserver.observe(element);
+        else element.classList.add('flow-visible');
+      };
 
       // Asignar elementos simples
-      document.querySelectorAll('.badge-pill, .landing-hero-title, .landing-hero-subtitle, .landing-prompt-container').forEach(el => flowObserver.observe(el));
-      document.querySelectorAll('.section-title, .section-subtitle').forEach(el => flowObserver.observe(el));
+      document.querySelectorAll('.badge-pill, .landing-hero-title, .landing-hero-subtitle, .landing-prompt-container').forEach(revealFlowElement);
+      document.querySelectorAll('.section-title, .section-subtitle').forEach(revealFlowElement);
 
       // Asignar retraso escalonado (staggered delay) para cuadrículas
       document.querySelectorAll('.features-grid .feature-card').forEach((el, index) => {
         el.style.transitionDelay = `${index * 0.15}s`;
-        flowObserver.observe(el);
+        revealFlowElement(el);
       });
 
       document.querySelectorAll('.benefits-flex .benefit-item').forEach((el, index) => {
         el.style.transitionDelay = `${index * 0.15}s`;
-        flowObserver.observe(el);
+        revealFlowElement(el);
       });
 
       document.querySelectorAll('.faq-container .faq-item').forEach((el, index) => {
         el.style.transitionDelay = `${index * 0.1}s`;
-        flowObserver.observe(el);
+        revealFlowElement(el);
       });
 
       const extraElements = document.querySelectorAll('.tech-grid-wrapper, .orbit-wrapper, .cta-content-wrapper');
-      extraElements.forEach(el => flowObserver.observe(el));
+      extraElements.forEach(revealFlowElement);
 
     });
