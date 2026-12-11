@@ -13,6 +13,7 @@ const dashboardHtml = readFileSync(new URL('../index.html', import.meta.url), 'u
 const landing = readFileSync(new URL('../agent.js', import.meta.url), 'utf8');
 const landingCss = readFileSync(new URL('../agent.css', import.meta.url), 'utf8');
 const motionCss = readFileSync(new URL('../styles/live-motion.css', import.meta.url), 'utf8');
+const landingWorkspaceCss = readFileSync(new URL('../styles/landing-workspace.css', import.meta.url), 'utf8');
 const creatorHtml = readFileSync(new URL('../Programar/crear-app/index.html', import.meta.url), 'utf8');
 const landingHtml = readFileSync(new URL('../agent.html', import.meta.url), 'utf8');
 const faviconSvg = readFileSync(new URL('../favicon.svg', import.meta.url), 'utf8');
@@ -118,9 +119,13 @@ test('public landing clearly explains the product and offers a direct start acti
 });
 
 test('landing product preview explains the complete request-to-result flow and keeps FAQ controls accessible', () => {
-  assert.match(landingHtml, /class="demo-request-card"/);
-  assert.match(landingHtml, /class="demo-flow" aria-label=/);
-  assert.match(landingHtml, /class="product-preview-panel demo-result-panel"/);
+  assert.match(landingHtml, /href="\/styles\/landing-workspace.css"/);
+  assert.match(landingHtml, /class="demo-suite-sidebar"/);
+  assert.match(landingHtml, /class="demo-suite-prompt"/);
+  assert.match(landingHtml, /class="demo-suite-results"/);
+  assert.match(landingHtml, /class="demo-suite-app-card"/);
+  assert.match(landingHtml, /class="demo-suite-mini-card demo-suite-chat-card"/);
+  assert.match(landingHtml, /class="demo-suite-mini-card demo-suite-doc-card"/);
   assert.match(landingHtml, /class="faq-question" type="button" aria-expanded="false"/);
   assert.match(landing, /aria-expanded/);
   assert.match(landing, /answer\.hidden = !shouldOpen/);
@@ -190,30 +195,31 @@ test('landing keeps the brand clear and moves all technologies in two horizontal
 });
 
 test('landing project preview is clean, readable and has no decorative card strip', () => {
-  assert.match(landingHtml, /class="product-preview-panel demo-result-panel"/);
-  assert.match(landingHtml, /class="demo-store-hero"/);
-  assert.match(landingHtml, /Un buen día empieza con buen café\./);
-  assert.match(landingHtml, /class="demo-products"/);
-  assert.doesNotMatch(landingHtml, /mini-site-cards/);
-  assert.match(motionCss, /\.demo-store-copy h2[\s\S]*?font-size:\s*clamp\(21px/);
-  assert.match(motionCss, /\.demo-products[\s\S]*?grid-template-columns:\s*repeat\(3/);
+  assert.match(landingHtml, /Programación/);
+  assert.match(landingHtml, /Chat IA/);
+  assert.match(landingHtml, /Documentos/);
+  assert.match(landingHtml, /Apps y archivos/);
+  assert.match(landingHtml, /Publicación/);
+  assert.doesNotMatch(landingHtml, /BRUMA|café artesanal|demo-store/);
+  assert.match(landingWorkspaceCss, /\.demo-suite-results[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1\.1fr\)/);
+  assert.match(landingWorkspaceCss, /\.demo-suite-side-results/);
+  assert.match(landingWorkspaceCss, /\.demo-suite-mini-card/);
 });
 
 test('landing hero stacks cleanly at tablet widths instead of compressing the headline and preview', () => {
-  assert.match(motionCss, /@media \(min-width:\s*821px\) and \(max-width:\s*1000px\)[\s\S]*?\.landing-hero-inner[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/);
-  assert.match(motionCss, /@media \(min-width:\s*821px\) and \(max-width:\s*1000px\)[\s\S]*?\.hero-product[\s\S]*?max-width:\s*760px/);
+  assert.match(landingWorkspaceCss, /@media \(min-width:\s*821px\) and \(max-width:\s*1100px\)[\s\S]*?\.landing-hero-inner[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.match(landingWorkspaceCss, /@media \(min-width:\s*821px\) and \(max-width:\s*1100px\)[\s\S]*?\.hero-product[\s\S]*?max-width:\s*760px/);
 });
 
 test('landing hero content is visible immediately without an entry animation delay', () => {
-  assert.match(motionCss, /html\[data-dcx-layout=\"landing\"\] \[data-enter\][\s\S]*?opacity:\s*1[\s\S]*?animation:\s*none/);
+  assert.match(landingWorkspaceCss, /html\[data-dcx-layout=\"landing\"\] \[data-enter\][\s\S]*?opacity:\s*1[\s\S]*?animation:\s*none/);
 });
 
 test('landing preview is uncluttered and has no pause-animation control', () => {
   assert.doesNotMatch(landingHtml, /hero-product-stage|hero-scene-image|hero-orbit-track|product-code-panel/);
-  assert.doesNotMatch(landingHtml, /data-motion-toggle|dcx-motion-toggle|product-mode-tabs|demoTabProgramar|demoPreviewTitle|product-request/);
-  assert.match(landingHtml, /class=\"demo-request-card\"/);
-  assert.match(motionCss, /\.hero-product \.product-window[\s\S]*?width:\s*100%/);
-  assert.match(motionCss, /\.product-workspace--demo[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.doesNotMatch(landingHtml, /data-motion-toggle|dcx-motion-toggle|product-mode-tabs|demoTabProgramar|demoPreviewTitle|demo-request-card|demo-store/);
+  assert.match(landingHtml, /class=\"product-workspace product-workspace--demo product-workspace--suite\"/);
+  assert.match(landingWorkspaceCss, /\.product-workspace--suite[\s\S]*?grid-template-columns:\s*100px minmax\(0,1fr\)/);
 });
 
 test('landing footer shows every configured DevCenterX social account and no WhatsApp', () => {
@@ -240,5 +246,7 @@ test('landing feature cards, shortcuts and preview controls navigate to real rou
   assert.match(landingHtml, /class="capability-item" href="\/Programar\/"/);
   assert.match(landingHtml, /class="workflow-step-link" href="\/Programar\/crear-app\/"/);
   assert.match(landingHtml, /class="tool-link" href="\/chat\/"/);
-  assert.match(landingHtml, /href="\/Programar\/" aria-label="Probar DevCenterX"/);
+  assert.match(landingHtml, /href="\/Programar\/" class="demo-suite-nav-item"/);
+  assert.match(landingHtml, /href="\/chat\/" class="demo-suite-nav-item"/);
+  assert.match(landingHtml, /href="\/docs\/" class="demo-suite-nav-item"/);
 });

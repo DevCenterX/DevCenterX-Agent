@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="/styles/design-system.css">
   <link rel="stylesheet" href="/styles/module-polish.css">
   <link rel="stylesheet" href="/styles/live-motion.css">
+  <link rel="stylesheet" href="/styles/landing-workspace.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="mask-icon" href="/favicon.svg" color="#F0443B">
@@ -104,96 +105,80 @@
               </div>
             </div>
 
-            <div class="product-workspace product-workspace--demo">
-              <div class="product-workspace-main">
-                <div class="product-workspace-head">
-                  <div>
-                    <span class="product-overline">DEMO EN VIVO</span>
-                    <strong>De una idea a una app</strong>
-                  </div>
-                  <span class="product-state"><span></span> Proyecto listo</span>
+            <div class="product-workspace product-workspace--demo product-workspace--suite">
+              <aside class="demo-suite-sidebar" aria-label="Secciones de DevCenterX">
+                <div class="demo-suite-side-brand">
+                  <img src="/Images/DevCenter.png" alt="" width="20" height="20">
+                  <span>Workspace</span>
+                </div>
+                <span class="demo-suite-side-label">ESPACIO</span>
+                <nav class="demo-suite-nav">
+                  <a href="/agent.html#inicio" class="demo-suite-nav-item active" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><span>Inicio</span></a>
+                  <a href="/Programar/" class="demo-suite-nav-item"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 5-5 5 5 5m6-10 5 5-5 5M11.5 3l-3 14"/></svg><span>Programar</span></a>
+                  <a href="/chat/" class="demo-suite-nav-item"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17.5 9.2a6.7 6.7 0 0 1-7 6.3 7.8 7.8 0 0 1-3.1-.6L3 16l1.1-3.3a6 6 0 0 1-.6-2.5 6.7 6.7 0 0 1 7-6.3 6.7 6.7 0 0 1 7 5.3Z"/><path d="M7 9.5h6m-6 2.5h4"/></svg><span>Chat IA</span></a>
+                  <a href="/docs/" class="demo-suite-nav-item"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l4 4V17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Z"/><path d="M12 2.5v4h4M7 11h6M7 14h6"/></svg><span>Docs</span></a>
+                  <a href="/Apps/" class="demo-suite-nav-item"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><span>Mis apps</span></a>
+                </nav>
+                <div class="demo-suite-sidebar-bottom"><span class="demo-suite-avatar">J</span><span>Mi espacio</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 6 3 3 3-3"/></svg></div>
+              </aside>
+
+              <div class="demo-suite-main">
+                <div class="demo-suite-topbar">
+                  <div class="demo-suite-breadcrumb"><strong>Mi espacio</strong><span>/</span><span>Proyecto nuevo</span></div>
+                  <span class="demo-suite-ready"><i></i> Todo listo</span>
                 </div>
 
-                <div class="product-demo-content product-demo-content--showcase">
-                  <div class="demo-request-card">
-                    <span class="demo-request-avatar" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.3" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 20c.6-3.5 2.8-5.3 6.5-5.3s5.9 1.8 6.5 5.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                    </span>
-                    <div class="demo-request-copy">
-                      <span>ALGUIEN PIDE</span>
-                      <p>«Crea una tienda online para una marca de café artesanal».</p>
-                    </div>
-                    <span class="demo-request-status">
-                      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                      Listo
-                    </span>
+                <div class="demo-suite-content">
+                  <div class="demo-suite-prompt">
+                    <span class="demo-suite-prompt-icon"><img src="/Images/DevCenter.png" alt="" width="19" height="19"></span>
+                    <div class="demo-suite-prompt-copy"><small>UNA SOLA PETICIÓN</small><strong>Crea un panel de proyectos y prepara su documentación.</strong></div>
+                    <span class="demo-suite-prompt-send" aria-label="Solicitud enviada"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10 14-7-4.5 14-3-5.5L3 10Z"/><path d="m9.5 11.5 4-4"/></svg></span>
                   </div>
 
-                  <div class="demo-flow" aria-label="Petición recibida, creación automática y aplicación terminada">
-                    <span class="demo-flow-step"><span class="demo-flow-check">1</span> Idea</span>
-                    <span class="demo-flow-line" aria-hidden="true"></span>
-                    <span class="demo-flow-step"><span class="demo-flow-check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg></span> DevCenterX crea</span>
-                    <span class="demo-flow-line" aria-hidden="true"></span>
-                    <span class="demo-flow-step"><span class="demo-flow-check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg></span> App lista</span>
-                  </div>
+                  <div class="demo-suite-output-label"><span>TODO CONECTADO</span><span class="demo-suite-output-line"></span><span>3 RESULTADOS</span></div>
 
-                  <div class="product-preview-panel demo-result-panel">
-                    <div class="product-panel-head">
-                      <span><i class="fa-solid fa-check-circle" aria-hidden="true"></i> Resultado generado</span>
-                      <a class="preview-expand" href="/Programar/" aria-label="Probar DevCenterX" title="Probar DevCenterX"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                    </div>
-                    <div class="demo-store">
-                      <nav class="demo-store-nav" aria-label="Navegación de la tienda de ejemplo">
-                        <span class="demo-store-brand">
-                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.8 3.4C11.7 2.7 5.2 5.1 4 11.2c-.7 3.7 1.5 6.6 4.8 6.6 6.1 0 9.1-6.9 10-14.4Z" fill="currentColor"/><path d="M5 21c2.4-6.3 5.8-9.8 10.7-13.1" fill="none" stroke="#f7f2e9" stroke-width="1.5" stroke-linecap="round"/></svg>
-                          BRUMA
-                        </span>
-                        <div class="demo-store-links" aria-hidden="true"><span>Inicio</span><span>Tienda</span><span>Nosotros</span></div>
-                        <span class="demo-store-cart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 8H6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.2" fill="currentColor"/><circle cx="18" cy="20" r="1.2" fill="currentColor"/></svg></span>
-                      </nav>
+                  <div class="demo-suite-results">
+                    <section class="demo-suite-app-card" aria-label="Aplicación creada">
+                      <div class="demo-suite-card-head"><span class="demo-suite-type demo-suite-type--app"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 4-4 4 4 4m5-8 4 4-4 4M9.5 2.5l-3 11"/></svg></span><span><strong>Programación</strong><small>Aplicación creada</small></span><i class="demo-suite-card-check">✓</i></div>
+                      <div class="demo-suite-browser">
+                        <div class="demo-suite-browser-bar"><span></span><span></span><span></span><small>panel-proyecto.app</small><i>↗</i></div>
+                        <div class="demo-project-preview">
+                          <div class="demo-project-preview-head"><span class="demo-project-mark">D</span><strong>Panel principal</strong><span class="demo-project-range">Últimos 30 días⌄</span></div>
+                          <div class="demo-project-kpis">
+                            <div><small>Proyectos</small><strong>12</strong><em>+3 este mes</em></div>
+                            <div><small>Completados</small><strong>84%</strong><em>+8.2%</em></div>
+                            <div><small>Actividad</small><strong>246</strong><em>+12.4%</em></div>
+                          </div>
+                          <div class="demo-project-chart">
+                            <div class="demo-project-chart-title"><strong>Actividad</strong><small>Esta semana</small></div>
+                            <svg viewBox="0 0 280 75" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dcxChartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3984f7" stop-opacity=".2"/><stop offset="1" stop-color="#3984f7" stop-opacity="0"/></linearGradient></defs><path d="M0 58H280M0 38H280M0 18H280" stroke="#edf1f7" stroke-dasharray="3 4"/><path d="M0 59C18 51 25 54 41 45S68 49 84 37 112 42 129 31 153 35 170 27 197 34 214 18 244 25 280 7V75H0Z" fill="url(#dcxChartFill)"/><path d="M0 59C18 51 25 54 41 45S68 49 84 37 112 42 129 31 153 35 170 27 197 34 214 18 244 25 280 7" fill="none" stroke="#3984f7" stroke-width="2" stroke-linecap="round"/><circle cx="214" cy="18" r="3.5" fill="#fff" stroke="#3984f7" stroke-width="2"/></svg>
+                            <div class="demo-project-chart-labels"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="demo-suite-card-foot"><span><i></i> Vista previa lista</span><a href="/Programar/">Abrir editor ↗</a></div>
+                    </section>
 
-                      <section class="demo-store-hero" aria-label="Portada de la tienda creada">
-                        <div class="demo-store-copy">
-                          <span class="demo-store-eyebrow">CAFÉ DE ORIGEN · TOSTADO LOCAL</span>
-                          <h2>Un buen día empieza con buen café.</h2>
-                          <p>Granos selectos, tueste fresco y momentos para disfrutar.</p>
-                          <a href="/Published-apps/" class="demo-store-cta">Explorar café <span aria-hidden="true">↗</span></a>
-                          <div class="demo-store-note"><span aria-hidden="true">✳</span> De la finca a tu taza</div>
-                        </div>
-                        <div class="demo-store-art" role="img" aria-label="Ilustración de una taza de café rodeada de granos">
-                          <svg viewBox="0 0 320 250" aria-hidden="true">
-                            <defs>
-                              <radialGradient id="coffeeGlow" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#f6dfbb"/><stop offset="1" stop-color="#ddc09b"/></radialGradient>
-                              <linearGradient id="coffeeCup" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#ded4c5"/></linearGradient>
-                              <linearGradient id="coffeeLiquid" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#91522d"/><stop offset="1" stop-color="#422316"/></linearGradient>
-                            </defs>
-                            <circle cx="160" cy="124" r="104" fill="url(#coffeeGlow)"/>
-                            <circle cx="160" cy="124" r="88" fill="none" stroke="#fff8ed" stroke-width="1.5" stroke-dasharray="3 7" opacity=".8"/>
-                            <g fill="#68402b">
-                              <ellipse cx="53" cy="57" rx="13" ry="8" transform="rotate(-32 53 57)"/><path d="M46 52q8 5 15 10" fill="none" stroke="#d0a47c" stroke-width="2"/>
-                              <ellipse cx="265" cy="62" rx="13" ry="8" transform="rotate(34 265 62)"/><path d="M258 56q8 5 15 10" fill="none" stroke="#d0a47c" stroke-width="2"/>
-                              <ellipse cx="64" cy="188" rx="12" ry="7" transform="rotate(26 64 188)"/><path d="M57 183q8 5 14 10" fill="none" stroke="#d0a47c" stroke-width="2"/>
-                              <ellipse cx="253" cy="193" rx="14" ry="8" transform="rotate(-24 253 193)"/><path d="M245 188q8 5 15 10" fill="none" stroke="#d0a47c" stroke-width="2"/>
-                            </g>
-                            <ellipse cx="160" cy="207" rx="83" ry="12" fill="#9e7856" opacity=".22"/>
-                            <path d="M203 102h18c18 0 23 27 4 37l-22 7" fill="none" stroke="#fdfaf4" stroke-width="14" stroke-linecap="round"/>
-                            <path d="M203 102h18c18 0 23 27 4 37l-22 7" fill="none" stroke="#c7b7a3" stroke-width="2.5" stroke-linecap="round"/>
-                            <path d="M91 92h124l-12 88c-2 17-14 26-31 26h-39c-17 0-29-9-31-26L91 92Z" fill="url(#coffeeCup)" stroke="#c7b7a3" stroke-width="2"/>
-                            <ellipse cx="153" cy="93" rx="62" ry="17" fill="#e5d7c6"/>
-                            <ellipse cx="153" cy="93" rx="53" ry="12" fill="url(#coffeeLiquid)"/>
-                            <path d="M142 90c-11-5-9-13-1-16m19 15c-10-7-5-13 1-17" fill="none" stroke="#fff1df" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-                            <path d="M111 131q41 12 83 0" fill="none" stroke="#e9dfd2" stroke-width="2"/>
-                            <path d="M137 151q16-12 32 0-16 13-32 0Z" fill="#c7a47f" opacity=".75"/>
-                          </svg>
-                        </div>
+                    <div class="demo-suite-side-results">
+                      <section class="demo-suite-mini-card demo-suite-chat-card" aria-label="Asistente de inteligencia artificial">
+                        <div class="demo-suite-card-head"><span class="demo-suite-type demo-suite-type--chat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 7.3a5.7 5.7 0 0 1-6 5.4 6.7 6.7 0 0 1-2.7-.5L2 13l.9-2.8a5.1 5.1 0 0 1-.5-2.1 5.7 5.7 0 0 1 6-5.4 5.7 5.7 0 0 1 5.1 4.6Z"/></svg></span><span><strong>Chat IA</strong><small>Asistente conectado</small></span><i class="demo-suite-card-check">✓</i></div>
+                        <div class="demo-suite-chat-body"><span class="demo-suite-ai-avatar">✳</span><p>Organicé tus tareas, prioridades y próximos pasos.</p></div>
+                        <a class="demo-suite-mini-link" href="/chat/">Continuar conversación ↗</a>
                       </section>
 
-                      <div class="demo-products-head"><span>UNA SELECCIÓN ESPECIAL</span><strong>Los favoritos</strong></div>
-                      <div class="demo-products">
-                        <article class="demo-product-card"><span class="demo-product-art demo-product-art--one"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M12 9h24l3 37H9l3-37Z" fill="#c68d59"/><path d="M12 9h24v7H12z" fill="#523524"/><path d="M16 27h16v11H16z" fill="#f8ebd7"/><path d="M19 32q5-6 10 0-5 7-10 0Z" fill="#825637"/></svg></span><span><strong>Origen Chiapas</strong><small>Tueste medio</small></span></article>
-                        <article class="demo-product-card"><span class="demo-product-art demo-product-art--two"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M12 9h24l3 37H9l3-37Z" fill="#a4a27a"/><path d="M12 9h24v7H12z" fill="#434b34"/><path d="M16 27h16v11H16z" fill="#f8ebd7"/><path d="M19 32q5-6 10 0-5 7-10 0Z" fill="#825637"/></svg></span><span><strong>Reserva Oaxaca</strong><small>Tueste claro</small></span></article>
-                        <article class="demo-product-card"><span class="demo-product-art demo-product-art--three"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M12 9h24l3 37H9l3-37Z" fill="#b7774b"/><path d="M12 9h24v7H12z" fill="#493025"/><path d="M16 27h16v11H16z" fill="#f8ebd7"/><path d="M19 32q5-6 10 0-5 7-10 0Z" fill="#825637"/></svg></span><span><strong>Finca Niebla</strong><small>Tueste intenso</small></span></article>
-                      </div>
+                      <section class="demo-suite-mini-card demo-suite-doc-card" aria-label="Documento generado">
+                        <div class="demo-suite-card-head"><span class="demo-suite-type demo-suite-type--doc"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8h5.5L13 5.3v8.9H4a1 1 0 0 1-1-1V2.8a1 1 0 0 1 1-1Z"/><path d="M9.5 1.8v3.5H13M5.5 8h5m-5 2.5h5"/></svg></span><span><strong>Documentos</strong><small>Guía generada</small></span><i class="demo-suite-card-check">✓</i></div>
+                        <div class="demo-suite-doc-body"><span class="demo-suite-doc-page"><b>DOC</b><i></i><i></i><i></i><i></i></span><span><strong>Guía del proyecto</strong><small>PDF · 8 páginas</small></span></div>
+                        <a class="demo-suite-mini-link" href="/docs/">Abrir documento ↗</a>
+                      </section>
+                    </div>
+                  </div>
+
+                  <div class="demo-suite-bottom">
+                    <div class="demo-suite-bottom-title"><strong>Tu espacio, en orden</strong><span>RECURSOS DEL PROYECTO</span></div>
+                    <div class="demo-suite-assets">
+                      <a href="/Published-apps/" class="demo-suite-asset"><span class="demo-suite-asset-icon demo-suite-asset-icon--publish"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11V2.5m-3 3 3-3 3 3M3 9.5v3a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3"/></svg></span><span><strong>Publicación</strong><small>Lista para compartir</small></span><i>↗</i></a>
+                      <a href="/Apps/" class="demo-suite-asset"><span class="demo-suite-asset-icon demo-suite-asset-icon--files"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg></span><span><strong>Apps y archivos</strong><small>Todo en un lugar</small></span><i>↗</i></a>
                     </div>
                   </div>
                 </div>
