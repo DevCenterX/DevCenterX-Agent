@@ -142,6 +142,7 @@ test('landing orbit motion is accessible, interactive, and can be paused', () =>
   assert.match(landing, /prefers-reduced-motion:\s*reduce/);
   assert.match(landingCss, /dcxLandingOrbit/);
   assert.match(landingCss, /data-motion-paused="true"/);
+  assert.match(landingCss, /data-motion-paused="true"[\s\S]*?\.product-window/);
   assert.match(landingCss, /prefers-reduced-motion:\s*reduce/);
 });
 

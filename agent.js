@@ -117,6 +117,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (paused) document.documentElement.setAttribute('data-motion-paused', 'true');
     else document.documentElement.removeAttribute('data-motion-paused');
 
+    if (paused) {
+      const productCard = document.querySelector('#heroProductStage .product-window');
+      if (productCard) {
+        productCard.style.setProperty('--dcx-tilt-x', '0deg');
+        productCard.style.setProperty('--dcx-tilt-y', '0deg');
+      }
+    }
+
     if (motionToggle) {
       motionToggle.disabled = systemReduced;
       motionToggle.setAttribute('aria-pressed', String(paused));
@@ -149,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (heroStage && productWindow && finePointer && !motionQuery.matches) {
     heroStage.addEventListener('pointermove', event => {
-      if (event.pointerType === 'touch') return;
+      if (event.pointerType === 'touch' || document.documentElement.hasAttribute('data-motion-paused')) return;
       const bounds = heroStage.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width - 0.5;
       const y = (event.clientY - bounds.top) / bounds.height - 0.5;

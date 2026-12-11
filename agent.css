@@ -644,18 +644,19 @@ html[data-dcx-layout="landing"] .hero-orbit-loop {
   border: 1px solid rgba(24, 206, 251, .23);
   border-radius: 50%;
   transform-origin: center;
+  transform: translate(-50%, -50%);
   animation: dcxLandingOrbit 36s linear infinite;
 }
 html[data-dcx-layout="landing"] .hero-orbit-loop--outer {
   width: 112%;
   height: 116%;
-  margin: -58% 0 0 -56%;
+  margin: 0;
   border-color: rgba(57, 132, 247, .25);
 }
 html[data-dcx-layout="landing"] .hero-orbit-loop--inner {
   width: 87%;
   height: 91%;
-  margin: -45.5% 0 0 -43.5%;
+  margin: 0;
   border-style: dashed;
   border-color: rgba(24, 206, 251, .3);
   animation-duration: 27s;
@@ -802,7 +803,7 @@ html[data-dcx-layout="landing"] .will-reveal {
 html[data-dcx-layout="landing"] .will-reveal.is-revealed { opacity: 1; transform: none; }
 html[data-dcx-layout="landing"] .product-demo-content.demo-refresh { animation: dcxDemoRefresh 420ms cubic-bezier(.2, .75, .25, 1); }
 
-@keyframes dcxLandingOrbit { to { transform: rotate(360deg); } }
+@keyframes dcxLandingOrbit { to { rotate: 360deg; } }
 @keyframes dcxLandingCounterOrbit { to { transform: rotate(-360deg); } }
 @keyframes dcxFloatCard {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(-.4deg); }
@@ -820,6 +821,10 @@ html[data-motion-paused="true"] .landing-hero::after,
 html[data-motion-paused="true"] .product-state > span {
   animation-play-state: paused !important;
 }
+html[data-motion-paused="true"] .hero-product-stage .product-window {
+  transform: none !important;
+  transition: none !important;
+}
 html[data-dcx-layout="landing"] .motion-toggle:focus-visible {
   outline: 2px solid var(--dcx-accent-strong);
   outline-offset: 3px;
@@ -833,7 +838,7 @@ html[data-dcx-layout="landing"] .motion-toggle:focus-visible {
   html[data-dcx-layout="landing"] .hero-product-stage { padding: 20px 4px 26px; }
   html[data-dcx-layout="landing"] .hero-orbit-scene { inset: 0 -2px; opacity: .58; }
   html[data-dcx-layout="landing"] .hero-orbit-loop--outer { width: 108%; height: 112%; }
-  html[data-dcx-layout="landing"] .hero-float-card { transform: scale(.92); }
+  html[data-dcx-layout="landing"] .hero-float-card { scale: .92; }
   html[data-dcx-layout="landing"] .hero-float-card--top { top: -2px; right: -5px; }
   html[data-dcx-layout="landing"] .hero-float-card--bottom { bottom: -3px; left: -5px; }
 }
