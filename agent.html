@@ -38,10 +38,25 @@
 
   <header class="landing-header">
     <div class="landing-header-inner">
-      <a class="landing-brand" href="/agent.html" aria-label="DevCenterX, inicio">
-        <img src="/Images/DevCenter.png" alt="" width="30" height="30">
-        <span>DevCenterX</span>
-      </a>
+      <div class="landing-brand-lockup">
+        <a class="landing-brand" href="/agent.html" aria-label="DevCenterX, inicio">
+          <span class="landing-brand-symbol">
+            <img src="/Images/DevCenter.png" alt="" width="30" height="30">
+          </span>
+          <span>DevCenterX</span>
+        </a>
+        <div class="landing-brand-social-orbit" aria-label="Enlaces oficiales de DevCenterX">
+          <a class="landing-social-node landing-social-node--github" href="https://github.com/DevCenterX" target="_blank" rel="noopener noreferrer" aria-label="GitHub oficial de DevCenterX" title="GitHub de DevCenterX">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#github"></use></svg>
+          </a>
+          <a class="landing-social-node landing-social-node--code" href="https://github.com/DevCenterX/DevCenterX-Agent" target="_blank" rel="noopener noreferrer" aria-label="Código fuente de DevCenterX-Agent" title="Código fuente">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#github"></use></svg>
+          </a>
+          <a class="landing-social-node landing-social-node--web" href="https://devcenterx-agent.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Sitio oficial de DevCenterX" title="Sitio oficial">
+            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
 
       <button class="landing-menu-toggle" id="landingMenuToggle" type="button"
         aria-label="Abrir navegación" aria-expanded="false" aria-controls="landingNav">
@@ -204,6 +219,52 @@
               <span>Pausar movimiento</span>
             </button>
           </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="tech-ribbon" aria-labelledby="techRibbonTitle">
+      <div class="landing-section-inner tech-ribbon-inner">
+        <div class="tech-ribbon-heading">
+          <div>
+            <p class="tech-ribbon-kicker"><span class="tech-live-dot" aria-hidden="true"></span> STACK TECNOLÓGICO</p>
+            <h2 id="techRibbonTitle">Tecnología que impulsa cada proyecto</h2>
+            <p>Lenguajes, servicios y herramientas que forman parte de DevCenterX.</p>
+          </div>
+          <span class="tech-ribbon-status"><span></span> Ecosistema conectado</span>
+        </div>
+        <div class="tech-marquee-stack">
+      <div class="tech-marquee-row tech-marquee-row--core" aria-label="Lenguajes y herramientas de desarrollo">
+        <div class="tech-marquee-track">
+          <div class="tech-marquee-group"><span class="tech-pill"><svg class="tech-logo tech-logo--html5" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#html5"></use></svg><span>HTML5</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--css" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#css"></use></svg><span>CSS3</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--javascript" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#javascript"></use></svg><span>JavaScript</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--lit" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#lit"></use></svg><span>Lit</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--vite" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#vite"></use></svg><span>Vite</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--nodedotjs" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#nodedotjs"></use></svg><span>Node.js</span></span></div>
+          <div class="tech-marquee-group" aria-hidden="true"><span class="tech-pill"><svg class="tech-logo tech-logo--html5" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#html5"></use></svg><span>HTML5</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--css" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#css"></use></svg><span>CSS3</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--javascript" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#javascript"></use></svg><span>JavaScript</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--lit" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#lit"></use></svg><span>Lit</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--vite" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#vite"></use></svg><span>Vite</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--nodedotjs" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#nodedotjs"></use></svg><span>Node.js</span></span></div>
+        </div>
+      </div>
+      <div class="tech-marquee-row tech-marquee-row--cloud" aria-label="IA, servicios en la nube y despliegue">
+        <div class="tech-marquee-track">
+          <div class="tech-marquee-group"><span class="tech-pill"><svg class="tech-logo tech-logo--googlegemini" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#googlegemini"></use></svg><span>Google Gemini</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--firebase" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#firebase"></use></svg><span>Firebase Auth + Firestore</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--vercel" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#vercel"></use></svg><span>Vercel</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--githubactions" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#githubactions"></use></svg><span>GitHub Actions</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--github" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#github"></use></svg><span>GitHub</span></span></div>
+          <div class="tech-marquee-group" aria-hidden="true"><span class="tech-pill"><svg class="tech-logo tech-logo--googlegemini" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#googlegemini"></use></svg><span>Google Gemini</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--firebase" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#firebase"></use></svg><span>Firebase Auth + Firestore</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--vercel" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#vercel"></use></svg><span>Vercel</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--githubactions" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#githubactions"></use></svg><span>GitHub Actions</span></span>
+            <span class="tech-pill"><svg class="tech-logo tech-logo--github" viewBox="0 0 24 24" aria-hidden="true"><use href="/Images/Technologies.svg#github"></use></svg><span>GitHub</span></span></div>
+        </div>
+      </div>
         </div>
       </div>
     </section>

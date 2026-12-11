@@ -151,3 +151,27 @@ test('dashboard home shares the animated orbit language', () => {
   assert.match(css, /fast-launch-card:hover/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
+
+test('landing social orbit uses verified DevCenterX links', () => {
+  assert.match(landingHtml, /https:\/\/github\.com\/DevCenterX/);
+  assert.match(landingHtml, /https:\/\/github\.com\/DevCenterX\/DevCenterX-Agent/);
+  assert.match(landingHtml, /landing-brand-social-orbit/);
+});
+
+test('technology marquee includes the documented stack and local SVG sprite', () => {
+  assert.match(landingHtml, /class="tech-ribbon"/);
+  for (const label of ['HTML5', 'CSS3', 'JavaScript', 'Lit', 'Vite', 'Node.js', 'Google Gemini', 'Firebase Auth \+ Firestore', 'Vercel', 'GitHub Actions']) {
+    assert.ok(landingHtml.includes(label), `Missing technology label: ${label}`);
+  }
+  const sprite = readFileSync(new URL('../Images/Technologies.svg', import.meta.url), 'utf8');
+  for (const icon of ['html5', 'css', 'javascript', 'lit', 'vite', 'nodedotjs', 'googlegemini', 'firebase', 'vercel', 'githubactions', 'github']) {
+    assert.match(sprite, new RegExp(`<symbol id="${icon}"`), `Missing technology icon: ${icon}`);
+  }
+});
+
+test('technology ticker and brand orbit respect pause and reduced motion', () => {
+  assert.match(landingCss, /@keyframes dcxTechMarquee/);
+  assert.match(landingCss, /tech-marquee-stack:hover \.tech-marquee-track/);
+  assert.match(landingCss, /data-motion-paused="true"[\s\S]*?\.tech-marquee-track/);
+  assert.match(landingCss, /prefers-reduced-motion:\s*reduce[\s\S]*?\.tech-marquee-track/);
+});
