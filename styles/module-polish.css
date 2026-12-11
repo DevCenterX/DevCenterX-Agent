@@ -744,3 +744,78 @@ html[data-dcx-layout="create-app"][data-theme="light"] .card-title {
 html[data-dcx-layout="create-app"][data-theme="light"] .card-subtitle {
   color: var(--dcx-muted);
 }
+
+/* Legal documents: compact action rows and shrinkable content on phones. */
+html[data-dcx-layout="legal"] .legal-main-wrapper,
+html[data-dcx-layout="legal"] .legal-grid-layout,
+html[data-dcx-layout="legal"] .legal-toc-sidebar,
+html[data-dcx-layout="legal"] .legal-content-area,
+html[data-dcx-layout="legal"] .legal-section-card {
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  html[data-dcx-layout="legal"] .legal-grid-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  html[data-dcx-layout="legal"] .legal-toc-sidebar,
+  html[data-dcx-layout="legal"] .legal-content-area {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  html[data-dcx-layout="legal"] .legal-navbar {
+    height: auto;
+    min-height: 70px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 16px;
+  }
+
+  html[data-dcx-layout="legal"] .legal-nav-brand {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  html[data-dcx-layout="legal"] .legal-nav-actions {
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  html[data-dcx-layout="legal"] .legal-nav-btn {
+    min-width: 0;
+    min-height: 34px;
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  html[data-dcx-layout="legal"] .theme-toggle-btn {
+    flex: 0 0 36px;
+    width: 36px;
+  }
+
+  html[data-dcx-layout="legal"] .legal-main-wrapper {
+    width: 100%;
+    max-width: 100%;
+    padding: 24px 16px 54px;
+  }
+
+  html[data-dcx-layout="legal"] .legal-toc-sidebar {
+    padding: 14px;
+  }
+
+  html[data-dcx-layout="legal"] .legal-section-card {
+    padding: 20px 17px;
+    overflow-wrap: anywhere;
+  }
+}

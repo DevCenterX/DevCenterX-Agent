@@ -1,317 +1,322 @@
 <!DOCTYPE html>
-<html lang="es" data-dcx-ui="2026" data-dcx-layout="landing">
+<html lang="es" data-dcx-ui="2026" data-dcx-layout="landing" data-type="software">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <title>DevCenterX | Tu Agente de IA para Desarrollo y Productividad</title>
-  <meta name="description" content="DevCenterX es tu plataforma inteligente all-in-one. Programa aplicaciones, resuelve dudas técnicas y genera documentos en segundos.">
-  <meta name="theme-color" content="#050505">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#080d16">
+  <title>DevCenterX — Crea aplicaciones desde una conversación</title>
+  <meta name="description" content="Crea aplicaciones, trabaja con código, resuelve dudas técnicas y genera documentos desde DevCenterX.">
+  <meta name="robots" content="index, follow">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <link rel="canonical" href="https://devcenterx.vercel.app/agent.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevCenterX">
+  <meta property="og:title" content="DevCenterX — Crea aplicaciones desde una conversación">
+  <meta property="og:description" content="Describe lo que quieres crear, trabaja con el código y revisa tu proyecto desde un mismo espacio.">
+  <meta property="og:image" content="https://devcenterx.vercel.app/Images/DevCenter.png">
+  <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DevCenterX — Crea aplicaciones desde una conversación">
+  <meta name="twitter:description" content="Programa, conversa con IA y prepara documentos desde DevCenterX.">
+  <meta name="twitter:image" content="https://devcenterx.vercel.app/Images/DevCenter.png">
 
-  <link rel="shortcut icon" href="https://devcenterx.vercel.app/Images/DevCenter.png" type="image/x-icon">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="/Images/DevCenter.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="agent.css">
-
   <link rel="stylesheet" href="/styles/design-system.css">
+  <link rel="stylesheet" href="/styles/module-polish.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <!-- ================= HEADER ================= -->
   <header class="landing-header">
-    <div class="landing-header-left">
-      <a href="/" class="landing-logo">
-        <svg class="landing-logo-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M12 1v6m0 6v6m10-11h-6m-6 0H1m18.36 7.36l-4.24-4.24m-6 0L4.64 19.36m14.72 0l-4.24-4.24m-6 0L4.64 4.64"/>
-        </svg>
+    <div class="landing-header-inner">
+      <a class="landing-brand" href="/agent.html" aria-label="DevCenterX, inicio">
+        <img src="/Images/DevCenter.png" alt="" width="30" height="30">
         <span>DevCenterX</span>
       </a>
-      <nav class="landing-nav hidden-mobile">
-        <a href="#features" class="landing-nav-link">Características</a>
-        <a href="#ecosistema" class="landing-nav-link">Tecnologías</a>
-        <a href="#beneficios" class="landing-nav-link">Beneficios</a>
-        <a href="#faq" class="landing-nav-link">FAQ</a>
+
+      <button class="landing-menu-toggle" id="landingMenuToggle" type="button"
+        aria-label="Abrir navegación" aria-expanded="false" aria-controls="landingNav">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <nav class="landing-nav" id="landingNav" aria-label="Navegación principal">
+        <a href="#funciones">Funciones</a>
+        <a href="#flujo">Cómo funciona</a>
+        <a href="#preguntas">Preguntas</a>
       </nav>
-    </div>
-    <div class="landing-header-right">
-      <a href="/login" class="landing-login-btn">Iniciar sesión</a>
-      <a href="/create" class="landing-signup-btn">Comenzar Gratis</a>
+
+      <div class="landing-header-actions">
+        <a class="landing-login" href="/login/">Iniciar sesión</a>
+        <a class="landing-header-cta" href="/create/">Crear cuenta</a>
+      </div>
     </div>
   </header>
 
-  <!-- ================= HERO ================= -->
-  <main class="landing-main">
-    <div class="hero-particles" id="particles-container"></div>
+  <main id="contenido">
+    <section class="landing-hero" id="inicio" aria-labelledby="heroTitle">
+      <div class="landing-hero-inner">
+        <div class="hero-copy" data-enter>
+          <p class="hero-kicker"><span class="hero-kicker-mark" aria-hidden="true"></span> Espacio de trabajo con IA</p>
+          <h1 id="heroTitle">Convierte una idea en una aplicación que puedas probar</h1>
+          <p class="hero-lead">Describe lo que necesitas, trabaja con el código y revisa el resultado desde DevCenterX. También puedes conversar con IA y preparar documentos en el mismo espacio.</p>
 
-    <div class="hero-content">
-      <div class="badge-pill flow-hidden">
-        <i class="fa-solid fa-bolt"></i> Inteligencia Artificial Avanzada
-      </div>
-      <h1 class="landing-hero-title flow-hidden">Tu Agente de IA para <span>Todo</span></h1>
-      <p class="landing-hero-subtitle flow-hidden">Desarrolla aplicaciones, resuelve problemas complejos o genera documentos profesionales. Todo desde una única interfaz optimizada.</p>
-
-      <div class="landing-prompt-container flow-hidden">
-        <div class="landing-prompt-box">
-          <div class="landing-prompt-tabs">
-            <button class="prompt-tab active" data-tab="programar">
-              <i class="fa-solid fa-code"></i> Programar
-            </button>
-            <button class="prompt-tab" data-tab="chat">
-              <i class="fa-solid fa-message"></i> Modo Chat
-            </button>
-            <button class="prompt-tab" data-tab="docs">
-              <i class="fa-solid fa-file-lines"></i> Modo Docs
-            </button>
-          </div>
-          
-          <div class="landing-prompt-content">
-            <div class="prompt-label">Ejemplo de Solicitud en vivo</div>
-            <div class="prompt-text-container">
-                <p class="prompt-text">"<span id="texto-maquina" class="prompt-highlight"></span><span class="cursor"></span>"</p>
-            </div>
+          <div class="hero-actions">
+            <a class="button-primary" href="/create/">Crear mi cuenta <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="button-secondary" href="#funciones">Explorar funciones</a>
           </div>
 
-          <div class="docs-rapida-container">
-            <div class="docs-rapida-icono">
-              <i id="icono-doc" class="fa-solid fa-laptop-code"></i>
-            </div>
-            <div class="docs-rapida-texto">
-              <h4 id="titulo-doc">Generación Web Completa <i class="fa-solid fa-circle-check"></i></h4>
-              <p id="descripcion-doc">Genera páginas web con HTML, script.js y style.css. Te da la posibilidad de publicarlo instantáneamente y obtener una URL funcional para compartir.</p>
-            </div>
+          <div class="hero-capabilities" aria-label="Herramientas disponibles">
+            <span><i class="fa-solid fa-code" aria-hidden="true"></i> Programación</span>
+            <span><i class="fa-regular fa-comments" aria-hidden="true"></i> Chat con IA</span>
+            <span><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Documentos</span>
           </div>
         </div>
-        <div class="glow-bg"></div>
+
+        <div class="hero-product" data-enter>
+          <div class="product-window" data-ui="true">
+            <div class="product-window-bar">
+              <div class="product-window-brand">
+                <img src="/Images/DevCenter.png" alt="" width="21" height="21">
+                <span>DevCenterX</span>
+                <span class="product-window-divider">/</span>
+                <span class="product-project-name">Mi proyecto</span>
+              </div>
+              <div class="product-window-actions" aria-hidden="true">
+                <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
+              </div>
+            </div>
+
+            <div class="product-workspace">
+              <aside class="product-rail" aria-label="Herramientas del espacio">
+                <span class="product-rail-brand"><img src="/Images/DevCenter.png" alt="" width="22" height="22"></span>
+                <span class="product-rail-item active" aria-label="Programación"><i class="fa-solid fa-code"></i></span>
+                <span class="product-rail-item" aria-label="Chat"><i class="fa-regular fa-comments"></i></span>
+                <span class="product-rail-item" aria-label="Documentos"><i class="fa-regular fa-file-lines"></i></span>
+                <span class="product-rail-spacer"></span>
+                <span class="product-rail-item" aria-label="Ajustes"><i class="fa-solid fa-gear"></i></span>
+              </aside>
+
+              <div class="product-workspace-main">
+                <div class="product-workspace-head">
+                  <div>
+                    <span class="product-overline">Espacio de trabajo</span>
+                    <strong>Proyecto de ejemplo</strong>
+                  </div>
+                  <span class="product-state"><span></span> Vista de proyecto</span>
+                </div>
+
+                <div class="product-mode-tabs" role="tablist" aria-label="Ver una función">
+                  <button class="product-mode-tab active" type="button" role="tab" aria-selected="true" data-mode="programar">Programar</button>
+                  <button class="product-mode-tab" type="button" role="tab" aria-selected="false" data-mode="chat">Chat</button>
+                  <button class="product-mode-tab" type="button" role="tab" aria-selected="false" data-mode="docs">Documentos</button>
+                </div>
+
+                <div class="product-demo-content">
+                  <div class="product-request">
+                    <div class="product-request-label"><i class="fa-regular fa-message" aria-hidden="true"></i> Tu instrucción</div>
+                    <p id="demoPrompt">Crea una página para presentar mi portafolio y organizar mis proyectos.</p>
+                    <div class="product-request-footer">
+                      <span>Español</span>
+                      <span><i class="fa-solid fa-paperclip" aria-hidden="true"></i> Adjuntar</span>
+                    </div>
+                  </div>
+
+                  <div class="product-output">
+                    <div class="product-code-panel">
+                      <div class="product-panel-head">
+                        <span><i class="fa-solid fa-code" aria-hidden="true"></i> Editor</span>
+                        <span class="product-file-tab">index.html</span>
+                      </div>
+                      <div class="product-code" aria-label="Vista de código">
+                        <div><span class="code-number">01</span><span class="code-tag">&lt;main&gt;</span></div>
+                        <div><span class="code-number">02</span><span class="code-indent"></span><span class="code-tag">&lt;section</span> <span class="code-attr">class</span>=<span class="code-value">"inicio"</span><span class="code-tag">&gt;</span></div>
+                        <div><span class="code-number">03</span><span class="code-indent"></span><span class="code-tag">&lt;h1&gt;</span>Mi portafolio<span class="code-tag">&lt;/h1&gt;</span></div>
+                        <div><span class="code-number">04</span><span class="code-indent"></span><span class="code-tag">&lt;p&gt;</span>Mis proyectos<span class="code-tag">&lt;/p&gt;</span></div>
+                        <div><span class="code-number">05</span><span class="code-indent"></span><span class="code-tag">&lt;/section&gt;</span></div>
+                        <div><span class="code-number">06</span><span class="code-tag">&lt;/main&gt;</span></div>
+                      </div>
+                      <div class="product-code-footer"><span>HTML</span><span>Vista ilustrativa</span></div>
+                    </div>
+
+                    <div class="product-preview-panel">
+                      <div class="product-panel-head">
+                        <span><i class="fa-regular fa-window-maximize" aria-hidden="true"></i> Vista previa</span>
+                        <span class="preview-expand" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+                      </div>
+                      <div class="mini-site">
+                        <div class="mini-site-nav"><span class="mini-site-mark">MP</span><span>Inicio&nbsp;&nbsp; Proyectos&nbsp;&nbsp; Contacto</span></div>
+                        <div class="mini-site-content">
+                          <span class="mini-site-eyebrow">PORTAFOLIO</span>
+                          <strong id="demoPreviewTitle">Mis proyectos, en un solo lugar</strong>
+                          <p id="demoPreviewDescription">Una página para mostrar mi trabajo y compartir mis ideas.</p>
+                          <span class="mini-site-button">Ver proyectos</span>
+                        </div>
+                        <div class="mini-site-cards"><span></span><span></span><span></span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="product-window-footer">
+                  <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Un mismo espacio para crear y revisar</span>
+                  <span>DevCenterX</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-product-caption"><span></span> Una vista del espacio de trabajo de DevCenterX</div>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section class="landing-section capabilities-section" id="funciones" aria-labelledby="functionsTitle">
+      <div class="landing-section-inner">
+        <div class="section-intro">
+          <p class="section-kicker">Qué puedes hacer</p>
+          <h2 id="functionsTitle">Las herramientas que necesitas para avanzar</h2>
+          <p>Empieza con una conversación y continúa en la herramienta que mejor se adapte a tu tarea.</p>
+        </div>
+
+        <div class="capability-list">
+          <article class="capability-item">
+            <div class="capability-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+            <div class="capability-copy">
+              <h3>Crear y editar aplicaciones</h3>
+              <p>Genera la estructura de un proyecto, revisa los archivos y continúa editando desde el entorno de programación.</p>
+              <a href="/Programar/">Abrir Programar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <span class="capability-index">01</span>
+          </article>
+
+          <article class="capability-item">
+            <div class="capability-icon"><i class="fa-regular fa-comments" aria-hidden="true"></i></div>
+            <div class="capability-copy">
+              <h3>Resolver dudas y trabajar con IA</h3>
+              <p>Conversa sobre ideas, código y problemas técnicos manteniendo el contexto de tu trabajo.</p>
+              <a href="/chat/">Abrir Chat <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <span class="capability-index">02</span>
+          </article>
+
+          <article class="capability-item">
+            <div class="capability-icon"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></div>
+            <div class="capability-copy">
+              <h3>Preparar documentos</h3>
+              <p>Organiza información y prepara archivos de trabajo desde el modo de documentos.</p>
+              <a href="/docs/">Ver documentación <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <span class="capability-index">03</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section workflow-section" id="flujo" aria-labelledby="workflowTitle">
+      <div class="landing-section-inner workflow-layout">
+        <div class="workflow-intro">
+          <h2 id="workflowTitle">De la instrucción al siguiente paso</h2>
+          <p>El trabajo no termina cuando aparece una respuesta. Puedes revisar el resultado y seguir construyendo sobre él.</p>
+          <a class="text-link" href="/create/">Empezar a crear <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+
+        <ol class="workflow-steps">
+          <li>
+            <div><h3>Explica lo que necesitas</h3><p>Describe el objetivo con tus propias palabras y aporta el contexto necesario.</p></div>
+          </li>
+          <li>
+            <div><h3>Revisa y ajusta</h3><p>Continúa la conversación, revisa los archivos y modifica el proyecto.</p></div>
+          </li>
+          <li>
+            <div><h3>Continúa tu proyecto</h3><p>Guarda tu trabajo y utiliza las opciones disponibles para compartir o publicar.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="landing-section tools-section" aria-labelledby="toolsTitle">
+      <div class="landing-section-inner tools-layout">
+        <div class="tools-heading">
+          <h2 id="toolsTitle">Un espacio para distintas tareas</h2>
+        </div>
+        <div class="tools-content">
+          <p>DevCenterX reúne las herramientas de creación y trabajo en una misma experiencia.</p>
+          <div class="tools-list" aria-label="Herramientas">
+            <span><i class="fa-solid fa-code" aria-hidden="true"></i> Editor de código</span>
+            <span><i class="fa-regular fa-comments" aria-hidden="true"></i> Conversación con IA</span>
+            <span><i class="fa-regular fa-file-word" aria-hidden="true"></i> Documentos</span>
+            <span><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Proyectos publicados</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section faq-section" id="preguntas" aria-labelledby="faqTitle">
+      <div class="landing-section-inner faq-layout">
+        <div class="section-intro">
+          <h2 id="faqTitle">Antes de empezar</h2>
+          <p>Información básica sobre las herramientas de DevCenterX.</p>
+        </div>
+
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="false">¿Qué puedo crear con DevCenterX?<i class="fa-solid fa-plus" aria-hidden="true"></i></button></h3>
+            <div class="faq-answer" hidden><p>Puedes trabajar en aplicaciones web, editar código, consultar dudas técnicas y preparar documentos. Las opciones disponibles dependen de la herramienta que abras.</p></div>
+          </article>
+          <article class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="false">¿Qué lenguajes puedo utilizar?<i class="fa-solid fa-plus" aria-hidden="true"></i></button></h3>
+            <div class="faq-answer" hidden><p>El entorno de programación está orientado al desarrollo web con HTML, CSS y JavaScript, además de las herramientas que se muestran dentro del proyecto.</p></div>
+          </article>
+          <article class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="false">¿Necesito instalar un programa?<i class="fa-solid fa-plus" aria-hidden="true"></i></button></h3>
+            <div class="faq-answer" hidden><p>Puedes acceder a DevCenterX desde el navegador. Inicia sesión para entrar a tus proyectos y herramientas.</p></div>
+          </article>
+          <article class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="false">¿Hay una cuenta gratuita?<i class="fa-solid fa-plus" aria-hidden="true"></i></button></h3>
+            <div class="faq-answer" hidden><p>La plataforma ofrece una opción de cuenta gratuita. Consulta los planes y límites disponibles al crear tu cuenta.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-close" aria-labelledby="closeTitle">
+      <div class="landing-close-inner">
+        <div>
+          <p class="section-kicker">Empieza aquí</p>
+          <h2 id="closeTitle">Tu próximo proyecto puede empezar ahora</h2>
+          <p>Crea tu cuenta y abre tu espacio de trabajo en DevCenterX.</p>
+        </div>
+        <a class="button-primary" href="/create/">Crear mi cuenta <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
   </main>
 
-  <!-- ================= CARACTERÍSTICAS (ANIMACIÓN DE FLUJO) ================= -->
-  <section id="features" class="features-section">
-    <div class="section-container">
-      <h2 class="section-title">Diseñado para la Eficiencia</h2>
-      <div class="features-grid">
-        <div class="feature-card flow-hidden">
-          <div class="icon-wrapper"><i class="fa-solid fa-layer-group"></i></div>
-          <h3>Arquitectura Limpia</h3>
-          <p>Estructuras de código modulares listas para escalar tu próximo gran proyecto de manera eficiente y ordenada.</p>
-        </div>
-        <div class="feature-card flow-hidden">
-          <div class="icon-wrapper"><i class="fa-solid fa-robot"></i></div>
-          <h3>Asistente Contextual</h3>
-          <p>Un chat que entiende tu contexto de desarrollo y te da respuestas técnicas precisas al instante, sin perder el hilo.</p>
-        </div>
-        <div class="feature-card flow-hidden">
-          <div class="icon-wrapper"><i class="fa-solid fa-chart-pie"></i></div>
-          <h3>Exportación Inteligente</h3>
-          <p>Transforma ideas complejas en hojas de cálculo automatizadas, presentaciones de impacto o reportes detallados en segundos.</p>
-        </div>
-        <div class="feature-card flow-hidden">
-          <div class="icon-wrapper"><i class="fa-solid fa-globe"></i></div>
-          <h3>Despliegue Nativo</h3>
-          <p>Pasa del código a producción. Obtén URLs públicas de tus proyectos al instante sin tener que configurar servidores externos.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= NUEVA SECCIÓN: ECOSISTEMA TECNOLÓGICO (GRID FLOW) ================= -->
-  <section id="ecosistema" class="ecosystem-section">
-    <div class="section-container" style="max-width: 100%;">
-      <h2 class="section-title flow-hidden">Ecosistema Integrado</h2>
-      <p class="section-subtitle flow-hidden" style="max-width: 800px;">DevCenterX escribe código nativo y comprende las arquitecturas de las tecnologías más potentes y demandadas de la industria moderna.</p>
-      
-      <div class="tech-grid-wrapper flow-hidden">
-        
-        <!-- Carril 1 -->
-        <div class="tech-track track-1">
-          <!-- Duplicado para crear ilusión de loop infinito -->
-          <div class="tech-node"><i class="fa-brands fa-html5"></i> HTML5</div>
-          <div class="tech-node"><i class="fa-brands fa-css3-alt"></i> CSS3</div>
-          <div class="tech-node"><i class="fa-brands fa-js"></i> JavaScript</div>
-          <div class="tech-node"><i class="fa-brands fa-react"></i> React</div>
-          <div class="tech-node"><i class="fa-brands fa-vuejs"></i> Vue.js</div>
-          <div class="tech-node"><i class="fa-brands fa-angular"></i> Angular</div>
-          <!-- Repetición -->
-          <div class="tech-node"><i class="fa-brands fa-html5"></i> HTML5</div>
-          <div class="tech-node"><i class="fa-brands fa-css3-alt"></i> CSS3</div>
-          <div class="tech-node"><i class="fa-brands fa-js"></i> JavaScript</div>
-          <div class="tech-node"><i class="fa-brands fa-react"></i> React</div>
-          <div class="tech-node"><i class="fa-brands fa-vuejs"></i> Vue.js</div>
-          <div class="tech-node"><i class="fa-brands fa-angular"></i> Angular</div>
-        </div>
-
-        <!-- Carril 2 (Reversa) -->
-        <div class="tech-track track-2">
-          <div class="tech-node"><i class="fa-brands fa-node-js"></i> Node.js</div>
-          <div class="tech-node"><i class="fa-brands fa-python"></i> Python</div>
-          <div class="tech-node"><i class="fa-brands fa-java"></i> Java</div>
-          <div class="tech-node"><i class="fa-brands fa-php"></i> PHP</div>
-          <div class="tech-node"><i class="fa-brands fa-golang"></i> Go</div>
-          <div class="tech-node"><i class="fa-solid fa-database"></i> SQL / NoSQL</div>
-          <!-- Repetición -->
-          <div class="tech-node"><i class="fa-brands fa-node-js"></i> Node.js</div>
-          <div class="tech-node"><i class="fa-brands fa-python"></i> Python</div>
-          <div class="tech-node"><i class="fa-brands fa-java"></i> Java</div>
-          <div class="tech-node"><i class="fa-brands fa-php"></i> PHP</div>
-          <div class="tech-node"><i class="fa-brands fa-golang"></i> Go</div>
-          <div class="tech-node"><i class="fa-solid fa-database"></i> SQL / NoSQL</div>
-        </div>
-
-        <!-- Carril 3 -->
-        <div class="tech-track track-3">
-          <div class="tech-node"><i class="fa-brands fa-aws"></i> AWS Cloud</div>
-          <div class="tech-node"><i class="fa-brands fa-docker"></i> Docker</div>
-          <div class="tech-node"><i class="fa-brands fa-git-alt"></i> Git Control</div>
-          <div class="tech-node"><i class="fa-brands fa-figma"></i> Figma UI</div>
-          <div class="tech-node"><i class="fa-solid fa-server"></i> REST APIs</div>
-          <div class="tech-node"><i class="fa-brands fa-npm"></i> NPM Packages</div>
-          <!-- Repetición -->
-          <div class="tech-node"><i class="fa-brands fa-aws"></i> AWS Cloud</div>
-          <div class="tech-node"><i class="fa-brands fa-docker"></i> Docker</div>
-          <div class="tech-node"><i class="fa-brands fa-git-alt"></i> Git Control</div>
-          <div class="tech-node"><i class="fa-brands fa-figma"></i> Figma UI</div>
-          <div class="tech-node"><i class="fa-solid fa-server"></i> REST APIs</div>
-          <div class="tech-node"><i class="fa-brands fa-npm"></i> NPM Packages</div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= BENEFICIOS ================= -->
-  <section id="beneficios" class="benefits-section">
-    <div class="section-container">
-      <h2 class="section-title">Multiplica tu Productividad</h2>
-      <p class="section-subtitle">No importa si eres desarrollador, estudiante o emprendedor. DevCenterX se adapta a tus necesidades diarias y agiliza tu flujo de trabajo.</p>
-      
-      <div class="benefits-flex">
-        <div class="benefit-item flow-hidden">
-          <div class="benefit-icon"><i class="fa-solid fa-stopwatch"></i></div>
-          <div class="benefit-text">
-            <h4>Ahorra cientos de horas</h4>
-            <p>Automatiza tareas repetitivas, desde la creación de plantillas web base hasta la redacción de informes financieros. Deja que la IA haga el trabajo pesado por ti.</p>
-          </div>
-        </div>
-        <div class="benefit-item flow-hidden">
-          <div class="benefit-icon"><i class="fa-solid fa-shield-halved"></i></div>
-          <div class="benefit-text">
-            <h4>Precisión y Seguridad</h4>
-            <p>Código optimizado para SEO, algoritmos probados y documentos formateados con altos estándares profesionales de la industria.</p>
-          </div>
-        </div>
-        <div class="benefit-item flow-hidden">
-          <div class="benefit-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
-          <div class="benefit-text">
-            <h4>Todo en la Nube</h4>
-            <p>Accede a tus proyectos, historiales de chat y documentos generados desde cualquier dispositivo, ya sea tu computadora o celular, sin instalar nada.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= REDES SOCIALES ÓRBITA ================= -->
-  <section id="comunidad" class="social-orbit-section">
-    <div class="section-container">
-      <h2 class="section-title">Únete a la Comunidad</h2>
-      <p class="section-subtitle">Síguenos para enterarte de nuevas actualizaciones, tutoriales de programación y trucos para sacarle el máximo provecho a la IA.</p>
-      
-      <div class="orbit-wrapper flow-hidden">
-        <div class="orbit-center-logo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M12 1v6m0 6v6m10-11h-6m-6 0H1m18.36 7.36l-4.24-4.24m-6 0L4.64 19.36m14.72 0l-4.24-4.24m-6 0L4.64 4.64"/>
-          </svg>
-        </div>
-        
-        <div class="orbit-ring">
-          <a href="https://x.com/DevCenterX" target="_blank" class="orbit-node node-x" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-          <a href="https://youtube.com/@DevCenterX" target="_blank" class="orbit-node node-yt" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-          <a href="https://tiktok.com/@DevCenterX" target="_blank" class="orbit-node node-tk" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-          <a href="https://discord.gg/WKUcxg5jdk" target="_blank" class="orbit-node node-dc" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= FAQ ================= -->
-  <section id="faq" class="faq-section">
-    <div class="section-container">
-      <h2 class="section-title">Preguntas Frecuentes</h2>
-      <div class="faq-container">
-        <div class="faq-item flow-hidden">
-          <button class="faq-question">
-            <span>¿Qué lenguajes de programación soporta el Modo Programar?</span>
-            <i class="fa-solid fa-chevron-down"></i>
-          </button>
-          <div class="faq-answer">
-            <p>Soportamos los lenguajes principales de la web: HTML5, CSS3, y JavaScript (incluyendo frameworks modernos). También te proporcionamos una URL temporal para visualizar tu proyecto al instante.</p>
-          </div>
-        </div>
-        <div class="faq-item flow-hidden">
-          <button class="faq-question">
-            <span>¿Qué tipo de documentos puedo generar en el Modo Docs?</span>
-            <i class="fa-solid fa-chevron-down"></i>
-          </button>
-          <div class="faq-answer">
-            <p>Puedes generar hojas de cálculo de Excel con fórmulas, documentos de Word con formato profesional (como contratos o reportes) y presentaciones de PowerPoint listas para exponer.</p>
-          </div>
-        </div>
-        <div class="faq-item flow-hidden">
-          <button class="faq-question">
-            <span>¿Es DevCenterX gratuito?</span>
-            <i class="fa-solid fa-chevron-down"></i>
-          </button>
-          <div class="faq-answer">
-            <p>Sí, ofrecemos una cuenta gratuita para que comiences a probar todo el poder de nuestro agente de IA. También contamos con planes premium para necesidades empresariales más exigentes.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= CTA FINAL ================= -->
-  <section class="final-cta">
-    <div class="cta-glow"></div>
-    <div class="cta-content-wrapper flow-hidden">
-      <h2 class="cta-title">¿Listo para acelerar tu desarrollo?</h2>
-      <p class="cta-subtitle">Únete a la evolución con DevCenterX y lleva tus proyectos al siguiente nivel. Empieza hoy mismo sin compromisos.</p>
-      <a href="/create" class="cta-button-massive">
-        Crear mi cuenta gratuita <i class="fa-solid fa-rocket"></i>
-      </a>
-    </div>
-  </section>
-
-  <!-- ================= FOOTER ================= -->
   <footer class="landing-footer">
-    <div class="footer-content">
-      <div class="footer-brand">
-        <div class="landing-logo">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M12 1v6m0 6v6m10-11h-6m-6 0H1m18.36 7.36l-4.24-4.24m-6 0L4.64 19.36m14.72 0l-4.24-4.24m-6 0L4.64 4.64"/>
-          </svg>
-          <span style="margin-left: 8px; font-weight: 700;">DevCenterX</span>
-        </div>
-        <p class="footer-desc">Plataforma integral para desarrolladores, creadores de contenido y profesionales de la tecnología.</p>
+    <div class="landing-footer-inner">
+      <div class="footer-brand-block">
+        <a class="landing-brand" href="/agent.html">
+          <img src="/Images/DevCenter.png" alt="" width="28" height="28">
+          <span>DevCenterX</span>
+        </a>
+        <p>Herramientas para crear, programar y trabajar con IA.</p>
       </div>
-      <div class="footer-social">
-        <h4>Síguenos en Redes</h4>
-        <div class="social-links">
-          <a href="https://x.com/DevCenterX" target="_blank" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-          <a href="https://discord.gg/WKUcxg5jdk" target="_blank" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
-          <a href="https://youtube.com/@DevCenterX" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-          <a href="https://tiktok.com/@DevCenterX" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-        </div>
+      <div class="footer-links">
+        <a href="/login/">Iniciar sesión</a>
+        <a href="/create/">Crear cuenta</a>
+        <a href="/terminos-de-servicio/">Términos</a>
+        <a href="/politica-de-privacidad/">Privacidad</a>
+        <a href="/eliminacion-datos/">Eliminar datos</a>
       </div>
+      <div class="footer-bottom"><span>© 2026 DevCenterX</span><span>Construido para crear y desarrollar</span></div>
     </div>
   </footer>
 
-  <!-- ================= JAVASCRIPT ================= -->
-  <script src="agent.js"></script>
+  <script src="agent.js" defer></script>
 </body>
 </html>
-
-

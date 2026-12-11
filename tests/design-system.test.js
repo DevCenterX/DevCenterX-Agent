@@ -11,18 +11,23 @@ const chatCss = readFileSync(new URL('../chat/style.css', import.meta.url), 'utf
 const dashboard = readFileSync(new URL('../script.js', import.meta.url), 'utf8');
 const dashboardHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const landing = readFileSync(new URL('../agent.js', import.meta.url), 'utf8');
+const landingCss = readFileSync(new URL('../agent.css', import.meta.url), 'utf8');
 const creatorHtml = readFileSync(new URL('../Programar/crear-app/index.html', import.meta.url), 'utf8');
+const landingHtml = readFileSync(new URL('../agent.html', import.meta.url), 'utf8');
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 
-function collectProjectCss(directory, files = []) {
+function collectProjectFiles(directory, extension, files = []) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     if (entry.isDirectory() && ['node_modules', '.git', 'dist'].includes(entry.name)) continue;
     const path = join(directory, entry.name);
-    if (entry.isDirectory()) collectProjectCss(path, files);
-    else if (entry.isFile() && path.endsWith('.css')) files.push(path);
+    if (entry.isDirectory()) collectProjectFiles(path, extension, files);
+    else if (entry.isFile() && path.endsWith(extension)) files.push(path);
   }
   return files;
 }
+
+const collectProjectCss = directory => collectProjectFiles(directory, '.css');
+const collectProjectHtml = directory => collectProjectFiles(directory, '.html');
 
 test('all application stylesheets parse as valid CSS', () => {
   const files = collectProjectCss(projectRoot);
@@ -66,12 +71,15 @@ test('dashboard boot parses the JSON-encoded saved theme and preserves system pr
 });
 
 test('landing content remains visible when reduced motion is requested', () => {
-  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.flow-hidden[\s\S]*?opacity:\s*1\s*!important/);
+  assert.match(landing, /window\.matchMedia\(['"]\(prefers-reduced-motion:\s*reduce\)['"]\)\.matches/);
+  assert.match(landing, /element\.style\.opacity\s*=\s*['"]1['"]/);
+  assert.match(landingCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\[data-enter\][\s\S]*?opacity:\s*1/);
 });
 
-test('landing reveals content when IntersectionObserver is unavailable', () => {
-  assert.match(landing, /typeof\s+IntersectionObserver\s*===?\s*['"]function['"]/);
-  assert.match(landing, /classList\.add\(['"]flow-visible['"]\)/);
+test('landing content stays visible when IntersectionObserver is unavailable', () => {
+  assert.match(landing, /typeof IntersectionObserver !== ['"]function['"]/);
+  assert.match(landing, /animatedElements\.forEach\(element => \{/);
+  assert.match(landing, /element\.style\.transform\s*=\s*['"]none['"]/);
 });
 
 test('project creator uses the shared root favicon path from its nested route', () => {
@@ -88,4 +96,46 @@ test('chat welcome SVG stays a compact 80px illustration', () => {
   assert.match(moduleCss, /html\[data-dcx-layout="chat"\] \.welcome-message \.welcome-icon > svg/);
   assert.match(moduleCss, /width:\s*80px\s*!important/);
   assert.match(moduleCss, /height:\s*80px\s*!important/);
+});
+
+test('legal pages wrap their navigation controls on narrow mobile screens', () => {
+  assert.match(moduleCss, /data-dcx-layout="legal"\]\s*\.legal-nav-actions[\s\S]*?flex-wrap:\s*wrap/);
+  assert.match(moduleCss, /data-dcx-layout="legal"\]\s*\.legal-grid-layout\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+});
+
+
+test('public landing clearly explains the product and offers a direct start action', () => {
+  assert.match(landingHtml, /data-dcx-layout="landing"/);
+  assert.match(landingHtml, /<h1 id="heroTitle">Convierte una idea en una aplicación que puedas probar<\/h1>/);
+  assert.match(landingHtml, /class="button-primary" href="\/create\/"/);
+  assert.match(landingHtml, /href="#funciones"/);
+  assert.match(landingHtml, /href="#flujo"/);
+  assert.match(landingHtml, /href="#preguntas"/);
+});
+
+test('landing product preview exposes accessible tabs and expandable answers', () => {
+  assert.match(landingHtml, /role="tablist"/);
+  assert.match(landingHtml, /role="tab" aria-selected="true"/);
+  assert.match(landingHtml, /class="faq-question" type="button" aria-expanded="false"/);
+  assert.match(landing, /aria-selected/);
+  assert.match(landing, /answer\.hidden = !shouldOpen/);
+});
+
+test('all routes using the shared design system include the shared module polish layer', () => {
+  const pages = collectProjectHtml(projectRoot).filter(file => {
+    const source = readFileSync(file, 'utf8');
+    return source.includes('data-dcx-ui="2026"');
+  });
+  assert.ok(pages.length >= 15, `Expected the complete route set, found ${pages.length}`);
+  for (const file of pages) {
+    const source = readFileSync(file, 'utf8');
+    assert.match(source, /href="\/styles\/design-system\.css"/, `Missing design system in ${file}`);
+    assert.match(source, /href="\/styles\/module-polish\.css"/, `Missing module polish in ${file}`);
+  }
+});
+
+test('landing uses restrained motion without a looping particle animation', () => {
+  assert.doesNotMatch(landing, /requestAnimationFrame/);
+  assert.doesNotMatch(landingCss, /animation:[^;{}]*infinite/);
+  assert.match(landingCss, /prefers-reduced-motion:\s*reduce/);
 });
