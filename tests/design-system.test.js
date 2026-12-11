@@ -199,6 +199,15 @@ test('landing project preview is clean, readable and has no decorative card stri
   assert.match(motionCss, /\.demo-products[\s\S]*?grid-template-columns:\s*repeat\(3/);
 });
 
+test('landing hero stacks cleanly at tablet widths instead of compressing the headline and preview', () => {
+  assert.match(motionCss, /@media \(min-width:\s*821px\) and \(max-width:\s*1000px\)[\s\S]*?\.landing-hero-inner[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.match(motionCss, /@media \(min-width:\s*821px\) and \(max-width:\s*1000px\)[\s\S]*?\.hero-product[\s\S]*?max-width:\s*760px/);
+});
+
+test('landing hero content is visible immediately without an entry animation delay', () => {
+  assert.match(motionCss, /html\[data-dcx-layout=\"landing\"\] \[data-enter\][\s\S]*?opacity:\s*1[\s\S]*?animation:\s*none/);
+});
+
 test('landing preview is uncluttered and has no pause-animation control', () => {
   assert.doesNotMatch(landingHtml, /hero-product-stage|hero-scene-image|hero-orbit-track|product-code-panel/);
   assert.doesNotMatch(landingHtml, /data-motion-toggle|dcx-motion-toggle|product-mode-tabs|demoTabProgramar|demoPreviewTitle|product-request/);
