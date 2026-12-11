@@ -15,6 +15,7 @@ const landingCss = readFileSync(new URL('../agent.css', import.meta.url), 'utf8'
 const motionCss = readFileSync(new URL('../styles/live-motion.css', import.meta.url), 'utf8');
 const creatorHtml = readFileSync(new URL('../Programar/crear-app/index.html', import.meta.url), 'utf8');
 const landingHtml = readFileSync(new URL('../agent.html', import.meta.url), 'utf8');
+const faviconSvg = readFileSync(new URL('../favicon.svg', import.meta.url), 'utf8');
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 
 function collectProjectFiles(directory, extension, files = []) {
@@ -195,12 +196,25 @@ test('landing project preview is clean, readable and has no decorative card stri
   assert.match(motionCss, /\.product-output[\s\S]*?grid-template-columns:\s*minmax\(0,\s*\.76fr\)/);
 });
 
-test('landing preview prioritizes the project result and keeps a real motion control', () => {
-  assert.doesNotMatch(landingHtml, /hero-product-stage|hero-scene-image|hero-orbit-track/);
-  assert.doesNotMatch(landingHtml, /product-code-panel/);
-  assert.match(landingHtml, /product-window-actions[\s\S]*?data-motion-toggle/);
+test('landing preview is uncluttered and has no pause-animation control', () => {
+  assert.doesNotMatch(landingHtml, /hero-product-stage|hero-scene-image|hero-orbit-track|product-code-panel/);
+  assert.doesNotMatch(landingHtml, /data-motion-toggle|dcx-motion-toggle|product-request|demoPrompt/);
+  assert.match(landingHtml, /id=\"demoPreviewTitle\"/);
   assert.match(motionCss, /\.hero-product \.product-window[\s\S]*?width:\s*100%/);
   assert.match(motionCss, /\.product-output[\s\S]*?display:\s*block/);
+});
+
+test('landing footer shows configured official social and contact channels', () => {
+  assert.match(landingHtml, /class=\"footer-socials\"/);
+  assert.match(landingHtml, /https:\/\/github\.com\/DevCenterX/);
+  assert.match(landingHtml, /https:\/\/wa\.me\/15551844455/);
+  assert.match(landingHtml, /class=\"footer-social-link\"/);
+  assert.equal((landingHtml.match(/class=\"footer-social-icon\"/g) || []).length, 2, 'Both social links should have self-contained SVG logos');
+});
+
+test('favicon artwork uses the original transparent brand mark without a forced background', () => {
+  assert.doesNotMatch(faviconSvg, /<rect[^>]*fill=\"#0b0d11\"/i);
+  assert.match(faviconSvg, /<image[^>]*href=\"\/Images\/DevCenter\.png\"/);
 });
 
 test('landing feature cards, shortcuts and preview controls navigate to real routes', () => {

@@ -102,12 +102,6 @@
                 <span class="product-window-divider">/</span>
                 <span class="product-project-name">Mi proyecto</span>
               </div>
-              <div class="product-window-actions">
-                <button class="dcx-motion-toggle" type="button" data-motion-toggle aria-label="Pausar animaciones" aria-pressed="false" title="Pausar o reanudar el movimiento">
-                  <i class="fa-solid fa-pause" aria-hidden="true"></i>
-                  <span>Movimiento</span>
-                </button>
-              </div>
             </div>
 
             <div class="product-workspace">
@@ -122,29 +116,17 @@
 
               <div class="product-workspace-main">
                 <div class="product-workspace-head">
-                  <div>
-                    <span class="product-overline">Espacio de trabajo</span>
-                    <strong>Proyecto de ejemplo</strong>
-                  </div>
-                  <span class="product-state"><span></span> Vista de proyecto</span>
+                  <strong>Vista del proyecto</strong>
+                  <span class="product-state"><span></span> En línea</span>
                 </div>
 
                 <div class="product-mode-tabs" role="tablist" aria-label="Ver una función">
-                  <button id="demoTabProgramar" class="product-mode-tab active" type="button" role="tab" aria-selected="true" aria-controls="productDemoPanel" data-mode="programar">Programar</button>
-                  <button id="demoTabChat" class="product-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="productDemoPanel" data-mode="chat">Chat</button>
-                  <button id="demoTabDocs" class="product-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="productDemoPanel" data-mode="docs">Documentos</button>
+                  <button id="demoTabProgramar" class="product-mode-tab active" type="button" role="tab" aria-selected="true" aria-controls="productDemoPanel" data-mode="programar">Web</button>
+                  <button id="demoTabChat" class="product-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="productDemoPanel" data-mode="chat">IA</button>
+                  <button id="demoTabDocs" class="product-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="productDemoPanel" data-mode="docs">Docs</button>
                 </div>
 
                 <div class="product-demo-content" id="productDemoPanel" role="tabpanel" aria-labelledby="demoTabProgramar">
-                  <div class="product-request">
-                    <div class="product-request-label"><i class="fa-regular fa-message" aria-hidden="true"></i> Tu instrucción</div>
-                    <p id="demoPrompt">Crea una página para presentar mi portafolio y organizar mis proyectos.</p>
-                    <div class="product-request-footer">
-                      <span>Español</span>
-                      <a href="/Programar/crear-app/" aria-label="Abrir el creador de aplicaciones"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Crear proyecto</a>
-                    </div>
-                  </div>
-
                   <div class="product-output">
                     <div class="product-preview-panel">
                       <div class="product-panel-head">
@@ -152,21 +134,19 @@
                         <a class="preview-expand" href="/Programar/" aria-label="Abrir el espacio de programación" title="Abrir Programar"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></a>
                       </div>
                       <div class="mini-site">
-                        <div class="mini-site-nav"><span class="mini-site-mark">MP</span><span>Inicio&nbsp;&nbsp; Proyectos&nbsp;&nbsp; Contacto</span></div>
+                        <div class="mini-site-nav">
+                          <span class="mini-site-mark">DX</span>
+                          <div class="mini-site-links" aria-hidden="true"><span>Proyectos</span><span>Contacto</span></div>
+                        </div>
                         <div class="mini-site-content">
-                          <span class="mini-site-eyebrow">PORTAFOLIO</span>
-                          <strong id="demoPreviewTitle">Mis proyectos, en un solo lugar</strong>
-                          <p id="demoPreviewDescription">Una página para mostrar mi trabajo y compartir mis ideas.</p>
-                          <a class="mini-site-button" href="/Published-apps/">Ver proyectos</a>
+                          <span class="mini-site-eyebrow">DISEÑO · DESARROLLO</span>
+                          <strong id="demoPreviewTitle">Ideas claras. Proyectos que destacan.</strong>
+                          <p id="demoPreviewDescription">Diseña, construye y publica desde un mismo espacio.</p>
+                          <a class="mini-site-button" href="/Published-apps/">Ver proyectos <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
-
-                <div class="product-window-footer">
-                  <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Un mismo espacio para crear y revisar</span>
-                  <span>DevCenterX</span>
                 </div>
               </div>
             </div>
@@ -347,23 +327,31 @@
   <footer class="landing-footer">
     <div class="landing-footer-inner">
       <div class="footer-brand-block">
-        <a class="landing-brand" href="/agent.html">
+        <a class="landing-brand" href="/agent.html" aria-label="DevCenterX, inicio">
           <img src="/Images/DevCenter.png" alt="" width="28" height="28">
           <span>DevCenterX</span>
         </a>
-        <p>Herramientas para crear, programar y trabajar con IA.</p>
+        <p>Crea. Construye. Publica.</p>
       </div>
-      <div class="footer-links">
+      <div class="footer-socials" aria-label="Redes y contacto de DevCenterX">
+        <span class="footer-socials-label">Redes</span>
+        <a class="footer-social-link" href="https://github.com/DevCenterX" target="_blank" rel="noopener noreferrer" aria-label="GitHub de DevCenterX">
+          <svg class="footer-social-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.3 11.3 0 0 0-3.58 22c.57.1.78-.25.78-.55v-2.12c-3.18.7-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.25 3.34.95.1-.75.4-1.25.73-1.54-2.54-.29-5.21-1.27-5.21-5.65 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.11 1.17a10.82 10.82 0 0 1 5.66 0c2.15-1.48 3.11-1.17 3.11-1.17.62 1.57.23 2.73.11 3.02.74.8 1.18 1.82 1.18 3.07 0 4.39-2.68 5.36-5.23 5.64.41.36.77 1.05.77 2.12v3.14c0 .3.21.66.79.55A11.3 11.3 0 0 0 12 .7Z"/></svg><span>GitHub</span>
+        </a>
+        <a class="footer-social-link" href="https://wa.me/15551844455" target="_blank" rel="noopener noreferrer" aria-label="Contactar a DevCenterX por WhatsApp">
+          <svg class="footer-social-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.173-1.289.173-1.413-.074-.124-.272-.272-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg><span>WhatsApp</span>
+        </a>
+      </div>
+      <nav class="footer-links" aria-label="Enlaces del sitio">
         <a href="/login/">Iniciar sesión</a>
         <a href="/create/">Crear cuenta</a>
         <a href="/terminos-de-servicio/">Términos</a>
         <a href="/politica-de-privacidad/">Privacidad</a>
         <a href="/eliminacion-datos/">Eliminar datos</a>
-        <a href="https://github.com/DevCenterX" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/DevCenterX/DevCenterX-Agent" target="_blank" rel="noopener noreferrer">Repositorio</a>
         <a href="https://devcenterx-agent.vercel.app/" target="_blank" rel="noopener noreferrer">Sitio oficial</a>
-      </div>
-      <div class="footer-bottom"><span>© 2026 DevCenterX</span><span>Construido para crear y desarrollar</span></div>
+      </nav>
+      <div class="footer-bottom"><span>© 2026 DevCenterX</span><span>Hecho para crear.</span></div>
     </div>
   </footer>
 
