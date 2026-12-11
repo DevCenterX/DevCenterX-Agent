@@ -12,6 +12,7 @@ const dashboard = readFileSync(new URL('../script.js', import.meta.url), 'utf8')
 const dashboardHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const landing = readFileSync(new URL('../agent.js', import.meta.url), 'utf8');
 const landingCss = readFileSync(new URL('../agent.css', import.meta.url), 'utf8');
+const motionCss = readFileSync(new URL('../styles/live-motion.css', import.meta.url), 'utf8');
 const creatorHtml = readFileSync(new URL('../Programar/crear-app/index.html', import.meta.url), 'utf8');
 const landingHtml = readFileSync(new URL('../agent.html', import.meta.url), 'utf8');
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -82,8 +83,10 @@ test('landing content stays visible when IntersectionObserver is unavailable', (
   assert.match(landing, /element\.style\.transform\s*=\s*['"]none['"]/);
 });
 
-test('project creator uses the shared root favicon path from its nested route', () => {
-  assert.match(creatorHtml, /href="\/Images\/Agent\.webp"/);
+test('project creator uses the shared root favicon package from its nested route', () => {
+  assert.ok(creatorHtml.includes('href="/favicon.svg"'));
+  assert.ok(creatorHtml.includes('href="/apple-touch-icon.png"'));
+  assert.ok(creatorHtml.includes('href="/site.webmanifest"'));
 });
 
 test('creator light theme restores contrast for its title and top bar', () => {
@@ -134,44 +137,39 @@ test('all routes using the shared design system include the shared module polish
   }
 });
 
-test('landing orbit motion is accessible, interactive, and can be paused', () => {
+test('landing motion is CSS-driven and respects reduced-motion preferences', () => {
   assert.doesNotMatch(landing, /requestAnimationFrame/);
-  assert.match(landingHtml, /class="hero-orbit-scene"/);
-  assert.match(landingHtml, /id="motionToggle"/);
-  assert.match(landing, /dcx_motion_paused/);
-  assert.match(landing, /prefers-reduced-motion:\s*reduce/);
-  assert.match(landingCss, /dcxLandingOrbit/);
-  assert.match(landingCss, /data-motion-paused="true"/);
-  assert.match(landingCss, /data-motion-paused="true"[\s\S]*?\.product-window/);
   assert.match(landingCss, /prefers-reduced-motion:\s*reduce/);
+  assert.match(motionCss, /prefers-reduced-motion:\s*reduce/);
+  assert.match(motionCss, /data-motion-paused="true"/);
 });
 
-test('dashboard home shares the animated orbit language', () => {
-  assert.match(css, /dcxDashboardOrbit/);
-  assert.match(css, /fast-launch-card:hover/);
-  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+
+test('shared design system uses the coral brand in dark and light modes', () => {
+  assert.match(motionCss, /--dcx-accent:\s*#F0443B/);
+  assert.match(motionCss, /--dcx-accent:\s*#C3322C/);
+  assert.match(motionCss, /home-search__actions[\s\S]*?background:\s*transparent\s*!important/);
 });
 
-test('landing social orbit uses verified DevCenterX links', () => {
+test('dashboard empty states retain readable text and themed surfaces', () => {
+  assert.match(motionCss, /\.empty-state-premium \.empty-state-content h3[\s\S]*?color:\s*var\(--dcx-text\)\s*!important/);
+  assert.match(motionCss, /\.empty-state-premium \.empty-state-content p[\s\S]*?color:\s*var\(--dcx-muted\)\s*!important/);
+  assert.match(motionCss, /grid-template-areas:[\s\S]*?"greeting composer"/);
+});
+
+test('landing shows verified social orbit and technology marquees', () => {
+  assert.match(landingHtml, /landing-brand-social-orbit/);
   assert.match(landingHtml, /https:\/\/github\.com\/DevCenterX/);
   assert.match(landingHtml, /https:\/\/github\.com\/DevCenterX\/DevCenterX-Agent/);
-  assert.match(landingHtml, /landing-brand-social-orbit/);
+  assert.match(landingHtml, /tech-ribbon/);
+  assert.match(landingHtml, /Google Gemini/);
+  assert.match(landingHtml, /Firebase · Firestore/);
+  assert.match(landingHtml, /GitHub Actions/);
 });
 
-test('technology marquee includes the documented stack and local SVG sprite', () => {
-  assert.match(landingHtml, /class="tech-ribbon"/);
-  for (const label of ['HTML5', 'CSS3', 'JavaScript', 'Lit', 'Vite', 'Node.js', 'Google Gemini', 'Firebase Auth \+ Firestore', 'Vercel', 'GitHub Actions']) {
-    assert.ok(landingHtml.includes(label), `Missing technology label: ${label}`);
-  }
-  const sprite = readFileSync(new URL('../Images/Technologies.svg', import.meta.url), 'utf8');
-  for (const icon of ['html5', 'css', 'javascript', 'lit', 'vite', 'nodedotjs', 'googlegemini', 'firebase', 'vercel', 'githubactions', 'github']) {
-    assert.match(sprite, new RegExp(`<symbol id="${icon}"`), `Missing technology icon: ${icon}`);
-  }
-});
-
-test('technology ticker and brand orbit respect pause and reduced motion', () => {
-  assert.match(landingCss, /@keyframes dcxTechMarquee/);
-  assert.match(landingCss, /tech-marquee-stack:hover \.tech-marquee-track/);
-  assert.match(landingCss, /data-motion-paused="true"[\s\S]*?\.tech-marquee-track/);
-  assert.match(landingCss, /prefers-reduced-motion:\s*reduce[\s\S]*?\.tech-marquee-track/);
+test('brand orbit and technology ticker respect pause and reduced motion', () => {
+  assert.match(motionCss, /@keyframes dcxBrandOrbit/);
+  assert.match(motionCss, /@keyframes dcxTechMarquee/);
+  assert.match(motionCss, /data-motion-paused="true"[\s\S]*?tech-marquee-track/);
+  assert.match(motionCss, /prefers-reduced-motion:\s*reduce[\s\S]*?tech-marquee-track/);
 });

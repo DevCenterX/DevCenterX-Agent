@@ -6,13 +6,24 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#0f0f1e" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <title>Chat | DevCenterX</title>
   <meta name="description" content="Interfaz de chat inteligente de DevCenterX.">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="/styles/design-system.css">
   <link rel="stylesheet" href="/styles/module-polish.css">
+  <link rel="stylesheet" href="/styles/live-motion.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="mask-icon" href="/favicon.svg" color="#F0443B">
+  <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="apple-mobile-web-app-title" content="DevCenterX">
+
+  <meta name="color-scheme" content="light dark">
 </head>
 <body>
   <header class="header" role="banner">
@@ -28,7 +39,10 @@
         <span></span>
       </button>
       <div class="header-title">
-        <h1>Chat Inteligente</h1>
+        <div class="header-title-row">
+          <img class="chat-brand-mark" src="/Images/DevCenter.png" alt="" width="24" height="24">
+          <h1>Chat Inteligente</h1>
+        </div>
         <p>Habla con tu asistente y obtén respuestas rápidas.</p>
       </div>
       <div class="header-actions">
@@ -90,15 +104,19 @@
     <div class="chat-container">
       <div class="messages" id="messages">
         <div class="welcome-message">
-          <div class="floating-icons-container"></div>
-          <div class="welcome-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M12 2C6.477 2 2 5.582 2 10s4.477 8 10 8 10-3.582 10-8-4.477-8-10-8Zm0 14c-2.761 0-5-1.343-5-3s2.239-3 5-3 5 1.343 5 3-2.239 3-5 3Z"/>
-              <path d="M12 8a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"/>
-            </svg>
+          <div class="floating-icons-container" aria-hidden="true">
+            <div class="chat-orbit-track">
+              <span class="chat-orbit-node"><img src="/assets/icons/gemini.svg" alt=""></span>
+              <span class="chat-orbit-node"><img src="/assets/icons/firebase.svg" alt=""></span>
+              <span class="chat-orbit-node"><img src="/assets/icons/vercel.svg" alt=""></span>
+            </div>
           </div>
-          <h3>Bienvenido a Chat</h3>
-          <p>Escribe tu primera pregunta y comienza a conversar con el asistente.</p>
+          <div class="welcome-icon"><img src="/Images/DevCenter.png" alt="DevCenterX" width="72" height="72"></div>
+          <h3>Chat Inteligente</h3>
+          <p>Escribe una pregunta, comparte tu código o continúa trabajando en una idea.</p>
+          <button class="dcx-motion-toggle chat-motion-toggle" type="button" data-motion-toggle aria-label="Pausar animaciones" aria-pressed="false">
+            <i class="fa-solid fa-pause" aria-hidden="true"></i><span>Movimiento activo</span>
+          </button>
         </div>
       </div>
 
@@ -412,5 +430,6 @@
 
   <script src="/scripts/firebase-session.js"></script>
   <script src="script.js"></script>
+<script src="/scripts/ambient-ui.js" defer></script>
 </body>
 </html>
