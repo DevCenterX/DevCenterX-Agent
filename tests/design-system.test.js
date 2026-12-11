@@ -157,19 +157,36 @@ test('dashboard empty states retain readable text and themed surfaces', () => {
   assert.match(motionCss, /grid-template-areas:[\s\S]*?"greeting composer"/);
 });
 
-test('landing shows verified social orbit and technology marquees', () => {
-  assert.match(landingHtml, /landing-brand-social-orbit/);
-  assert.match(landingHtml, /https:\/\/github\.com\/DevCenterX/);
-  assert.match(landingHtml, /https:\/\/github\.com\/DevCenterX\/DevCenterX-Agent/);
-  assert.match(landingHtml, /tech-ribbon/);
-  assert.match(landingHtml, /Google Gemini/);
-  assert.match(landingHtml, /Firebase · Firestore/);
-  assert.match(landingHtml, /GitHub Actions/);
+test('landing reveal sections stay visible without requiring scroll or animation', () => {
+  assert.match(motionCss, /\.will-reveal\s*\{[\s\S]*?opacity:\s*1\s*!important;[\s\S]*?transform:\s*none\s*!important/);
 });
 
-test('brand orbit and technology ticker respect pause and reduced motion', () => {
-  assert.match(motionCss, /@keyframes dcxBrandOrbit/);
-  assert.match(motionCss, /@keyframes dcxTechMarquee/);
-  assert.match(motionCss, /data-motion-paused="true"[\s\S]*?tech-marquee-track/);
-  assert.match(motionCss, /prefers-reduced-motion:\s*reduce[\s\S]*?tech-marquee-track/);
+test('landing keeps the brand clear and shows all technologies as visible links', () => {
+  assert.match(landingHtml, /class="landing-brand-symbol"/);
+  assert.doesNotMatch(landingHtml, /landing-brand-social-orbit/);
+  assert.match(landingHtml, /class="tech-grid"/);
+  assert.equal((landingHtml.match(/class="tech-pill"/g) || []).length, 11);
+  for (const url of [
+    'https://developer.mozilla.org/en-US/docs/Web/HTML',
+    'https://developer.mozilla.org/en-US/docs/Web/CSS',
+    'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
+    'https://lit.dev/',
+    'https://vite.dev/',
+    'https://nodejs.org/',
+    'https://ai.google.dev/',
+    'https://firebase.google.com/docs',
+    'https://vercel.com/docs',
+    'https://github.com/DevCenterX',
+    'https://docs.github.com/en/actions'
+  ]) assert.ok(landingHtml.includes('href="' + url + '"'), 'Missing technology link: ' + url);
+});
+
+test('landing feature cards, shortcuts and preview controls navigate to real routes', () => {
+  for (const route of ['/Programar/', '/chat/', '/docs/', '/Ajustes/', '/Published-apps/', '/Programar/crear-app/']) {
+    assert.ok(landingHtml.includes('href="' + route + '"'), 'Missing landing shortcut: ' + route);
+  }
+  assert.match(landingHtml, /class="capability-item" href="\/Programar\/"/);
+  assert.match(landingHtml, /class="workflow-step-link" href="\/Programar\/crear-app\/"/);
+  assert.match(landingHtml, /class="tool-link" href="\/chat\/"/);
+  assert.match(landingHtml, /role="tabpanel" aria-labelledby="demoTabProgramar"/);
 });

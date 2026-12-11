@@ -53,20 +53,6 @@
           </span>
           <span>DevCenterX</span>
         </a>
-        <div class="landing-brand-social-orbit" aria-label="Enlaces oficiales de DevCenterX">
-          <a class="landing-social-node landing-social-node--github" href="https://github.com/DevCenterX"
-            target="_blank" rel="noopener noreferrer" aria-label="GitHub oficial de DevCenterX" title="GitHub de DevCenterX">
-            <i class="fa-brands fa-github" aria-hidden="true"></i>
-          </a>
-          <a class="landing-social-node landing-social-node--code" href="https://github.com/DevCenterX/DevCenterX-Agent"
-            target="_blank" rel="noopener noreferrer" aria-label="Repositorio DevCenterX-Agent" title="Código fuente">
-            <i class="fa-solid fa-code" aria-hidden="true"></i>
-          </a>
-          <a class="landing-social-node landing-social-node--web" href="https://devcenterx-agent.vercel.app/"
-            target="_blank" rel="noopener noreferrer" aria-label="Sitio oficial de DevCenterX" title="Sitio oficial">
-            <i class="fa-solid fa-globe" aria-hidden="true"></i>
-          </a>
-        </div>
       </div>
 
       <button class="landing-menu-toggle" id="landingMenuToggle" type="button"
@@ -100,11 +86,11 @@
             <a class="button-secondary" href="#funciones">Explorar funciones</a>
           </div>
 
-          <div class="hero-capabilities" aria-label="Herramientas disponibles">
-            <span><i class="fa-solid fa-code" aria-hidden="true"></i> Programación</span>
-            <span><i class="fa-regular fa-comments" aria-hidden="true"></i> Chat con IA</span>
-            <span><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Documentos</span>
-          </div>
+          <nav class="hero-capabilities" aria-label="Accesos rápidos">
+            <a href="/Programar/"><i class="fa-solid fa-code" aria-hidden="true"></i> Programación</a>
+            <a href="/chat/"><i class="fa-regular fa-comments" aria-hidden="true"></i> Chat con IA</a>
+            <a href="/docs/"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Documentos</a>
+          </nav>
         </div>
 
         <div class="hero-product" data-enter>
@@ -136,11 +122,11 @@
             <div class="product-workspace">
               <aside class="product-rail" aria-label="Herramientas del espacio">
                 <span class="product-rail-brand"><img src="/Images/DevCenter.png" alt="" width="22" height="22"></span>
-                <span class="product-rail-item active" aria-label="Programación"><i class="fa-solid fa-code"></i></span>
-                <span class="product-rail-item" aria-label="Chat"><i class="fa-regular fa-comments"></i></span>
-                <span class="product-rail-item" aria-label="Documentos"><i class="fa-regular fa-file-lines"></i></span>
-                <span class="product-rail-spacer"></span>
-                <span class="product-rail-item" aria-label="Ajustes"><i class="fa-solid fa-gear"></i></span>
+                <a class="product-rail-item active" href="/Programar/" aria-label="Abrir Programar" title="Programar"><i class="fa-solid fa-code" aria-hidden="true"></i></a>
+                <a class="product-rail-item" href="/chat/" aria-label="Abrir Chat" title="Chat"><i class="fa-regular fa-comments" aria-hidden="true"></i></a>
+                <a class="product-rail-item" href="/docs/" aria-label="Abrir Documentos" title="Documentos"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></a>
+                <span class="product-rail-spacer" aria-hidden="true"></span>
+                <a class="product-rail-item" href="/Ajustes/" aria-label="Abrir Ajustes" title="Ajustes"><i class="fa-solid fa-gear" aria-hidden="true"></i></a>
               </aside>
 
               <div class="product-workspace-main">
@@ -153,18 +139,18 @@
                 </div>
 
                 <div class="product-mode-tabs" role="tablist" aria-label="Ver una función">
-                  <button class="product-mode-tab active" type="button" role="tab" aria-selected="true" data-mode="programar">Programar</button>
-                  <button class="product-mode-tab" type="button" role="tab" aria-selected="false" data-mode="chat">Chat</button>
-                  <button class="product-mode-tab" type="button" role="tab" aria-selected="false" data-mode="docs">Documentos</button>
+                  <button id="demoTabProgramar" class="product-mode-tab active" type="button" role="tab" aria-selected="true" aria-controls="productDemoPanel" data-mode="programar">Programar</button>
+                  <button id="demoTabChat" class="product-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="productDemoPanel" data-mode="chat">Chat</button>
+                  <button id="demoTabDocs" class="product-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="productDemoPanel" data-mode="docs">Documentos</button>
                 </div>
 
-                <div class="product-demo-content">
+                <div class="product-demo-content" id="productDemoPanel" role="tabpanel" aria-labelledby="demoTabProgramar">
                   <div class="product-request">
                     <div class="product-request-label"><i class="fa-regular fa-message" aria-hidden="true"></i> Tu instrucción</div>
                     <p id="demoPrompt">Crea una página para presentar mi portafolio y organizar mis proyectos.</p>
                     <div class="product-request-footer">
                       <span>Español</span>
-                      <span><i class="fa-solid fa-paperclip" aria-hidden="true"></i> Adjuntar</span>
+                      <a href="/Programar/crear-app/" aria-label="Abrir el creador de aplicaciones"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Crear proyecto</a>
                     </div>
                   </div>
 
@@ -188,7 +174,7 @@
                     <div class="product-preview-panel">
                       <div class="product-panel-head">
                         <span><i class="fa-regular fa-window-maximize" aria-hidden="true"></i> Vista previa</span>
-                        <span class="preview-expand" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+                        <a class="preview-expand" href="/Programar/" aria-label="Abrir el espacio de programación" title="Abrir Programar"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></a>
                       </div>
                       <div class="mini-site">
                         <div class="mini-site-nav"><span class="mini-site-mark">MP</span><span>Inicio&nbsp;&nbsp; Proyectos&nbsp;&nbsp; Contacto</span></div>
@@ -196,7 +182,7 @@
                           <span class="mini-site-eyebrow">PORTAFOLIO</span>
                           <strong id="demoPreviewTitle">Mis proyectos, en un solo lugar</strong>
                           <p id="demoPreviewDescription">Una página para mostrar mi trabajo y compartir mis ideas.</p>
-                          <span class="mini-site-button">Ver proyectos</span>
+                          <a class="mini-site-button" href="/Published-apps/">Ver proyectos</a>
                         </div>
                         <div class="mini-site-cards"><span></span><span></span><span></span></div>
                       </div>
@@ -226,45 +212,18 @@
           </div>
           <span class="tech-ribbon-status"><span></span> Ecosistema de desarrollo</span>
         </div>
-        <div class="tech-marquee-stack">
-          <div class="tech-marquee-row tech-marquee-row--core" aria-label="Lenguajes y herramientas de desarrollo">
-            <div class="tech-marquee-track">
-              <div class="tech-marquee-group">
-                <span class="tech-pill"><i class="fa-brands fa-html5 tech-logo tech-logo--html" aria-hidden="true"></i><span>HTML5</span></span>
-                <span class="tech-pill"><i class="fa-brands fa-css3-alt tech-logo tech-logo--css" aria-hidden="true"></i><span>CSS3</span></span>
-                <span class="tech-pill"><i class="fa-brands fa-js tech-logo tech-logo--js" aria-hidden="true"></i><span>JavaScript</span></span>
-                <span class="tech-pill"><span class="tech-monogram tech-monogram--lit">Lit</span><span>Lit</span></span>
-                <span class="tech-pill"><span class="tech-monogram tech-monogram--vite">V</span><span>Vite</span></span>
-                <span class="tech-pill"><i class="fa-brands fa-node-js tech-logo tech-logo--node" aria-hidden="true"></i><span>Node.js</span></span>
-              </div>
-              <div class="tech-marquee-group" aria-hidden="true">
-                <span class="tech-pill"><i class="fa-brands fa-html5 tech-logo tech-logo--html" aria-hidden="true"></i><span>HTML5</span></span>
-                <span class="tech-pill"><i class="fa-brands fa-css3-alt tech-logo tech-logo--css" aria-hidden="true"></i><span>CSS3</span></span>
-                <span class="tech-pill"><i class="fa-brands fa-js tech-logo tech-logo--js" aria-hidden="true"></i><span>JavaScript</span></span>
-                <span class="tech-pill"><span class="tech-monogram tech-monogram--lit">Lit</span><span>Lit</span></span>
-                <span class="tech-pill"><span class="tech-monogram tech-monogram--vite">V</span><span>Vite</span></span>
-                <span class="tech-pill"><i class="fa-brands fa-node-js tech-logo tech-logo--node" aria-hidden="true"></i><span>Node.js</span></span>
-              </div>
-            </div>
-          </div>
-          <div class="tech-marquee-row tech-marquee-row--services" aria-label="Servicios de IA, nube y despliegue">
-            <div class="tech-marquee-track">
-              <div class="tech-marquee-group">
-                <span class="tech-pill"><img src="/assets/icons/gemini.svg" class="tech-logo tech-logo--gemini" alt="" loading="lazy"><span>Google Gemini</span></span>
-                <span class="tech-pill"><img src="/assets/icons/firebase.svg" class="tech-logo tech-logo--firebase" alt="" loading="lazy"><span>Firebase · Firestore</span></span>
-                <span class="tech-pill"><img src="/assets/icons/vercel.svg" class="tech-logo tech-logo--vercel" alt="" loading="lazy"><span>Vercel</span></span>
-                <span class="tech-pill"><i class="fa-brands fa-github tech-logo tech-logo--github" aria-hidden="true"></i><span>GitHub</span></span>
-                <span class="tech-pill"><span class="tech-monogram tech-monogram--actions">GH</span><span>GitHub Actions</span></span>
-              </div>
-              <div class="tech-marquee-group" aria-hidden="true">
-                <span class="tech-pill"><img src="/assets/icons/gemini.svg" class="tech-logo tech-logo--gemini" alt=""><span>Google Gemini</span></span>
-                <span class="tech-pill"><img src="/assets/icons/firebase.svg" class="tech-logo tech-logo--firebase" alt=""><span>Firebase · Firestore</span></span>
-                <span class="tech-pill"><img src="/assets/icons/vercel.svg" class="tech-logo tech-logo--vercel" alt=""><span>Vercel</span></span>
-                <span class="tech-pill"><i class="fa-brands fa-github tech-logo tech-logo--github" aria-hidden="true"></i><span>GitHub</span></span>
-                <span class="tech-pill"><span class="tech-monogram tech-monogram--actions">GH</span><span>GitHub Actions</span></span>
-              </div>
-            </div>
-          </div>
+        <div class="tech-grid" aria-label="Tecnologías y servicios oficiales">
+          <a class="tech-pill" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-html5 tech-logo tech-logo--html" aria-hidden="true"></i><span>HTML5</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+          <a class="tech-pill" href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-css3-alt tech-logo tech-logo--css" aria-hidden="true"></i><span>CSS3</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+          <a class="tech-pill" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-js tech-logo tech-logo--js" aria-hidden="true"></i><span>JavaScript</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+          <a class="tech-pill" href="https://lit.dev/" target="_blank" rel="noopener noreferrer"><span class="tech-monogram tech-monogram--lit">Lit</span><span>Lit</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+          <a class="tech-pill" href="https://vite.dev/" target="_blank" rel="noopener noreferrer"><span class="tech-monogram tech-monogram--vite">V</span><span>Vite</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+          <a class="tech-pill" href="https://nodejs.org/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-node-js tech-logo tech-logo--node" aria-hidden="true"></i><span>Node.js</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+          <a class="tech-pill" href="https://ai.google.dev/" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/gemini.svg" class="tech-logo tech-logo--gemini" alt="" loading="lazy"><span>Google Gemini</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+          <a class="tech-pill" href="https://firebase.google.com/docs" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/firebase.svg" class="tech-logo tech-logo--firebase" alt="" loading="lazy"><span>Firebase · Firestore</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+          <a class="tech-pill" href="https://vercel.com/docs" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/vercel.svg" class="tech-logo tech-logo--vercel" alt="" loading="lazy"><span>Vercel</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+          <a class="tech-pill" href="https://github.com/DevCenterX" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github tech-logo tech-logo--github" aria-hidden="true"></i><span>GitHub</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
+          <a class="tech-pill" href="https://docs.github.com/en/actions" target="_blank" rel="noopener noreferrer"><span class="tech-monogram tech-monogram--actions">GH</span><span>GitHub Actions</span><i class="fa-solid fa-arrow-up-right-from-square tech-external" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
@@ -278,35 +237,35 @@
         </div>
 
         <div class="capability-list">
-          <article class="capability-item">
+          <a class="capability-item" href="/Programar/" aria-label="Abrir Programar para crear y editar aplicaciones">
             <div class="capability-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
             <div class="capability-copy">
               <h3>Crear y editar aplicaciones</h3>
               <p>Genera la estructura de un proyecto, revisa los archivos y continúa editando desde el entorno de programación.</p>
-              <a href="/Programar/">Abrir Programar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+              <span class="capability-link">Abrir Programar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
             </div>
             <span class="capability-index">01</span>
-          </article>
+          </a>
 
-          <article class="capability-item">
+          <a class="capability-item" href="/chat/" aria-label="Abrir Chat para trabajar con IA">
             <div class="capability-icon"><i class="fa-regular fa-comments" aria-hidden="true"></i></div>
             <div class="capability-copy">
               <h3>Resolver dudas y trabajar con IA</h3>
               <p>Conversa sobre ideas, código y problemas técnicos manteniendo el contexto de tu trabajo.</p>
-              <a href="/chat/">Abrir Chat <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+              <span class="capability-link">Abrir Chat <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
             </div>
             <span class="capability-index">02</span>
-          </article>
+          </a>
 
-          <article class="capability-item">
+          <a class="capability-item" href="/docs/" aria-label="Abrir Documentos">
             <div class="capability-icon"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></div>
             <div class="capability-copy">
               <h3>Preparar documentos</h3>
               <p>Organiza información y prepara archivos de trabajo desde el modo de documentos.</p>
-              <a href="/docs/">Ver documentación <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+              <span class="capability-link">Ver documentación <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
             </div>
             <span class="capability-index">03</span>
-          </article>
+          </a>
         </div>
       </div>
     </section>
@@ -320,15 +279,9 @@
         </div>
 
         <ol class="workflow-steps">
-          <li>
-            <div><h3>Explica lo que necesitas</h3><p>Describe el objetivo con tus propias palabras y aporta el contexto necesario.</p></div>
-          </li>
-          <li>
-            <div><h3>Revisa y ajusta</h3><p>Continúa la conversación, revisa los archivos y modifica el proyecto.</p></div>
-          </li>
-          <li>
-            <div><h3>Continúa tu proyecto</h3><p>Guarda tu trabajo y utiliza las opciones disponibles para compartir o publicar.</p></div>
-          </li>
+          <li><a class="workflow-step-link" href="/Programar/crear-app/"><div><h3>Explica lo que necesitas</h3><p>Describe el objetivo con tus propias palabras y aporta el contexto necesario.</p></div><span class="workflow-step-action">Empezar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>
+          <li><a class="workflow-step-link" href="/Programar/"><div><h3>Revisa y ajusta</h3><p>Continúa la conversación, revisa los archivos y modifica el proyecto.</p></div><span class="workflow-step-action">Abrir editor <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>
+          <li><a class="workflow-step-link" href="/Published-apps/"><div><h3>Continúa tu proyecto</h3><p>Guarda tu trabajo y utiliza las opciones disponibles para compartir o publicar.</p></div><span class="workflow-step-action">Ver proyectos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>
         </ol>
       </div>
     </section>
@@ -340,12 +293,12 @@
         </div>
         <div class="tools-content">
           <p>DevCenterX reúne las herramientas de creación y trabajo en una misma experiencia.</p>
-          <div class="tools-list" aria-label="Herramientas">
-            <span><i class="fa-solid fa-code" aria-hidden="true"></i> Editor de código</span>
-            <span><i class="fa-regular fa-comments" aria-hidden="true"></i> Conversación con IA</span>
-            <span><i class="fa-regular fa-file-word" aria-hidden="true"></i> Documentos</span>
-            <span><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Proyectos publicados</span>
-          </div>
+          <nav class="tools-list" aria-label="Abrir herramientas">
+            <a class="tool-link" href="/Programar/"><i class="fa-solid fa-code" aria-hidden="true"></i> Editor de código <i class="fa-solid fa-arrow-up-right-from-square tool-link-arrow" aria-hidden="true"></i></a>
+            <a class="tool-link" href="/chat/"><i class="fa-regular fa-comments" aria-hidden="true"></i> Conversación con IA <i class="fa-solid fa-arrow-up-right-from-square tool-link-arrow" aria-hidden="true"></i></a>
+            <a class="tool-link" href="/docs/"><i class="fa-regular fa-file-word" aria-hidden="true"></i> Documentos <i class="fa-solid fa-arrow-up-right-from-square tool-link-arrow" aria-hidden="true"></i></a>
+            <a class="tool-link" href="/Published-apps/"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Proyectos publicados <i class="fa-solid fa-arrow-up-right-from-square tool-link-arrow" aria-hidden="true"></i></a>
+          </nav>
         </div>
       </div>
     </section>
@@ -405,6 +358,9 @@
         <a href="/terminos-de-servicio/">Términos</a>
         <a href="/politica-de-privacidad/">Privacidad</a>
         <a href="/eliminacion-datos/">Eliminar datos</a>
+        <a href="https://github.com/DevCenterX" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/DevCenterX/DevCenterX-Agent" target="_blank" rel="noopener noreferrer">Repositorio</a>
+        <a href="https://devcenterx-agent.vercel.app/" target="_blank" rel="noopener noreferrer">Sitio oficial</a>
       </div>
       <div class="footer-bottom"><span>© 2026 DevCenterX</span><span>Construido para crear y desarrollar</span></div>
     </div>

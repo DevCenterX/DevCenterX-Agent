@@ -70,6 +70,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (demoPrompt) demoPrompt.textContent = content.prompt;
       if (demoPreviewTitle) demoPreviewTitle.textContent = content.title;
       if (demoPreviewDescription) demoPreviewDescription.textContent = content.description;
+      const demoPanel = document.getElementById('productDemoPanel');
+      if (demoPanel) demoPanel.setAttribute('aria-labelledby', button.id);
       const demoContent = document.querySelector('.product-demo-content');
       if (demoContent) {
         demoContent.classList.remove('demo-refresh');
@@ -172,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Reveal content as it enters the viewport instead of animating the entire page at once.
   const revealTargets = [...document.querySelectorAll(
-    '.capability-item, .workflow-steps > li, .tools-list > span, .faq-item'
+    '.capability-item, .workflow-steps > li, .tools-list > a, .faq-item'
   )];
   if (motionQuery.matches || typeof IntersectionObserver !== 'function') {
     revealTargets.forEach(element => element.classList.add('is-revealed'));
