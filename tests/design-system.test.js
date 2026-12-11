@@ -204,14 +204,18 @@ test('landing preview is uncluttered and has no pause-animation control', () => 
   assert.match(motionCss, /\.product-output[\s\S]*?display:\s*block/);
 });
 
-test('landing footer shows configured official social and contact channels', () => {
-  assert.match(landingHtml, /class=\"footer-socials\"/);
-  assert.match(landingHtml, /https:\/\/github\.com\/DevCenterX/);
-  assert.match(landingHtml, /https:\/\/wa\.me\/15551844455/);
-  assert.match(landingHtml, /class=\"footer-social-link\"/);
-  assert.equal((landingHtml.match(/class=\"footer-social-icon\"/g) || []).length, 2, 'Both social links should have self-contained SVG logos');
+test('landing footer shows every configured DevCenterX social account and no WhatsApp', () => {
+  assert.match(landingHtml, /class="footer-socials"/);
+  for (const url of [
+    'https://github.com/DevCenterX',
+    'https://www.instagram.com/devcenterx/',
+    'https://www.tiktok.com/@devcenterx',
+    'https://x.com/DevCenterX'
+  ]) assert.ok(landingHtml.includes(`href="${url}"`), `Missing social profile: ${url}`);
+  assert.doesNotMatch(landingHtml, /wa\.me|WhatsApp/);
+  assert.equal((landingHtml.match(/class="footer-social-icon"/g) || []).length, 4, 'Every social link should have a self-contained SVG logo');
+  assert.equal((landingHtml.match(/<small>@DevCenterX<\/small>/g) || []).length, 4, 'Every social link should show the account handle');
 });
-
 test('favicon artwork uses the original transparent brand mark without a forced background', () => {
   assert.doesNotMatch(faviconSvg, /<rect[^>]*fill=\"#0b0d11\"/i);
   assert.match(faviconSvg, /<image[^>]*href=\"\/Images\/DevCenter\.png\"/);
