@@ -134,8 +134,19 @@ test('all routes using the shared design system include the shared module polish
   }
 });
 
-test('landing uses restrained motion without a looping particle animation', () => {
+test('landing orbit motion is accessible, interactive, and can be paused', () => {
   assert.doesNotMatch(landing, /requestAnimationFrame/);
-  assert.doesNotMatch(landingCss, /animation:[^;{}]*infinite/);
+  assert.match(landingHtml, /class="hero-orbit-scene"/);
+  assert.match(landingHtml, /id="motionToggle"/);
+  assert.match(landing, /dcx_motion_paused/);
+  assert.match(landing, /prefers-reduced-motion:\s*reduce/);
+  assert.match(landingCss, /dcxLandingOrbit/);
+  assert.match(landingCss, /data-motion-paused="true"/);
   assert.match(landingCss, /prefers-reduced-motion:\s*reduce/);
+});
+
+test('dashboard home shares the animated orbit language', () => {
+  assert.match(css, /dcxDashboardOrbit/);
+  assert.match(css, /fast-launch-card:hover/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });

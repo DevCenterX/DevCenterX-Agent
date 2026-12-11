@@ -70,6 +70,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (demoPrompt) demoPrompt.textContent = content.prompt;
       if (demoPreviewTitle) demoPreviewTitle.textContent = content.title;
       if (demoPreviewDescription) demoPreviewDescription.textContent = content.description;
+      const demoContent = document.querySelector('.product-demo-content');
+      if (demoContent) {
+        demoContent.classList.remove('demo-refresh');
+        void demoContent.offsetWidth;
+        demoContent.classList.add('demo-refresh');
+      }
     });
   });
 
@@ -95,3 +101,85 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+
+  // The visitor can pause decorative movement; reduced-motion remains authoritative.
+  const motionToggle = document.getElementById('motionToggle');
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let userPausedMotion = false;
+  try {
+    userPausedMotion = localStorage.getItem('dcx_motion_paused') === 'true';
+  } catch (_) {}
+
+  const syncMotionState = () => {
+    const systemReduced = motionQuery.matches;
+    const paused = systemReduced || userPausedMotion;
+    if (paused) document.documentElement.setAttribute('data-motion-paused', 'true');
+    else document.documentElement.removeAttribute('data-motion-paused');
+
+    if (motionToggle) {
+      motionToggle.disabled = systemReduced;
+      motionToggle.setAttribute('aria-pressed', String(paused));
+      motionToggle.setAttribute('aria-label', systemReduced
+        ? 'El movimiento está reducido por la configuración del sistema'
+        : paused ? 'Reanudar animaciones decorativas' : 'Pausar animaciones decorativas');
+      const icon = motionToggle.querySelector('i');
+      const label = motionToggle.querySelector('span');
+      if (icon) icon.className = systemReduced || paused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+      if (label) label.textContent = systemReduced ? 'Movimiento reducido' : paused ? 'Reanudar movimiento' : 'Pausar movimiento';
+    }
+  };
+
+  syncMotionState();
+  if (motionToggle) {
+    motionToggle.addEventListener('click', () => {
+      if (motionQuery.matches) return;
+      userPausedMotion = !userPausedMotion;
+      try { localStorage.setItem('dcx_motion_paused', String(userPausedMotion)); } catch (_) {}
+      syncMotionState();
+    });
+  }
+  if (typeof motionQuery.addEventListener === 'function') {
+    motionQuery.addEventListener('change', syncMotionState);
+  }
+
+  // A restrained 3D response makes the product preview feel tangible without a render loop.
+  const heroStage = document.getElementById('heroProductStage');
+  const productWindow = heroStage?.querySelector('.product-window');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (heroStage && productWindow && finePointer && !motionQuery.matches) {
+    heroStage.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
+      const bounds = heroStage.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      productWindow.style.setProperty('--dcx-tilt-x', (x * 4.5).toFixed(2) + 'deg');
+      productWindow.style.setProperty('--dcx-tilt-y', (y * -4.5).toFixed(2) + 'deg');
+    }, { passive: true });
+    heroStage.addEventListener('pointerleave', () => {
+      productWindow.style.setProperty('--dcx-tilt-x', '0deg');
+      productWindow.style.setProperty('--dcx-tilt-y', '0deg');
+    }, { passive: true });
+  }
+
+  // Reveal content as it enters the viewport instead of animating the entire page at once.
+  const revealTargets = [...document.querySelectorAll(
+    '.capability-item, .workflow-steps > li, .tools-list > span, .faq-item'
+  )];
+  if (motionQuery.matches || typeof IntersectionObserver !== 'function') {
+    revealTargets.forEach(element => element.classList.add('is-revealed'));
+  } else {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-revealed');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -36px 0px' });
+
+    revealTargets.forEach((element, index) => {
+      element.classList.add('will-reveal');
+      element.style.setProperty('--reveal-delay', (Math.min(index % 4, 3) * 65) + 'ms');
+      revealObserver.observe(element);
+    });
+  }

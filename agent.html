@@ -24,6 +24,7 @@
   <meta name="twitter:image" content="https://devcenterx-agent.vercel.app/Images/DevCenter.png">
 
   <link rel="icon" href="/Images/DevCenter.png" type="image/png">
+  <link rel="apple-touch-icon" href="/Images/DevCenter.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
@@ -81,6 +82,24 @@
         </div>
 
         <div class="hero-product" data-enter>
+          <div class="hero-product-stage" id="heroProductStage">
+            <div class="hero-orbit-scene" aria-hidden="true">
+              <div class="hero-orbit-loop hero-orbit-loop--outer">
+                <span class="hero-orbit-satellite hero-orbit-satellite--code"><i class="fa-solid fa-code"></i></span>
+                <span class="hero-orbit-satellite hero-orbit-satellite--cloud"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+              </div>
+              <div class="hero-orbit-loop hero-orbit-loop--inner">
+                <span class="hero-orbit-satellite hero-orbit-satellite--spark"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+              </div>
+              <span class="hero-orbit-star hero-orbit-star--one"></span>
+              <span class="hero-orbit-star hero-orbit-star--two"></span>
+            </div>
+
+            <div class="hero-float-card hero-float-card--top" aria-hidden="true">
+              <span class="hero-float-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+              <span><strong>Creación asistida</strong><small>Idea · Código · Proyecto</small></span>
+            </div>
+
           <div class="product-window" data-ui="true">
             <div class="product-window-bar">
               <div class="product-window-brand">
@@ -172,7 +191,19 @@
               </div>
             </div>
           </div>
-          <div class="hero-product-caption"><span></span> Una vista del espacio de trabajo de DevCenterX</div>
+            <div class="hero-float-card hero-float-card--bottom" aria-hidden="true">
+              <span class="hero-float-icon hero-float-icon--success"><i class="fa-solid fa-check"></i></span>
+              <span><strong>Vista previa</strong><small>Lista para explorar</small></span>
+            </div>
+          </div>
+          <div class="hero-product-caption">
+            <span class="hero-caption-dot" aria-hidden="true"></span>
+            <span>Vista interactiva del espacio de trabajo</span>
+            <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false">
+              <i class="fa-solid fa-pause" aria-hidden="true"></i>
+              <span>Pausar movimiento</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
