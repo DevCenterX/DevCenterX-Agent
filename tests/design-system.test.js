@@ -259,10 +259,32 @@ test('landing feature cards, shortcuts and preview controls navigate to real rou
   for (const route of ['/Programar/', '/chat/', '/docs/', '/Published-apps/', '/Programar/crear-app/']) {
     assert.ok(landingHtml.includes('href="' + route + '"'), 'Missing landing shortcut: ' + route);
   }
-  assert.match(landingHtml, /class="capability-item" href="\/Programar\/"/);
-  assert.match(landingHtml, /class="workflow-step-link" href="\/Programar\/crear-app\/"/);
-  assert.match(landingHtml, /class="tool-link" href="\/chat\/"/);
+  assert.match(landingHtml, /class="capability-feature capability-feature--chat" href="\/chat\/"/);
+  assert.match(landingHtml, /class="capability-feature capability-feature--docs" href="\/docs\/"/);
+  assert.match(landingHtml, /class="workflow-track-step"/);
+  assert.match(landingHtml, /href="\/Programar\/crear-app\/"/);
+  assert.match(landingHtml, /href="#ejemplos"/);
   assert.match(landingHtml, /data-suite-nav="programar"/);
   assert.match(landingHtml, /data-suite-nav="chat"/);
   assert.match(landingHtml, /data-suite-nav="docs"/);
+});
+
+
+test('landing lower page has distinct capability, workflow, example, FAQ and closing sections', () => {
+  assert.match(landingHtml, /class="lower-wrap lower-tech-layout"/);
+  assert.match(landingHtml, /class="capability-bento"/);
+  assert.equal((landingHtml.match(/class="capability-feature(?: [^"]*)?"/g) || []).length, 3);
+  assert.doesNotMatch(landingHtml, /capability-feature--publish/);
+  assert.match(landingHtml, /class="workflow-track"/);
+  assert.match(landingHtml, /id="ejemplos"/);
+  for (const example of ['dashboard', 'portfolio', 'tasks']) {
+    assert.match(landingHtml, new RegExp('data-workspace-example="' + example + '"'));
+    assert.match(interactiveWorkspaceJs, /data-workspace-example/);
+  }
+  assert.match(landingHtml, /class="lower-wrap faq-layout"/);
+  assert.match(landingHtml, /class="lower-wrap footer-directory"/);
+  assert.match(landingHtml, /href="#ejemplos"/);
+  assert.match(landingHtml, /href="\/styles\/landing-remodel.css"/);
+  assert.doesNotMatch(landingHtml, /class="landing-section tools-section"/);
+  assert.match(landingHtml, /aria-controls="faq-answer-1"/);
 });

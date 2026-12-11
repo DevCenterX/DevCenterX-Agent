@@ -229,18 +229,22 @@
       if (appDetails) appDetails.hidden = true;
       if (appList) appList.hidden = false;
     };
+
+    const openAppPreview = (name) => {
+      const app = appTemplates[name];
+      if (!app || !appDetails || !appList) return false;
+      if (appDetailTitle) appDetailTitle.textContent = app.title;
+      if (appDetailDescription) appDetailDescription.textContent = app.description;
+      if (appDetailFrame) appDetailFrame.srcdoc = app.html;
+      const useButton = workspace.querySelector('[data-app-use]');
+      if (useButton) useButton.dataset.appUse = name;
+      appList.hidden = true;
+      appDetails.hidden = false;
+      return true;
+    };
+
     workspace.querySelectorAll('[data-app-preview]').forEach((button) => {
-      button.addEventListener('click', () => {
-        const app = appTemplates[button.dataset.appPreview];
-        if (!app || !appDetails || !appList) return;
-        if (appDetailTitle) appDetailTitle.textContent = app.title;
-        if (appDetailDescription) appDetailDescription.textContent = app.description;
-        if (appDetailFrame) appDetailFrame.srcdoc = app.html;
-        const useButton = workspace.querySelector('[data-app-use]');
-        if (useButton) useButton.dataset.appUse = button.dataset.appPreview;
-        appList.hidden = true;
-        appDetails.hidden = false;
-      });
+      button.addEventListener('click', () => openAppPreview(button.dataset.appPreview));
     });
     workspace.querySelectorAll('[data-app-back]').forEach((button) => {
       button.addEventListener('click', closeAppDetail);
@@ -253,6 +257,18 @@
         runCodePreview();
         closeAppDetail();
         setView('programar');
+      });
+    });
+
+    document.querySelectorAll('[data-workspace-example]').forEach((button) => {
+      button.addEventListener('click', () => {
+        setView('apps');
+        if (!openAppPreview(button.dataset.workspaceExample)) return;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        workspace.closest('.product-window')?.scrollIntoView({
+          behavior: reducedMotion ? 'auto' : 'smooth',
+          block: 'start'
+        });
       });
     });
 
