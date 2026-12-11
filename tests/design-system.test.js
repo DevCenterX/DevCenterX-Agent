@@ -14,6 +14,8 @@ const landing = readFileSync(new URL('../agent.js', import.meta.url), 'utf8');
 const landingCss = readFileSync(new URL('../agent.css', import.meta.url), 'utf8');
 const motionCss = readFileSync(new URL('../styles/live-motion.css', import.meta.url), 'utf8');
 const landingWorkspaceCss = readFileSync(new URL('../styles/landing-workspace.css', import.meta.url), 'utf8');
+const interactiveWorkspaceCss = readFileSync(new URL('../styles/interactive-workspace.css', import.meta.url), 'utf8');
+const interactiveWorkspaceJs = readFileSync(new URL('../interactive-workspace.js', import.meta.url), 'utf8');
 const creatorHtml = readFileSync(new URL('../Programar/crear-app/index.html', import.meta.url), 'utf8');
 const landingHtml = readFileSync(new URL('../agent.html', import.meta.url), 'utf8');
 const faviconSvg = readFileSync(new URL('../favicon.svg', import.meta.url), 'utf8');
@@ -121,11 +123,19 @@ test('public landing clearly explains the product and offers a direct start acti
 test('landing product preview explains the complete request-to-result flow and keeps FAQ controls accessible', () => {
   assert.match(landingHtml, /href="\/styles\/landing-workspace.css"/);
   assert.match(landingHtml, /class="demo-suite-sidebar"/);
-  assert.match(landingHtml, /class="demo-suite-prompt"/);
-  assert.match(landingHtml, /class="demo-suite-results"/);
-  assert.match(landingHtml, /class="demo-suite-app-card"/);
-  assert.match(landingHtml, /class="demo-suite-mini-card demo-suite-chat-card"/);
-  assert.match(landingHtml, /class="demo-suite-mini-card demo-suite-doc-card"/);
+  assert.match(landingHtml, /class="demo-suite-content" data-suite-content/);
+  assert.match(landingHtml, /data-suite-shell/);
+  for (const view of ['inicio', 'programar', 'chat', 'docs', 'apps']) {
+    assert.match(landingHtml, new RegExp('data-suite-panel=\"' + view + '\"'));
+    assert.match(landingHtml, new RegExp('data-suite-nav=\"' + view + '\"'));
+  }
+  assert.match(landingHtml, /data-code-editor/);
+  assert.match(landingHtml, /data-code-preview/);
+  assert.match(landingHtml, /data-chat-form/);
+  assert.match(landingHtml, /data-doc-download/);
+  assert.match(landingHtml, /data-app-preview/);
+  assert.match(landingHtml, /href="\/styles\/interactive-workspace.css"/);
+  assert.match(landingHtml, /src="\/interactive-workspace.js" defer/);
   assert.match(landingHtml, /class="faq-question" type="button" aria-expanded="false"/);
   assert.match(landing, /aria-expanded/);
   assert.match(landing, /answer\.hidden = !shouldOpen/);
@@ -194,16 +204,22 @@ test('landing keeps the brand clear and moves all technologies in two horizontal
   ]) assert.ok(landingHtml.includes('href="' + url + '"'), 'Missing technology link: ' + url);
 });
 
-test('landing project preview is clean, readable and has no decorative card strip', () => {
-  assert.match(landingHtml, /Programación/);
-  assert.match(landingHtml, /Chat IA/);
-  assert.match(landingHtml, /Documentos/);
-  assert.match(landingHtml, /Apps y archivos/);
-  assert.match(landingHtml, /Publicación/);
-  assert.doesNotMatch(landingHtml, /BRUMA|café artesanal|demo-store/);
-  assert.match(landingWorkspaceCss, /\.demo-suite-results[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1\.1fr\)/);
-  assert.match(landingWorkspaceCss, /\.demo-suite-side-results/);
-  assert.match(landingWorkspaceCss, /\.demo-suite-mini-card/);
+test('landing workspace follows the system theme and every section works inside the panel', () => {
+  assert.match(landingHtml, /data-suite-shell/);
+  for (const view of ['inicio', 'programar', 'chat', 'docs', 'apps']) {
+    assert.match(landingHtml, new RegExp('data-suite-panel="' + view + '"'));
+    assert.match(landingHtml, new RegExp('data-suite-nav="' + view + '"'));
+  }
+  assert.match(interactiveWorkspaceCss, /prefers-color-scheme:\s*light/);
+  assert.match(interactiveWorkspaceCss, /color-scheme:\s*light/);
+  assert.match(interactiveWorkspaceCss, /color-scheme:\s*dark/);
+  assert.match(interactiveWorkspaceJs, /matchMedia\('\(prefers-color-scheme: dark\)'\)/);
+  assert.match(interactiveWorkspaceJs, /runCodePreview/);
+  assert.match(interactiveWorkspaceJs, /sendChatMessage/);
+  assert.match(interactiveWorkspaceJs, /data-doc-download/);
+  assert.match(interactiveWorkspaceJs, /data-app-preview/);
+  assert.match(landingHtml, /sandbox="allow-scripts"/);
+  assert.doesNotMatch(landingHtml, /href="\/(?:Programar|chat|docs|Apps)\/" class="demo-suite-nav-item"/);
 });
 
 test('landing hero stacks cleanly at tablet widths instead of compressing the headline and preview', () => {
@@ -246,7 +262,7 @@ test('landing feature cards, shortcuts and preview controls navigate to real rou
   assert.match(landingHtml, /class="capability-item" href="\/Programar\/"/);
   assert.match(landingHtml, /class="workflow-step-link" href="\/Programar\/crear-app\/"/);
   assert.match(landingHtml, /class="tool-link" href="\/chat\/"/);
-  assert.match(landingHtml, /href="\/Programar\/" class="demo-suite-nav-item"/);
-  assert.match(landingHtml, /href="\/chat\/" class="demo-suite-nav-item"/);
-  assert.match(landingHtml, /href="\/docs\/" class="demo-suite-nav-item"/);
+  assert.match(landingHtml, /data-suite-nav="programar"/);
+  assert.match(landingHtml, /data-suite-nav="chat"/);
+  assert.match(landingHtml, /data-suite-nav="docs"/);
 });

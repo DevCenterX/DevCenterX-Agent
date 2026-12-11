@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="/styles/module-polish.css">
   <link rel="stylesheet" href="/styles/live-motion.css">
   <link rel="stylesheet" href="/styles/landing-workspace.css">
+  <link rel="stylesheet" href="/styles/interactive-workspace.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="mask-icon" href="/favicon.svg" color="#F0443B">
@@ -105,84 +106,227 @@
               </div>
             </div>
 
-            <div class="product-workspace product-workspace--demo product-workspace--suite">
+            <div class="product-workspace product-workspace--demo product-workspace--suite" data-suite-shell>
               <aside class="demo-suite-sidebar" aria-label="Secciones de DevCenterX">
                 <div class="demo-suite-side-brand">
                   <img src="/Images/DevCenter.png" alt="" width="20" height="20">
                   <span>Workspace</span>
                 </div>
                 <span class="demo-suite-side-label">ESPACIO</span>
-                <nav class="demo-suite-nav">
-                  <a href="/agent.html#inicio" class="demo-suite-nav-item active" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><span>Inicio</span></a>
-                  <a href="/Programar/" class="demo-suite-nav-item"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 5-5 5 5 5m6-10 5 5-5 5M11.5 3l-3 14"/></svg><span>Programar</span></a>
-                  <a href="/chat/" class="demo-suite-nav-item"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17.5 9.2a6.7 6.7 0 0 1-7 6.3 7.8 7.8 0 0 1-3.1-.6L3 16l1.1-3.3a6 6 0 0 1-.6-2.5 6.7 6.7 0 0 1 7-6.3 6.7 6.7 0 0 1 7 5.3Z"/><path d="M7 9.5h6m-6 2.5h4"/></svg><span>Chat IA</span></a>
-                  <a href="/docs/" class="demo-suite-nav-item"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l4 4V17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Z"/><path d="M12 2.5v4h4M7 11h6M7 14h6"/></svg><span>Docs</span></a>
-                  <a href="/Apps/" class="demo-suite-nav-item"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><span>Mis apps</span></a>
+                <nav class="demo-suite-nav" aria-label="Herramientas del espacio">
+                  <button type="button" class="demo-suite-nav-item active" data-suite-nav="inicio" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><span>Inicio</span></button>
+                  <button type="button" class="demo-suite-nav-item" data-suite-nav="programar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 5-5 5 5 5m6-10 5 5-5 5M11.5 3l-3 14"/></svg><span>Programar</span></button>
+                  <button type="button" class="demo-suite-nav-item" data-suite-nav="chat"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17.5 9.2a6.7 6.7 0 0 1-7 6.3 7.8 7.8 0 0 1-3.1-.6L3 16l1.1-3.3a6 6 0 0 1-.6-2.5 6.7 6.7 0 0 1 7-6.3 6.7 6.7 0 0 1 7 5.3Z"/><path d="M7 9.5h6m-6 2.5h4"/></svg><span>Chat IA</span></button>
+                  <button type="button" class="demo-suite-nav-item" data-suite-nav="docs"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l4 4V17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Z"/><path d="M12 2.5v4h4M7 11h6M7 14h6"/></svg><span>Docs</span></button>
+                  <button type="button" class="demo-suite-nav-item" data-suite-nav="apps"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><span>Mis apps</span></button>
                 </nav>
                 <div class="demo-suite-sidebar-bottom"><span class="demo-suite-avatar">J</span><span>Mi espacio</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 6 3 3 3-3"/></svg></div>
               </aside>
 
               <div class="demo-suite-main">
                 <div class="demo-suite-topbar">
-                  <div class="demo-suite-breadcrumb"><strong>Mi espacio</strong><span>/</span><span>Proyecto nuevo</span></div>
-                  <span class="demo-suite-ready"><i></i> Todo listo</span>
+                  <div class="demo-suite-breadcrumb"><strong>Mi espacio</strong><span>/</span><span data-suite-current-label>Inicio</span></div>
+                  <span class="demo-suite-ready"><i data-suite-theme-dot></i><span data-suite-theme-label>Tema automático</span></span>
                 </div>
 
-                <div class="demo-suite-content">
-                  <div class="demo-suite-prompt">
-                    <span class="demo-suite-prompt-icon"><img src="/Images/DevCenter.png" alt="" width="19" height="19"></span>
-                    <div class="demo-suite-prompt-copy"><small>UNA SOLA PETICIÓN</small><strong>Crea un panel de proyectos y prepara su documentación.</strong></div>
-                    <span class="demo-suite-prompt-send" aria-label="Solicitud enviada"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10 14-7-4.5 14-3-5.5L3 10Z"/><path d="m9.5 11.5 4-4"/></svg></span>
-                  </div>
+                <div class="demo-suite-content" data-suite-content>
+  <section class="demo-suite-view" data-suite-panel="inicio" aria-labelledby="demoHomeTitle">
+    <header class="demo-view-heading">
+      <div class="demo-view-heading-copy">
+        <p class="demo-view-kicker">WORKSPACE</p>
+        <h2 id="demoHomeTitle">Todo tu trabajo, aquí</h2>
+        <p>Una sola petición. Todas tus herramientas.</p>
+      </div>
+      <span class="demo-view-note">Tu espacio</span>
+    </header>
 
-                  <div class="demo-suite-output-label"><span>TODO CONECTADO</span><span class="demo-suite-output-line"></span><span>3 RESULTADOS</span></div>
+    <form class="demo-request-form" data-demo-request-form>
+      <span class="demo-request-icon" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+      <input type="text" name="request" aria-label="Describe lo que quieres crear" placeholder="¿Qué quieres crear hoy?" required>
+      <button class="demo-suite-button demo-suite-button--primary" type="submit">Crear <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+    </form>
 
-                  <div class="demo-suite-results">
-                    <section class="demo-suite-app-card" aria-label="Aplicación creada">
-                      <div class="demo-suite-card-head"><span class="demo-suite-type demo-suite-type--app"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 4-4 4 4 4m5-8 4 4-4 4M9.5 2.5l-3 11"/></svg></span><span><strong>Programación</strong><small>Aplicación creada</small></span><i class="demo-suite-card-check">✓</i></div>
-                      <div class="demo-suite-browser">
-                        <div class="demo-suite-browser-bar"><span></span><span></span><span></span><small>panel-proyecto.app</small><i>↗</i></div>
-                        <div class="demo-project-preview">
-                          <div class="demo-project-preview-head"><span class="demo-project-mark">D</span><strong>Panel principal</strong><span class="demo-project-range">Últimos 30 días⌄</span></div>
-                          <div class="demo-project-kpis">
-                            <div><small>Proyectos</small><strong>12</strong><em>+3 este mes</em></div>
-                            <div><small>Completados</small><strong>84%</strong><em>+8.2%</em></div>
-                            <div><small>Actividad</small><strong>246</strong><em>+12.4%</em></div>
-                          </div>
-                          <div class="demo-project-chart">
-                            <div class="demo-project-chart-title"><strong>Actividad</strong><small>Esta semana</small></div>
-                            <svg viewBox="0 0 280 75" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dcxChartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3984f7" stop-opacity=".2"/><stop offset="1" stop-color="#3984f7" stop-opacity="0"/></linearGradient></defs><path d="M0 58H280M0 38H280M0 18H280" stroke="#edf1f7" stroke-dasharray="3 4"/><path d="M0 59C18 51 25 54 41 45S68 49 84 37 112 42 129 31 153 35 170 27 197 34 214 18 244 25 280 7V75H0Z" fill="url(#dcxChartFill)"/><path d="M0 59C18 51 25 54 41 45S68 49 84 37 112 42 129 31 153 35 170 27 197 34 214 18 244 25 280 7" fill="none" stroke="#3984f7" stroke-width="2" stroke-linecap="round"/><circle cx="214" cy="18" r="3.5" fill="#fff" stroke="#3984f7" stroke-width="2"/></svg>
-                            <div class="demo-project-chart-labels"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="demo-suite-card-foot"><span><i></i> Vista previa lista</span><a href="/Programar/">Abrir editor ↗</a></div>
-                    </section>
+    <div class="demo-stat-grid" aria-label="Resumen del espacio">
+      <div class="demo-stat"><span>Proyectos</span><strong>12</strong><small>+3 este mes</small></div>
+      <div class="demo-stat"><span>Completados</span><strong>84%</strong><small>+8.2%</small></div>
+      <div class="demo-stat"><span>Actividad</span><strong>246</strong><small>Esta semana</small></div>
+    </div>
 
-                    <div class="demo-suite-side-results">
-                      <section class="demo-suite-mini-card demo-suite-chat-card" aria-label="Asistente de inteligencia artificial">
-                        <div class="demo-suite-card-head"><span class="demo-suite-type demo-suite-type--chat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 7.3a5.7 5.7 0 0 1-6 5.4 6.7 6.7 0 0 1-2.7-.5L2 13l.9-2.8a5.1 5.1 0 0 1-.5-2.1 5.7 5.7 0 0 1 6-5.4 5.7 5.7 0 0 1 5.1 4.6Z"/></svg></span><span><strong>Chat IA</strong><small>Asistente conectado</small></span><i class="demo-suite-card-check">✓</i></div>
-                        <div class="demo-suite-chat-body"><span class="demo-suite-ai-avatar">✳</span><p>Organicé tus tareas, prioridades y próximos pasos.</p></div>
-                        <a class="demo-suite-mini-link" href="/chat/">Continuar conversación ↗</a>
-                      </section>
+    <p class="demo-section-label">Abre una herramienta</p>
+    <div class="demo-quick-grid">
+      <button class="demo-suite-action" type="button" data-suite-go="programar">
+        <span class="demo-action-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+        <span><strong>Programar</strong><small>Edita y ejecuta código</small></span>
+      </button>
+      <button class="demo-suite-action" type="button" data-suite-go="chat">
+        <span class="demo-action-icon"><i class="fa-regular fa-comments" aria-hidden="true"></i></span>
+        <span><strong>Chat IA</strong><small>Prueba una conversación</small></span>
+      </button>
+      <button class="demo-suite-action" type="button" data-suite-go="docs">
+        <span class="demo-action-icon"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></span>
+        <span><strong>Docs</strong><small>Edita y descarga archivos</small></span>
+      </button>
+      <button class="demo-suite-action" type="button" data-suite-go="apps">
+        <span class="demo-action-icon"><i class="fa-solid fa-grip" aria-hidden="true"></i></span>
+        <span><strong>Mis apps</strong><small>Explora tus proyectos</small></span>
+      </button>
+    </div>
+  </section>
 
-                      <section class="demo-suite-mini-card demo-suite-doc-card" aria-label="Documento generado">
-                        <div class="demo-suite-card-head"><span class="demo-suite-type demo-suite-type--doc"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8h5.5L13 5.3v8.9H4a1 1 0 0 1-1-1V2.8a1 1 0 0 1 1-1Z"/><path d="M9.5 1.8v3.5H13M5.5 8h5m-5 2.5h5"/></svg></span><span><strong>Documentos</strong><small>Guía generada</small></span><i class="demo-suite-card-check">✓</i></div>
-                        <div class="demo-suite-doc-body"><span class="demo-suite-doc-page"><b>DOC</b><i></i><i></i><i></i><i></i></span><span><strong>Guía del proyecto</strong><small>PDF · 8 páginas</small></span></div>
-                        <a class="demo-suite-mini-link" href="/docs/">Abrir documento ↗</a>
-                      </section>
-                    </div>
-                  </div>
+  <section class="demo-suite-view" data-suite-panel="programar" aria-labelledby="demoCodeTitle" hidden>
+    <header class="demo-view-heading">
+      <div class="demo-view-heading-copy">
+        <p class="demo-view-kicker">EDITOR</p>
+        <h2 id="demoCodeTitle">Programa y ejecuta</h2>
+        <p>Modifica el código y mira el resultado aquí mismo.</p>
+      </div>
+      <button class="demo-suite-button demo-suite-button--primary" type="button" data-code-run><i class="fa-solid fa-play" aria-hidden="true"></i> Ejecutar</button>
+    </header>
+    <div class="demo-code-layout">
+      <section class="demo-panel-card" aria-label="Editor HTML">
+        <div class="demo-panel-card-head"><span><i class="fa-solid fa-code" aria-hidden="true"></i> index.html</span><button class="demo-suite-button" type="button" data-code-reset>Restaurar</button></div>
+        <textarea class="demo-code-editor" data-code-editor spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código HTML editable"><!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<style>
+  body {
+    margin: 0;
+    padding: 30px;
+    font: 15px system-ui;
+    color: #172337;
+    background: #f4f7fb;
+  }
+  main {
+    max-width: 420px;
+    margin: 24px auto;
+    padding: 25px;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 12px 40px #17233712;
+  }
+  button {
+    border: 0;
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: white;
+    background: #216bd5;
+  }
+</style>
+<main>
+  <small>DEV CENTERX / PROYECTO</small>
+  <h1>Tu idea, en marcha.</h1>
+  <p>Edita este código y ejecuta el resultado.</p>
+  <button onclick="this.textContent='¡Funciona!'">Probar botón</button>
+</main>
+</html></textarea>
+      </section>
+      <section class="demo-panel-card" aria-label="Vista previa ejecutable">
+        <div class="demo-panel-card-head"><span><i class="fa-regular fa-window-maximize" aria-hidden="true"></i> Vista previa</span><small data-code-status>Lista para ejecutar</small></div>
+        <iframe class="demo-code-preview" data-code-preview title="Vista previa del código" sandbox="allow-scripts"></iframe>
+      </section>
+    </div>
+  </section>
 
-                  <div class="demo-suite-bottom">
-                    <div class="demo-suite-bottom-title"><strong>Tu espacio, en orden</strong><span>RECURSOS DEL PROYECTO</span></div>
-                    <div class="demo-suite-assets">
-                      <a href="/Published-apps/" class="demo-suite-asset"><span class="demo-suite-asset-icon demo-suite-asset-icon--publish"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11V2.5m-3 3 3-3 3 3M3 9.5v3a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3"/></svg></span><span><strong>Publicación</strong><small>Lista para compartir</small></span><i>↗</i></a>
-                      <a href="/Apps/" class="demo-suite-asset"><span class="demo-suite-asset-icon demo-suite-asset-icon--files"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg></span><span><strong>Apps y archivos</strong><small>Todo en un lugar</small></span><i>↗</i></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
+  <section class="demo-suite-view" data-suite-panel="chat" aria-labelledby="demoChatTitle" hidden>
+    <header class="demo-view-heading">
+      <div class="demo-view-heading-copy">
+        <p class="demo-view-kicker">ASISTENTE</p>
+        <h2 id="demoChatTitle">Chat IA</h2>
+        <p>Escribe una petición y prueba el flujo.</p>
+      </div>
+      <span class="demo-view-note">Demo interactiva</span>
+    </header>
+    <div class="demo-chat-transcript" data-chat-transcript role="log" aria-live="polite" aria-label="Conversación de demostración">
+      <div class="demo-chat-message">
+        <small>DevCenterX · demo</small>
+        <div class="demo-chat-bubble">¡Hola! ¿Qué quieres crear? Puedo mostrarte cómo se organiza una solicitud en este espacio.</div>
+      </div>
+    </div>
+    <form class="demo-chat-form" data-chat-form>
+      <input type="text" data-chat-input aria-label="Mensaje para la demostración" placeholder="Escribe tu mensaje…" required>
+      <button class="demo-suite-button demo-suite-button--primary" type="submit">Enviar <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    </form>
+    <p class="demo-section-label">Demostración local · respuestas de ejemplo, sin conectar una cuenta.</p>
+  </section>
+
+  <section class="demo-suite-view" data-suite-panel="docs" aria-labelledby="demoDocsTitle" hidden>
+    <header class="demo-view-heading">
+      <div class="demo-view-heading-copy">
+        <p class="demo-view-kicker">DOCUMENTOS</p>
+        <h2 id="demoDocsTitle">Edita tus documentos</h2>
+        <p>Escribe, revisa y descarga en Markdown.</p>
+      </div>
+      <button class="demo-suite-button demo-suite-button--primary" type="button" data-doc-download><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar</button>
+    </header>
+    <div class="demo-doc-toolbar">
+      <input class="demo-doc-title" data-doc-title type="text" aria-label="Título del documento" value="Guía del proyecto">
+      <button class="demo-suite-button" type="button" data-doc-reset>Restablecer</button>
+    </div>
+    <div class="demo-doc-layout">
+      <section class="demo-panel-card" aria-label="Editor de documento">
+        <div class="demo-panel-card-head"><span><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> Contenido</span><small>Markdown</small></div>
+        <textarea class="demo-doc-editor" data-doc-editor aria-label="Contenido editable del documento"># Objetivo
+
+Crear un espacio sencillo para organizar proyectos.
+
+## Próximos pasos
+
+- Definir la estructura.
+- Construir la interfaz.
+- Revisar y publicar.
+
+## Estado
+
+En desarrollo.</textarea>
+      </section>
+      <section class="demo-panel-card" aria-label="Vista previa del documento">
+        <div class="demo-panel-card-head"><span><i class="fa-regular fa-eye" aria-hidden="true"></i> Vista previa</span><small>En vivo</small></div>
+        <article class="demo-doc-preview"><h3 data-doc-preview-title>Guía del proyecto</h3><div data-doc-preview></div></article>
+      </section>
+    </div>
+  </section>
+
+  <section class="demo-suite-view" data-suite-panel="apps" aria-labelledby="demoAppsTitle" hidden>
+    <header class="demo-view-heading">
+      <div class="demo-view-heading-copy">
+        <p class="demo-view-kicker">PROYECTOS</p>
+        <h2 id="demoAppsTitle">Mis apps</h2>
+        <p>Explora las plantillas y ábrelas sin salir del panel.</p>
+      </div>
+      <span class="demo-view-note">3 proyectos</span>
+    </header>
+    <input class="demo-app-search" data-app-search type="search" aria-label="Buscar aplicaciones" placeholder="Buscar proyectos…">
+    <div class="demo-app-grid" data-app-list>
+      <article class="demo-app-card" data-app-card>
+        <span class="demo-action-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+        <strong>Panel de proyectos</strong>
+        <p>Estadísticas, progreso y actividad.</p>
+        <button class="demo-suite-button" type="button" data-app-preview="dashboard">Vista previa</button>
+      </article>
+      <article class="demo-app-card" data-app-card>
+        <span class="demo-action-icon"><i class="fa-regular fa-images" aria-hidden="true"></i></span>
+        <strong>Portfolio creativo</strong>
+        <p>Presenta tus proyectos y servicios.</p>
+        <button class="demo-suite-button" type="button" data-app-preview="portfolio">Vista previa</button>
+      </article>
+      <article class="demo-app-card" data-app-card>
+        <span class="demo-action-icon"><i class="fa-regular fa-square-check" aria-hidden="true"></i></span>
+        <strong>Gestor de tareas</strong>
+        <p>Organiza pendientes y prioridades.</p>
+        <button class="demo-suite-button" type="button" data-app-preview="tasks">Vista previa</button>
+      </article>
+    </div>
+    <p class="demo-empty-state" data-app-empty hidden>No hay proyectos que coincidan.</p>
+    <section class="demo-app-detail" data-app-detail hidden aria-live="polite">
+      <div class="demo-view-heading">
+        <div class="demo-view-heading-copy"><h2 data-app-detail-title>Proyecto</h2><p data-app-detail-description></p></div>
+        <button class="demo-suite-button" type="button" data-app-back><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver</button>
+      </div>
+      <iframe data-app-detail-frame title="Vista previa de la aplicación" sandbox></iframe>
+      <button class="demo-suite-button demo-suite-button--primary" type="button" data-app-use="dashboard">Usar plantilla en Programar</button>
+    </section>
+  </section>
+</div>
             </div>
           </div>
         </div>
@@ -400,6 +544,7 @@
   </footer>
 
   <script src="agent.js" defer></script>
+  <script src="/interactive-workspace.js" defer></script>
   <script src="/scripts/ambient-ui.js" defer></script>
 </body>
 </html>
