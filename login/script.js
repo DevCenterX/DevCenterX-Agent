@@ -29,9 +29,21 @@ const NotificationSystem = (() => {
       const notification = document.createElement('div');
       notification.className = `notification notification-${type}`;
       const icons = { success: '✓', error: '✕', info: 'ℹ', warning: '⚠' };
-      notification.innerHTML = `<span class="notification-icon">${icons[type] || '•'}</span><span>${msg}</span><button class="notification-close">×</button>`;
+      const iconElement = document.createElement('span');
+      iconElement.className = 'notification-icon';
+      iconElement.textContent = icons[type] || '•';
+
+      const messageElement = document.createElement('span');
+      messageElement.textContent = String(msg ?? '');
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'notification-close';
+      closeBtn.setAttribute('aria-label', 'Cerrar notificación');
+      closeBtn.textContent = '×';
+
+      notification.append(iconElement, messageElement, closeBtn);
       container.appendChild(notification);
-      const closeBtn = notification.querySelector('.notification-close');
       const remove = () => { notification.classList.add('removing'); setTimeout(() => notification.remove(), 300); };
       closeBtn?.addEventListener('click', remove);
       if (dur > 0) setTimeout(remove, dur);
@@ -77,7 +89,18 @@ async function cloudinaryUpload(fileBlob, fileName) {
     }
     
     const json = await res.json();
-    return json?.secure_url || null;
+    const secureUrl = typeof json?.secure_url === 'string' ? json.secure_url : '';
+    if (!secureUrl) return null;
+
+    const imageUrl = new URL(secureUrl);
+    if (
+      imageUrl.protocol !== 'https:' ||
+      imageUrl.hostname !== 'res.cloudinary.com' ||
+      !imageUrl.pathname.startsWith(`/${CLOUDINARY_NAME}/`)
+    ) {
+      throw new Error('Cloudinary devolvió una URL de imagen no válida.');
+    }
+    return imageUrl.href;
   } catch (err) {
     console.error('Cloudinary upload error:', err);
     throw err;
@@ -131,7 +154,14 @@ async function showOnboardingModal(user, provider) {
         const url = await cloudinaryUpload(file, file.name);
         if (url) {
           currentUser.photoURL = url;
-          document.getElementById('profilePreview').innerHTML = `<img src="${url}" style="width: 100%; height: 100%; object-fit: cover;">`;
+          const preview = document.getElementById('profilePreview');
+          const image = document.createElement('img');
+          image.src = url;
+          image.alt = 'Foto de perfil';
+          image.style.width = '100%';
+          image.style.height = '100%';
+          image.style.objectFit = 'cover';
+          preview?.replaceChildren(image);
           NotificationSystem.success('Foto cargada');
         }
       } catch (error) {
@@ -258,6 +288,16 @@ async function saveFinalUserData(username) {
 async function handleAuthSuccess(user, provider) {
   currentUser = user;
   authProvider = provider;
+
+  // Keep a short-lived Firebase token for authenticated API calls in this tab.
+  // The backend verifies its signature and claims; the local UID is never an auth credential.
+  try {
+    const idToken = await user.getIdToken();
+    sessionStorage.setItem('devcenter_firebase_id_token', idToken);
+  } catch (error) {
+    console.warn('No se pudo preparar la sesión segura:', error);
+  }
+
   NotificationSystem.success('Autenticación exitosa');
   showOnboardingModal(user, provider);
 }

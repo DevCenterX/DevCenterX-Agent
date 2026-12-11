@@ -70,8 +70,8 @@ async function createProjectInFirestore(name, description, tags) {
   const { doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp } =
     await import('https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js');
 
-  const uid = user?.uid || localStorage.getItem('devcenter_user_id');
-  if (!uid) throw new Error('Sesión inválida. Inicia sesión para crear proyectos.');
+  const uid = user?.uid;
+  if (!user || !uid) throw new Error('Sesión de Firebase inválida. Inicia sesión nuevamente para crear proyectos.');
 
   const projectId = 'proj_' + Date.now();
   const now = new Date().toISOString(); // ISO string — safe inside arrays
@@ -134,15 +134,15 @@ function showToast(msg, type = 'success') {
 }
 
 // ── Init ─────────────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
 
-  // Auth check
-  const uid      = localStorage.getItem('devcenter_user_id');
-  const loggedIn = localStorage.getItem('devcenter_isLoggedIn') === 'true';
-
-  if (!uid || !loggedIn) {
-    showToast('Debes iniciar sesión primero.', 'warn');
-    setTimeout(() => window.location.href = '/login', 1500);
+  // Validate the persisted Firebase session; localStorage markers are only UI hints.
+  try {
+    const { user } = await getFirestoreWithAuth();
+    if (!user?.uid) throw new Error('No hay una sesión Firebase activa.');
+  } catch (error) {
+    showToast('Tu sesión no está activa. Inicia sesión nuevamente.', 'warn');
+    setTimeout(() => window.location.href = '/login/', 1200);
     return;
   }
 
@@ -156,10 +156,19 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderTags() {
     tagContainer.querySelectorAll('.tag-chip').forEach(el => el.remove());
     currentTags.forEach(tag => {
-      const chip   = document.createElement('span');
+      const chip = document.createElement('span');
       chip.className = 'tag-chip';
-      chip.innerHTML = `<span>${tag}</span><span class="remove-tag" title="Eliminar">×</span>`;
-      chip.querySelector('.remove-tag').addEventListener('click', () => {
+
+      const label = document.createElement('span');
+      label.textContent = tag;
+
+      const removeButton = document.createElement('span');
+      removeButton.className = 'remove-tag';
+      removeButton.title = 'Eliminar';
+      removeButton.textContent = '×';
+
+      chip.append(label, removeButton);
+      removeButton.addEventListener('click', () => {
         currentTags = currentTags.filter(t => t !== tag);
         renderTags();
       });

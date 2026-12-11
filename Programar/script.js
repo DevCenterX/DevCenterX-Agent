@@ -1,5 +1,26 @@
 'use strict';
 
+function dcxEscapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[char]);
+}
+
+function dcxSafeExternalUrl(value) {
+    if (typeof value !== 'string' || !value.trim() || value.length > 2048) return null;
+    try {
+        const url = new URL(value.trim());
+        if (url.protocol !== 'https:' || url.username || url.password) return null;
+        return url.href;
+    } catch {
+        return null;
+    }
+}
+
 // ==================== UTILITY: DEBOUNCE ====================
 function debounce(fn, ms) {
     let id;
@@ -9,25 +30,86 @@ function debounce(fn, ms) {
     };
 }
 
-// ==================== SVG PREVIEW HELPER ====================
-// Renders SVG into all preview boxes, namespacing gradient/filter IDs per box
-// so identical defs across different size previews don't conflict.
+// ==================== SAFE SVG PREVIEW HELPER ====================
+// SVG may contain active content. Remove executable elements, event handlers,
+// external references and dangerous CSS before adding generated icons to the DOM.
+function sanitizeSvgMarkup(svgRaw) {
+    if (typeof svgRaw !== 'string' || !svgRaw.trim() || svgRaw.length > 180000) return '';
+
+    try {
+        const parsed = new DOMParser().parseFromString(svgRaw, 'image/svg+xml');
+        if (parsed.querySelector('parsererror')) return '';
+        const root = parsed.documentElement;
+        if (!root || root.localName.toLowerCase() !== 'svg') return '';
+
+        const blockedElements = new Set([
+            'script', 'foreignobject', 'iframe', 'object', 'embed',
+            'audio', 'video', 'image', 'feimage', 'style',
+            'animate', 'animatemotion', 'animatetransform', 'set'
+        ]);
+
+        Array.from(root.querySelectorAll('*')).forEach((node) => {
+            if (blockedElements.has(node.localName.toLowerCase())) {
+                node.remove();
+                return;
+            }
+        });
+
+        const elements = [root, ...Array.from(root.querySelectorAll('*'))];
+        elements.forEach((node) => {
+            Array.from(node.attributes).forEach((attribute) => {
+                const name = attribute.name.toLowerCase();
+                const value = attribute.value.trim();
+
+                if (
+                    name.startsWith('on') ||
+                    /(?:javascript|vbscript|data:text\/html):/i.test(value) ||
+                    /url\s*\(\s*(?!#)/i.test(value)
+                ) {
+                    node.removeAttribute(attribute.name);
+                    return;
+                }
+
+                if (['href', 'xlink:href', 'src'].includes(name) && value && !value.startsWith('#')) {
+                    node.removeAttribute(attribute.name);
+                    return;
+                }
+
+                if (name === 'style' && (/expression\s*\(/i.test(value) || /@import/i.test(value))) {
+                    node.removeAttribute(attribute.name);
+                }
+            });
+        });
+
+        return new XMLSerializer().serializeToString(root);
+    } catch {
+        return '';
+    }
+}
+
+// Renders a sanitized SVG into all preview boxes, namespacing local gradient/filter IDs
+// so identical definitions across different sizes do not conflict.
 function renderSvgToBoxes(svgRaw) {
-    if (!svgRaw || !svgRaw.trim()) return;
+    const safeSvg = sanitizeSvgMarkup(svgRaw);
+    if (!safeSvg) return;
+
     ['svgLivePreview', 'svgLivePreview48', 'svgLivePreview24'].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
         try {
             const ns = 'dcx_' + id + '_';
-            let isolated = svgRaw
-                .replace(/\bid="([^"]+)"/g, (_, gid) => `id="${ns}${gid}"`)
-                .replace(/\burl\(#([^)]+)\)/g, (_, gid) => `url(#${ns}${gid})`)
-                .replace(/\bhref="#([^"]+)"/g, (_, gid) => `href="#${ns}${gid}"`)
-                .replace(/\bxlink:href="#([^"]+)"/g, (_, gid) => `xlink:href="#${ns}${gid}"`);
+            const isolated = safeSvg
+                .replace(/\bid="([^"]+)"/g, (_, gid) => 'id="' + ns + gid + '"')
+                .replace(/url\(#([^)]+)\)/g, (_, gid) => 'url(#' + ns + gid + ')')
+                .replace(/href="#([^"]+)"/g, (_, gid) => 'href="#' + ns + gid + '"')
+                .replace(/xlink:href="#([^"]+)"/g, (_, gid) => 'xlink:href="#' + ns + gid + '"');
             el.innerHTML = isolated;
-            const s = el.querySelector('svg');
-            if (s) { s.style.width = '100%'; s.style.height = '100%'; }
-        } catch(_) {}
+            const svg = el.querySelector('svg');
+            if (svg) {
+                svg.style.width = '100%';
+                svg.style.height = '100%';
+            }
+        } catch {}
     });
 }
 
@@ -464,17 +546,17 @@ async function dcxInit() {
         if (user) {
             dcxUser = user;
             dcxUid  = user.uid;
-            // Keep localStorage in sync
+            // Refresh the short-lived token used by authenticated API requests.
+            const idToken = await user.getIdToken();
+            sessionStorage.setItem('devcenter_firebase_id_token', idToken);
             localStorage.setItem('devcenter_user_id', user.uid);
             localStorage.setItem('devcenter_isLoggedIn', 'true');
             localStorage.setItem('devcenter_user_name', user.displayName || user.email?.split('@')[0] || 'Usuario');
         } else {
-            // No Firebase session — check localStorage as fallback
-            const lsUid = localStorage.getItem('devcenter_user_id');
-            const lsLoggedIn = localStorage.getItem('devcenter_isLoggedIn') === 'true';
-            if (lsUid && lsLoggedIn) {
-                dcxUid = lsUid; // will likely get permissions error but we try
-            }
+            // A browser-stored UID is not proof of identity.
+            dcxUser = null;
+            dcxUid = null;
+            sessionStorage.removeItem('devcenter_firebase_id_token');
         }
 
         return dcxUser;
@@ -975,7 +1057,11 @@ async function generateCode(prompt){
         const htmlCode=document.getElementById('htmlEditor')?.value||'',cssCode=document.getElementById('cssEditor')?.value||'',jsCode=document.getElementById('jsEditor')?.value||'';
         const context=htmlCode||cssCode||jsCode?`Código actual:\nHTML:\n${htmlCode}\nCSS:\n${cssCode}\nJS:\n${jsCode}\n\n`:'';
         const fullPrompt=`${context}Solicitud: ${prompt}\n\nGenera una app web completa con HTML, CSS, JS, un icono SVG representativo y un nombre creativo para la app.`;
-        const res=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:fullPrompt,mode:'programar'})});
+        const authenticatedUser = await dcxInit();
+        if (!authenticatedUser) throw new Error('Inicia sesión nuevamente para generar código.');
+        const idToken = await authenticatedUser.getIdToken();
+        sessionStorage.setItem('devcenter_firebase_id_token', idToken);
+        const res=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+idToken},body:JSON.stringify({message:fullPrompt,mode:'programar'})});
         if(!res.ok){const ed=await res.json().catch(()=>({}));throw new Error(`API ${res.status}: ${ed?.error||res.statusText}`);}
         const data=await res.json();const rawText=data.reply||'';
         // API now uses Gemini JSON mode — parse is always valid
@@ -1017,8 +1103,10 @@ async function generateCode(prompt){
 // ── Result card shown after auto-generation ─────────────────────────────────
 function showGenerationResultCard(parsed){
     const existing=document.getElementById('dcxResultCard');if(existing)existing.remove();
-    const svgSafe = parsed.svgIcon || `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#6366f1"/><text x="32" y="42" font-size="32" text-anchor="middle" fill="white">✦</text></svg>`;
-    const appName = parsed.appName || localStorage.getItem('dcx_autogen_name') || 'Mi App';
+    const fallbackSvg = '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#6366f1"/><text x="32" y="42" font-size="32" text-anchor="middle" fill="white">✦</text></svg>';
+    const svgSafe = sanitizeSvgMarkup(parsed.svgIcon || '') || sanitizeSvgMarkup(fallbackSvg);
+    const appName = dcxEscapeHtml(parsed.appName || localStorage.getItem('dcx_autogen_name') || 'Mi App');
+    const appMessage = dcxEscapeHtml(parsed.message || 'Tu app está lista.');
     const hasHTML = !!(parsed.html), hasCSS = !!(parsed.css), hasJS = !!(parsed.js), hasSVG = !!(parsed.svgIcon);
     const badge = t => `<span style="font-size:11px;padding:4px 10px;border-radius:6px;font-family:var(--font-mono);" class="dcx-badge-${t}">${t.toUpperCase()}</span>`;
     const card=document.createElement('div');card.id='dcxResultCard';
@@ -1041,7 +1129,7 @@ function showGenerationResultCard(parsed){
             <div style="font-size:19px;font-weight:700;color:var(--text0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${appName}</div>
           </div>
         </div>
-        <p style="font-size:12.5px;color:var(--text2);margin:0 0 18px;line-height:1.6;padding:10px 13px;background:var(--bg2);border-radius:10px;border-left:3px solid #6366f1;">${parsed.message||'Tu app está lista.'}</p>
+        <p style="font-size:12.5px;color:var(--text2);margin:0 0 18px;line-height:1.6;padding:10px 13px;background:var(--bg2);border-radius:10px;border-left:3px solid #6366f1;">${appMessage}</p>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;">
           ${hasHTML?badge('html'):''}${hasCSS?badge('css'):''}${hasJS?badge('js'):''}${hasSVG?badge('svg'):''}
         </div>
@@ -1291,7 +1379,7 @@ function saveDeployHistory(list) {
 function restoreDeployBar() {
     const slug    = projectNameToSlug(getProjectName());
     const history = loadDeployHistory();
-    const latest  = history.find(d => d.slug === slug);
+    const latest  = history.find(d => (d.sourceSlug || d.slug) === slug);
     if (latest) {
         showDeployBar(latest.shortUrl, latest.fullUrl);
         updatePublishButtonState(true);
@@ -1377,35 +1465,46 @@ ${html}
 </html>`;
 
     try {
+        const authenticatedUser = await dcxInit();
+        if (!authenticatedUser) throw new Error('Inicia sesión nuevamente antes de publicar.');
+        const idToken = await authenticatedUser.getIdToken();
+        sessionStorage.setItem('devcenter_firebase_id_token', idToken);
+
         const res = await fetch('/api/deploy', {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + idToken
             },
             body: JSON.stringify({
                 name: slug,
                 files: [
-                    { file: 'index.html', data: indexHtml,   encoding: 'utf-8' },
-                    { file: 'style.css',  data: css || '',   encoding: 'utf-8' },
-                    { file: 'script.js',  data: js  || '',   encoding: 'utf-8' }
+                    { file: 'index.html', data: indexHtml, encoding: 'utf-8' },
+                    { file: 'style.css', data: css || '', encoding: 'utf-8' },
+                    { file: 'script.js', data: js || '', encoding: 'utf-8' }
                 ],
-                projectSettings: { framework: null },
                 target: 'production'
             })
         });
 
         const data = await res.json();
-        if (!res.ok || !data.url) throw new Error(data?.error || `HTTP ${res.status}`);
+        if (!res.ok || !data.url || !data.projectSlug) throw new Error(data?.error || `HTTP ${res.status}`);
 
-        // Short canonical URL based on project slug
-        const shortUrl = slug + '.vercel.app';
-        const fullUrl  = 'https://' + shortUrl;
+        const deployedUrl = new URL(data.url.startsWith('http') ? data.url : 'https://' + data.url);
+        if (!deployedUrl.hostname.endsWith('.vercel.app') || deployedUrl.protocol !== 'https:') {
+            throw new Error('Vercel devolvió una URL de publicación no válida.');
+        }
+        const shortUrl = deployedUrl.host;
+        const fullUrl = deployedUrl.origin;
 
-        // Save to history (replace existing entry for this slug)
-        const history = loadDeployHistory().filter(d => d.slug !== slug);
+        // The backend owns the deployment namespace; retain the readable source slug for UI matching.
+        const history = loadDeployHistory().filter(d => (d.sourceSlug || d.slug) !== slug);
         history.unshift({
-            slug, projectName, shortUrl, fullUrl,
-            aliasUrl: 'https://' + data.url,
+            slug: data.projectSlug,
+            sourceSlug: slug,
+            projectName,
+            shortUrl,
+            fullUrl,
             deployId: data.id || null,
             deployedAt: Date.now()
         });
@@ -1439,12 +1538,23 @@ ${html}
 // Delete project from Vercel cloud
 async function deleteVercelProject(slug) {
     try {
+        const user = await dcxInit();
+        if (!user) throw new Error('La sesión ha caducado. Inicia sesión nuevamente.');
+        const idToken = await user.getIdToken();
+        sessionStorage.setItem('devcenter_firebase_id_token', idToken);
+
         const res = await fetch(`/api/delete-project?slug=${encodeURIComponent(slug)}`, {
-            method: 'DELETE'
+            method: 'DELETE',
+            headers: { 'Authorization': 'Bearer ' + idToken }
         });
         const data = await res.json();
-        return res.ok && data.success;
+        if (!res.ok) {
+            showToast(data?.error || 'No fue posible eliminar el proyecto.', 'warn');
+            return false;
+        }
+        return Boolean(data.success);
     } catch(e) {
+        showToast(e?.message || 'No fue posible verificar tu sesión.', 'warn');
         return false;
     }
 }
@@ -1466,7 +1576,17 @@ function openDeployHistory() {
             const date = new Date(d.deployedAt);
             const fmt  = date.toLocaleDateString('es', {day:'2-digit', month:'short', year:'numeric'}) +
                          ' · ' + date.toLocaleTimeString('es', {hour:'2-digit', minute:'2-digit'});
-            const isCurrent = d.slug === curSlug;
+            const isCurrent = (d.sourceSlug || d.slug) === curSlug;
+            const safeUrl = dcxSafeExternalUrl(d.fullUrl);
+            const safeName = dcxEscapeHtml(d.projectName || 'Proyecto');
+            const safeShortUrl = dcxEscapeHtml(d.shortUrl || (safeUrl ? new URL(safeUrl).host : ''));
+            const safeSlug = dcxEscapeHtml(d.slug || '');
+            const urlMarkup = safeUrl
+                ? '<a class="dhm-card-url" href="' + dcxEscapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer">' + safeShortUrl + '</a>'
+                : '<span class="dhm-card-url">Enlace no disponible</span>';
+            const openMarkup = safeUrl
+                ? '<a class="dhm-btn dhm-btn-open" href="' + dcxEscapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 9L9 2M9 2H4M9 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Abrir</a>'
+                : '<span class="dhm-btn dhm-btn-open" aria-disabled="true">Abrir</span>';
 
             const card = document.createElement('div');
             card.className = 'dhm-card' + (isCurrent ? ' dhm-card-current' : '');
@@ -1475,21 +1595,18 @@ function openDeployHistory() {
                     <div class="dhm-card-info">
                         <div class="dhm-card-name">
                             ${isCurrent ? '<span class="dhm-badge">actual</span>' : ''}
-                            ${d.projectName}
+                            ${safeName}
                         </div>
-                        <a class="dhm-card-url" href="${d.fullUrl}" target="_blank" rel="noopener">${d.shortUrl}</a>
+                        ${urlMarkup}
                         <div class="dhm-card-date">${fmt}</div>
                     </div>
                     <div class="dhm-card-actions">
-                        <a class="dhm-btn dhm-btn-open" href="${d.fullUrl}" target="_blank" rel="noopener">
-                            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 9L9 2M9 2H4M9 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                            Abrir
-                        </a>
+                        ${openMarkup}
                         <button class="dhm-btn dhm-btn-redeploy" data-idx="${i}" title="Re-deploy">
                             <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6C2 3.8 3.8 2 6 2c1.2 0 2.3.5 3 1.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M10 6c0 2.2-1.8 4-4 4-1.2 0-2.3-.5-3-1.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M9 1.5v2.3H6.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10.5V8.2h2.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             Re-deploy
                         </button>
-                        <button class="dhm-btn dhm-btn-del" data-idx="${i}" data-slug="${d.slug}" title="Eliminar proyecto de Vercel">
+                        <button class="dhm-btn dhm-btn-del" data-idx="${i}" data-slug="${safeSlug}" ${/^dcx-[a-f0-9]{16}-[a-z0-9-]+$/.test(d.slug || '') ? '' : 'disabled'} title="${/^dcx-[a-f0-9]{16}-[a-z0-9-]+$/.test(d.slug || '') ? 'Eliminar proyecto de Vercel' : 'Vuelve a publicar esta app para activar la eliminación segura'}">
                             <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                                 <path d="M2 3H10M4.5 3V2h3V3M9 3l-.5 7.5H3.5L3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
                                 <path d="M5 5.5v3M7 5.5v3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
@@ -1518,8 +1635,8 @@ function openDeployHistory() {
 
                 // Show confirmation
                 const confirmed = await showConfirm(
-                    `¿Eliminar "${d.projectName}" de Vercel?`,
-                    `Esto eliminará el proyecto <strong>${slug}.vercel.app</strong> de la nube permanentemente. No se puede deshacer.`
+                    `¿Eliminar "${dcxEscapeHtml(d.projectName || 'Proyecto')}" de Vercel?`,
+                    `Esto eliminará el proyecto <strong>${dcxEscapeHtml(slug)}.vercel.app</strong> de la nube permanentemente. No se puede deshacer.`
                 );
                 if (!confirmed) return;
 
@@ -1530,14 +1647,14 @@ function openDeployHistory() {
                 if (ok) {
                     list.splice(idx, 1);
                     saveDeployHistory(list);
-                    if (slug === projectNameToSlug(getProjectName())) {
+                    if ((d.sourceSlug || slug) === projectNameToSlug(getProjectName())) {
                         hideDeployBar();
                         updatePublishButtonState(false);
                     }
                     showToast('Proyecto eliminado de Vercel.', 'info');
                     openDeployHistory(); // refresh
                 } else {
-                    showToast('No se pudo eliminar. Puede que ya no exista.', 'warn');
+                    showToast('No se pudo eliminar. Vuelve a publicar el proyecto si pertenece a una versión anterior.', 'warn');
                     openDeployHistory();
                 }
             });
@@ -1684,33 +1801,39 @@ async function setupProjectSwitcher() {
                 const isCurrent = proj.id === dcxProjectId;
                 const item = document.createElement('div');
                 item.className = 'psp-item' + (isCurrent ? ' active' : '');
-                const initials = (proj.name || 'P').substring(0, 2).toUpperCase();
-                const date = proj.createdAt
+                const projectName = typeof proj?.name === 'string' ? proj.name : 'Proyecto';
+                const projectId = typeof proj?.id === 'string' ? proj.id : '';
+                const initials = dcxEscapeHtml(projectName.substring(0, 2).toUpperCase());
+                const safeProjectName = dcxEscapeHtml(projectName);
+                const safeDate = dcxEscapeHtml(proj.createdAt
                     ? new Date(proj.createdAt?.seconds ? proj.createdAt.seconds * 1000 : proj.createdAt).toLocaleDateString('es', {day:'2-digit', month:'short'})
-                    : '—';
+                    : '—');
                 item.innerHTML = `
                     <div class="psp-item-icon">${initials}</div>
                     <div class="psp-item-info">
-                        <div class="psp-item-name">${proj.name}</div>
-                        <div class="psp-item-date">${date}</div>
+                        <div class="psp-item-name">${safeProjectName}</div>
+                        <div class="psp-item-date">${safeDate}</div>
                     </div>
-                    <button class="psp-item-open" title="Abrir proyecto">
+                    <button class="psp-item-open" type="button" title="Abrir proyecto">
                         <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 9L9 2M9 2H4M9 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                     </button>`;
 
-                item.querySelector('.psp-item-open').addEventListener('click', e => {
-                    e.stopPropagation();
+                const openProject = () => {
+                    if (!projectId) return;
                     panel.style.display = 'none';
-                    window.location.href = `/Programar/?pid=${proj.id}`;
+                    window.location.href = '/Programar/?pid=' + encodeURIComponent(projectId);
+                };
+                item.querySelector('.psp-item-open').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openProject();
                 });
                 item.addEventListener('click', () => {
-                    panel.style.display = 'none';
-                    if (!isCurrent) window.location.href = `/Programar/?pid=${proj.id}`;
+                    if (!isCurrent) openProject();
                 });
                 list.appendChild(item);
             });
         } catch(e) {
-            list.innerHTML = `<div class="psp-loading">Error: ${e.message}</div>`;
+            list.innerHTML = `<div class="psp-loading">Error: ${dcxEscapeHtml(e?.message || 'No fue posible cargar los proyectos.')}</div>`;
         }
     }
 }
@@ -1747,29 +1870,31 @@ function setupProjectInfoModal() {
             } catch { return String(iso); }
         };
 
-        const tagsHtml = (proj.tags || []).length
-            ? proj.tags.map(t => `<span class="pim-tag">#${t}</span>`).join('')
+        const tags = Array.isArray(proj.tags) ? proj.tags.slice(0, 30) : [];
+        const tagsHtml = tags.length
+            ? tags.map(tag => `<span class="pim-tag">#${dcxEscapeHtml(tag)}</span>`).join('')
             : '<span class="pim-no-value">Sin etiquetas</span>';
 
-        const deployHtml = proj.deployUrl
-            ? `<a href="${proj.deployUrl}" target="_blank" class="pim-deploy-link">
+        const safeDeployUrl = dcxSafeExternalUrl(proj.deployUrl);
+        const deployHtml = safeDeployUrl
+            ? `<a href="${dcxEscapeHtml(safeDeployUrl)}" target="_blank" rel="noopener noreferrer" class="pim-deploy-link">
                 <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 9L9 2M9 2H4M9 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                ${proj.deployUrl.replace('https://', '')}
+                ${dcxEscapeHtml(new URL(safeDeployUrl).host)}
               </a>`
             : '<span class="pim-no-value">No publicado aún</span>';
 
         body.innerHTML = `
             <div class="pim-row">
                 <div class="pim-label">Nombre</div>
-                <div class="pim-value">${proj.name || '—'}</div>
+                <div class="pim-value">${dcxEscapeHtml(proj.name || '—')}</div>
             </div>
             <div class="pim-row">
                 <div class="pim-label">ID del proyecto</div>
-                <div class="pim-value mono">${proj.id || '—'}</div>
+                <div class="pim-value mono">${dcxEscapeHtml(proj.id || '—')}</div>
             </div>
             <div class="pim-row">
                 <div class="pim-label">Descripción</div>
-                <div class="pim-value">${proj.description || '<span class="pim-no-value">Sin descripción</span>'}</div>
+                <div class="pim-value">${proj.description ? dcxEscapeHtml(proj.description) : '<span class="pim-no-value">Sin descripción</span>'}</div>
             </div>
             <div class="pim-row">
                 <div class="pim-label">Etiquetas</div>
@@ -1777,11 +1902,11 @@ function setupProjectInfoModal() {
             </div>
             <div class="pim-row">
                 <div class="pim-label">Creado</div>
-                <div class="pim-value">${fmt(proj.createdAt)}</div>
+                <div class="pim-value">${dcxEscapeHtml(fmt(proj.createdAt))}</div>
             </div>
             <div class="pim-row">
                 <div class="pim-label">Última modificación</div>
-                <div class="pim-value">${fmt(proj.updatedAt)}</div>
+                <div class="pim-value">${dcxEscapeHtml(fmt(proj.updatedAt))}</div>
             </div>
             <div class="pim-row">
                 <div class="pim-label">Deploy URL</div>
@@ -2451,7 +2576,7 @@ document.addEventListener('DOMContentLoaded', async function init(){
         renderSvgToBoxes(dcxAppSvgIcon.trim());
         // Refresh icon in result card if visible
         const cardIcon = document.getElementById('dcxCardIcon');
-        if(cardIcon) try{ cardIcon.innerHTML = dcxAppSvgIcon.trim(); } catch(_){}
+        if(cardIcon) try{ cardIcon.innerHTML = sanitizeSvgMarkup(dcxAppSvgIcon.trim()); } catch(_){}
     });
 
     // ── Auto-generate mode (coming from crear-app) ───────────────────────────

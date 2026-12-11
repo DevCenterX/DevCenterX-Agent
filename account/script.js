@@ -234,12 +234,19 @@ document.addEventListener('DOMContentLoaded', async () => {
             ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
             : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
         
+        const safeType = type === 'error' ? 'error' : 'success';
         const msgEl = document.createElement('div');
-        msgEl.className = `message ${type}`;
-        msgEl.innerHTML = `${iconSvg}<span>${text}</span>`;
-        
-        container.innerHTML = '';
-        container.appendChild(msgEl);
+        msgEl.className = `message ${safeType}`;
+
+        const icon = document.createElement('span');
+        icon.className = 'message-icon';
+        icon.innerHTML = iconSvg; // SVG is a fixed local string selected above.
+
+        const message = document.createElement('span');
+        message.textContent = String(text ?? '');
+
+        msgEl.append(icon, message);
+        container.replaceChildren(msgEl);
         
         setTimeout(() => {
             if (container.contains(msgEl)) {

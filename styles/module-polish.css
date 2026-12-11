@@ -1,0 +1,746 @@
+/* DevCenterX · module polish layer 2026
+   Module-specific surfaces; interactions remain owned by the original modules. */
+
+/* Authentication */
+html[data-dcx-layout="auth"] body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(42, 118, 219, .14), transparent 32rem),
+    var(--dcx-bg);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="auth"] .split-auth-left {
+  background: var(--dcx-bg);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="auth"] .split-auth-right {
+  background:
+    radial-gradient(ellipse at 50% 80%, rgba(24, 206, 251, .16), transparent 55%),
+    linear-gradient(145deg, #0d192b, #080d16 72%);
+}
+
+html[data-dcx-layout="auth"] .split-auth-content {
+  max-width: 440px;
+}
+
+html[data-dcx-layout="auth"] .split-submit-btn {
+  min-height: 48px;
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 12px;
+  background: linear-gradient(110deg, #246ce0, #168fb9);
+  box-shadow: 0 9px 22px rgba(31, 112, 215, .20);
+  font-weight: 700;
+  transition: transform var(--dcx-motion), filter var(--dcx-motion), box-shadow var(--dcx-motion);
+}
+
+html[data-dcx-layout="auth"] .split-submit-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+  box-shadow: 0 12px 26px rgba(31, 112, 215, .25);
+}
+
+html[data-dcx-layout="auth"] .social-auth-btn {
+  min-height: 46px;
+  border-radius: 12px;
+  border-color: var(--dcx-border);
+  background: var(--dcx-surface);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="auth"] .social-auth-btn:hover {
+  border-color: var(--dcx-border-strong);
+  background: var(--dcx-surface-hover);
+}
+
+html[data-dcx-layout="auth"] .password-input-wrapper input,
+html[data-dcx-layout="auth"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-dcx-layout="auth"] select {
+  min-height: 44px;
+  border: 1px solid var(--dcx-border);
+  border-radius: 11px;
+  background: var(--dcx-input);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="auth"] input:focus,
+html[data-dcx-layout="auth"] select:focus {
+  border-color: var(--dcx-accent);
+  box-shadow: 0 0 0 3px var(--dcx-accent-soft);
+}
+
+/* Chat workspace */
+html[data-dcx-layout="chat"] body {
+  background: var(--dcx-bg);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="chat"] .header {
+  border-bottom: 1px solid var(--dcx-border);
+  background: rgba(12, 19, 31, .88);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+
+html[data-dcx-layout="chat"] .header-title h1 {
+  color: var(--dcx-text);
+  font-weight: 720;
+  letter-spacing: -.035em;
+}
+
+html[data-dcx-layout="chat"] .header-title p {
+  color: var(--dcx-muted);
+}
+
+html[data-dcx-layout="chat"] .sidebar {
+  border-right: 1px solid var(--dcx-border);
+  background: var(--dcx-sidebar);
+  box-shadow: 16px 0 38px rgba(0, 0, 0, .18);
+  backdrop-filter: blur(22px);
+}
+
+html[data-dcx-layout="chat"] .input-container {
+  border: 1px solid var(--dcx-border-strong);
+  border-radius: 18px;
+  background: var(--dcx-surface);
+  box-shadow: var(--dcx-shadow-soft);
+}
+
+html[data-dcx-layout="chat"] .input-container:focus-within {
+  border-color: rgba(57, 132, 247, .58);
+  box-shadow: 0 0 0 4px rgba(57, 132, 247, .08), var(--dcx-shadow-soft);
+}
+
+html[data-dcx-layout="chat"] .input-container textarea,
+html[data-dcx-layout="chat"] .input-container input {
+  color: var(--dcx-text);
+  background: transparent;
+}
+
+html[data-dcx-layout="chat"] .input-container textarea::placeholder,
+html[data-dcx-layout="chat"] .input-container input::placeholder {
+  color: var(--dcx-subtle);
+}
+
+html[data-dcx-layout="chat"] .message {
+  animation-duration: 220ms;
+}
+
+/* Full-stack editor */
+html[data-dcx-layout="editor"] body {
+  background: var(--dcx-bg);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="editor"] .top-nav,
+html[data-dcx-layout="editor"] .secondary-nav {
+  border-bottom: 1px solid var(--dcx-border);
+  background: var(--dcx-surface);
+}
+
+html[data-dcx-layout="editor"] .top-nav {
+  min-height: 52px;
+  padding-inline: 16px;
+}
+
+html[data-dcx-layout="editor"] .secondary-nav {
+  min-height: 44px;
+  padding-inline: 10px;
+}
+
+html[data-dcx-layout="editor"] .app-title {
+  color: var(--dcx-text);
+  font-weight: 750;
+  letter-spacing: -.035em;
+}
+
+html[data-dcx-layout="editor"] .nav-btn,
+html[data-dcx-layout="editor"] .file-tab {
+  border-radius: 9px;
+  transition: background var(--dcx-motion), color var(--dcx-motion), border-color var(--dcx-motion);
+}
+
+html[data-dcx-layout="editor"] .nav-btn:hover,
+html[data-dcx-layout="editor"] .file-tab:hover {
+  background: var(--dcx-surface-hover);
+}
+
+html[data-dcx-layout="editor"] .file-tab.active {
+  border-color: var(--dcx-border);
+  background: var(--dcx-bg-soft);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="editor"] .left-sidebar {
+  border-right: 1px solid var(--dcx-border);
+  background: var(--dcx-surface);
+}
+
+html[data-dcx-layout="editor"] .editor-container {
+  background: var(--dcx-bg);
+}
+
+html[data-dcx-layout="editor"] .save-btn,
+html[data-dcx-layout="editor"] .publish-btn {
+  min-height: 34px;
+  border-radius: 9px;
+  font-weight: 650;
+}
+
+/* Project creation pages */
+html[data-dcx-layout="create-app"] body {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(35, 105, 190, .10), transparent 34rem),
+    var(--dcx-bg);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="create-app"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-dcx-layout="create-app"] textarea,
+html[data-dcx-layout="create-app"] select {
+  border-color: var(--dcx-border);
+  border-radius: 11px;
+  background: var(--dcx-input);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="create-app"] input:focus,
+html[data-dcx-layout="create-app"] textarea:focus,
+html[data-dcx-layout="create-app"] select:focus {
+  border-color: var(--dcx-accent);
+  box-shadow: 0 0 0 3px var(--dcx-accent-soft);
+}
+
+/* Account */
+html[data-dcx-layout="account"] body {
+  min-height: 100vh;
+  background: var(--dcx-bg);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="account"] .page-wrapper {
+  background: transparent;
+}
+
+html[data-dcx-layout="account"] .page-header {
+  border-bottom-color: var(--dcx-border);
+}
+
+html[data-dcx-layout="account"] .page-header h1 {
+  color: var(--dcx-text);
+  font-weight: 760;
+  letter-spacing: -.05em;
+}
+
+html[data-dcx-layout="account"] .card {
+  border: 1px solid var(--dcx-border);
+  border-radius: var(--dcx-radius-lg);
+  background: var(--dcx-surface);
+  box-shadow: none;
+}
+
+html[data-dcx-layout="account"] .card:hover {
+  border-color: var(--dcx-border-strong);
+  box-shadow: var(--dcx-shadow-soft);
+}
+
+html[data-dcx-layout="account"] .btn-back {
+  border: 1px solid var(--dcx-border);
+  border-radius: 10px;
+  background: var(--dcx-surface);
+}
+
+/* Documentation and legal pages */
+html[data-dcx-layout="docs"] body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(35, 105, 190, .12), transparent 34rem),
+    var(--dcx-bg) !important;
+  color: var(--dcx-text) !important;
+}
+
+html[data-dcx-layout="legal"] body {
+  background: var(--dcx-bg);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="legal"] main,
+html[data-dcx-layout="legal"] article {
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="legal"] h1,
+html[data-dcx-layout="legal"] h2,
+html[data-dcx-layout="legal"] h3 {
+  color: var(--dcx-text);
+  letter-spacing: -.035em;
+}
+
+html[data-dcx-layout="legal"] p,
+html[data-dcx-layout="legal"] li {
+  color: var(--dcx-muted);
+  line-height: 1.8;
+}
+
+@media (max-width: 760px) {
+  html[data-dcx-layout="auth"] .split-auth-left {
+    padding: 24px 18px;
+  }
+
+  html[data-dcx-layout="chat"] .header {
+    padding-inline: 12px;
+  }
+
+  html[data-dcx-layout="editor"] .top-nav {
+    padding-inline: 9px;
+  }
+
+  html[data-dcx-layout="editor"] .app-title {
+    font-size: 13px;
+  }
+
+  html[data-dcx-layout="account"] .page-wrapper {
+    padding-inline: 16px;
+  }
+}
+
+
+/* ==========================================================================
+   DEEP MODULE FINISH · authentication, chat, editor and account
+   ========================================================================== */
+
+/* Authentication */
+html[data-dcx-layout="auth"] .split-auth-page {
+  min-height: 100svh;
+  background: var(--dcx-bg);
+}
+
+html[data-dcx-layout="auth"] .split-auth-left {
+  padding: clamp(26px, 5vw, 68px);
+}
+
+html[data-dcx-layout="auth"] .split-auth-content {
+  width: min(100%, 452px);
+}
+
+html[data-dcx-layout="auth"] .split-auth-title {
+  color: var(--dcx-text);
+  letter-spacing: -.055em;
+  line-height: 1.08;
+}
+
+html[data-dcx-layout="auth"] .split-form-group label {
+  margin-bottom: 7px;
+  color: var(--dcx-muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+html[data-dcx-layout="auth"] .split-auth-form :is(input, select) {
+  min-height: 48px;
+  padding-inline: 14px;
+  border-radius: 12px;
+}
+
+html[data-dcx-layout="auth"] .split-auth-right {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+html[data-dcx-layout="auth"] .split-auth-right::before {
+  content: "";
+  position: absolute;
+  inset: 12% 8%;
+  z-index: -1;
+  border: 1px solid rgba(111, 177, 255, .14);
+  border-radius: 36px;
+  background: radial-gradient(ellipse at 50% 42%, rgba(37, 145, 222, .17), transparent 62%);
+  pointer-events: none;
+}
+
+html[data-dcx-layout="auth"] .social-auth-btn {
+  min-height: 48px;
+  font-weight: 600;
+}
+
+html[data-dcx-layout="auth"] .split-submit-btn {
+  min-height: 50px;
+  border-radius: 13px;
+  letter-spacing: -.01em;
+}
+
+html[data-dcx-layout="auth"] .split-auth-terms,
+html[data-dcx-layout="auth"] .split-auth-switch {
+  color: var(--dcx-muted);
+  line-height: 1.65;
+}
+
+/* Chat workspace */
+html[data-dcx-layout="chat"] .header {
+  min-height: 68px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--dcx-border);
+  background: rgba(9, 16, 28, .84);
+}
+
+html[data-dcx-layout="chat"] .header-content {
+  max-width: 1480px;
+  gap: 12px;
+}
+
+html[data-dcx-layout="chat"] .header-title h1 {
+  font-size: 15px;
+  font-weight: 760;
+  letter-spacing: -.035em;
+}
+
+html[data-dcx-layout="chat"] :is(.back-btn, .menu-btn, .new-chat-btn, .abilities-menu-btn, .header-menu-btn) {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 11px;
+  transition: background var(--dcx-motion), border-color var(--dcx-motion), transform var(--dcx-motion);
+}
+
+html[data-dcx-layout="chat"] .main {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(32, 111, 205, .055), transparent 42rem),
+    var(--dcx-bg);
+}
+
+html[data-dcx-layout="chat"] .chat-container {
+  max-width: 1040px;
+  padding-inline: clamp(14px, 3vw, 34px);
+}
+
+html[data-dcx-layout="chat"] .messages {
+  padding-block: clamp(22px, 4vh, 42px);
+  scroll-padding-block: 24px;
+}
+
+html[data-dcx-layout="chat"] .welcome-message {
+  width: min(100%, 700px);
+  padding: clamp(34px, 7vh, 76px) 22px 38px;
+}
+
+html[data-dcx-layout="chat"] .input-area {
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+html[data-dcx-layout="chat"] .input-container {
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--dcx-border-strong);
+  border-radius: 20px;
+  background: rgba(16, 27, 43, .88);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .18);
+}
+
+html[data-dcx-layout="chat"] #messageInput {
+  min-height: 42px;
+  color: var(--dcx-text);
+  line-height: 1.6;
+}
+
+html[data-dcx-layout="chat"] #sendBtn {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #347fe9, #078bb8);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(29, 114, 207, .22);
+}
+
+html[data-dcx-layout="chat"] :is(.suggestions, .ability-option) {
+  border-radius: 13px;
+}
+
+html[data-dcx-layout="chat"] .overlay {
+  background: rgba(3, 8, 16, .62);
+  backdrop-filter: blur(7px);
+}
+
+/* Programming workspace */
+html[data-dcx-layout="editor"] body {
+  background: var(--dcx-bg);
+}
+
+html[data-dcx-layout="editor"] .top-nav,
+html[data-dcx-layout="editor"] .secondary-nav {
+  background: var(--dcx-sidebar);
+  border-color: var(--dcx-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+html[data-dcx-layout="editor"] .top-nav {
+  min-height: 54px;
+  padding-inline: clamp(8px, 1.4vw, 20px);
+}
+
+html[data-dcx-layout="editor"] .secondary-nav {
+  min-height: 44px;
+}
+
+html[data-dcx-layout="editor"] .app-title {
+  color: var(--dcx-text);
+  font-size: 12px;
+  font-weight: 760;
+  letter-spacing: .055em;
+}
+
+html[data-dcx-layout="editor"] :is(.nav-btn, .icon-btn, .settings-btn, .format-btn) {
+  min-height: 34px;
+  border-radius: 9px;
+  transition: color var(--dcx-motion), background var(--dcx-motion), border-color var(--dcx-motion);
+}
+
+html[data-dcx-layout="editor"] :is(.nav-btn, .icon-btn):hover {
+  background: var(--dcx-surface-hover);
+}
+
+html[data-dcx-layout="editor"] .file-tab {
+  min-height: 39px;
+  padding-inline: 13px;
+  border-radius: 9px 9px 0 0;
+}
+
+html[data-dcx-layout="editor"] .file-tab.active {
+  border-color: var(--dcx-border);
+  border-bottom-color: var(--dcx-accent);
+  background: var(--dcx-surface);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="editor"] .left-sidebar {
+  background: var(--dcx-sidebar);
+  border-color: var(--dcx-border);
+}
+
+html[data-dcx-layout="editor"] .editor-container {
+  background: var(--dcx-bg);
+}
+
+html[data-dcx-layout="editor"] :is(.project-switcher-panel, .proj-info-modal, .settings-dropdown) {
+  border-color: var(--dcx-border-strong);
+  border-radius: 15px;
+  background: var(--dcx-surface);
+  color: var(--dcx-text);
+  box-shadow: var(--dcx-shadow);
+}
+
+html[data-dcx-layout="editor"] :is(.save-btn, .publish-btn, .open-btn-blue) {
+  min-height: 36px;
+  border-radius: 10px;
+  font-weight: 680;
+}
+
+html[data-dcx-layout="editor"] .publish-btn {
+  border-color: transparent;
+  background: linear-gradient(110deg, #286fdf, #0784b0);
+  color: #fff;
+}
+
+html[data-dcx-layout="editor"] .loading-content {
+  border: 1px solid var(--dcx-border);
+  border-radius: 20px;
+  background: var(--dcx-surface);
+  box-shadow: var(--dcx-shadow);
+}
+
+/* Project creator */
+html[data-dcx-layout="create-app"] body {
+  min-height: 100svh;
+}
+
+html[data-dcx-layout="create-app"] :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  min-height: 44px;
+  border-radius: 11px;
+  background: var(--dcx-input);
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="create-app"] :is(input, textarea, select):focus-visible {
+  border-color: var(--dcx-accent);
+  box-shadow: 0 0 0 3px var(--dcx-accent-soft);
+}
+
+/* Account and documentation */
+html[data-dcx-layout="account"] .page-wrapper {
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  padding: clamp(22px, 4vw, 48px) clamp(16px, 3vw, 32px);
+}
+
+html[data-dcx-layout="account"] .page-header {
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+}
+
+html[data-dcx-layout="account"] .card {
+  padding: clamp(18px, 2.5vw, 28px);
+  border-radius: 18px;
+}
+
+html[data-dcx-layout="account"] .profile-avatar-section .avatar,
+html[data-dcx-layout="account"] .avatar-wrapper {
+  border: 2px solid var(--dcx-border-strong);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .16);
+}
+
+html[data-dcx-layout="docs"] body,
+html[data-dcx-layout="legal"] body {
+  font-family: Inter, "IBM Plex Sans", system-ui, sans-serif;
+}
+
+html[data-dcx-layout="legal"] main,
+html[data-dcx-layout="legal"] article {
+  width: min(calc(100% - 32px), 920px);
+  margin-inline: auto;
+  padding-block: clamp(28px, 5vw, 60px);
+}
+
+html[data-dcx-layout="legal"] h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 780;
+  line-height: 1.08;
+}
+
+html[data-dcx-layout="legal"] h2 {
+  margin-top: 2.2em;
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  font-weight: 720;
+}
+
+@media (max-width: 760px) {
+  html[data-dcx-layout="auth"] .split-auth-left {
+    padding: 24px 18px;
+  }
+
+  html[data-dcx-layout="auth"] .split-auth-right {
+    min-height: 260px;
+  }
+
+  html[data-dcx-layout="chat"] .header {
+    min-height: 58px;
+    padding-inline: 9px;
+  }
+
+  html[data-dcx-layout="chat"] .chat-container {
+    padding-inline: 9px;
+  }
+
+  html[data-dcx-layout="chat"] .input-container {
+    border-radius: 16px;
+    padding: 9px;
+  }
+
+  html[data-dcx-layout="editor"] .top-nav {
+    padding-inline: 8px;
+  }
+
+  html[data-dcx-layout="editor"] .nav-center {
+    display: none;
+  }
+
+  html[data-dcx-layout="account"] .page-wrapper {
+    padding-inline: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-dcx-ui="2026"] .content-section.active,
+  html[data-dcx-ui="2026"] .message,
+  html[data-dcx-ui="2026"] .landing-main * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* Final token parity: keep surfaces correct in both theme modes. */
+html[data-dcx-layout="chat"] .header {
+  background: var(--dcx-sidebar);
+}
+
+html[data-dcx-layout="chat"] .input-container {
+  background: var(--dcx-surface);
+}
+
+@media (max-width: 760px) {
+  html[data-dcx-layout="editor"] .nav-center {
+    display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+
+  html[data-dcx-layout="editor"] .app-title {
+    max-width: 116px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 10px;
+  }
+}
+
+/* Chat welcome illustration: keep injected SVG artwork within its icon slot. */
+html[data-dcx-layout="chat"] .welcome-message .welcome-icon {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  flex: 0 0 80px;
+  margin: 0 auto 1.5rem;
+}
+
+html[data-dcx-layout="chat"] .welcome-message .welcome-icon > svg {
+  display: block;
+  width: 80px !important;
+  height: 80px !important;
+  max-width: 80px;
+  max-height: 80px;
+}
+
+/* Creator light theme: retain readable text instead of the dark-surface gradient. */
+html[data-dcx-layout="create-app"][data-theme="light"] .topbar {
+  background: rgba(255, 255, 255, .88);
+  border-bottom-color: var(--dcx-border);
+}
+
+html[data-dcx-layout="create-app"][data-theme="light"] .logo,
+html[data-dcx-layout="create-app"][data-theme="light"] .back-btn {
+  color: var(--dcx-text);
+}
+
+html[data-dcx-layout="create-app"][data-theme="light"] .status-pill {
+  border-color: var(--dcx-border);
+  background: var(--dcx-surface);
+  color: var(--dcx-muted);
+}
+
+html[data-dcx-layout="create-app"][data-theme="light"] .back-btn {
+  border-color: var(--dcx-border-strong);
+  background: var(--dcx-surface);
+}
+
+html[data-dcx-layout="create-app"][data-theme="light"] .card {
+  border-color: var(--dcx-border-strong);
+  background: rgba(255, 255, 255, .94);
+  box-shadow: var(--dcx-shadow);
+}
+
+html[data-dcx-layout="create-app"][data-theme="light"] .card-title {
+  background: none;
+  background-clip: border-box;
+  color: var(--dcx-text);
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: var(--dcx-text);
+}
+
+html[data-dcx-layout="create-app"][data-theme="light"] .card-subtitle {
+  color: var(--dcx-muted);
+}

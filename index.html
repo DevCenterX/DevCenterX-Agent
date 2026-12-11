@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-dcx-ui="2026" data-dcx-layout="dashboard">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -62,17 +62,21 @@
   <script>
     (function() {
       try {
-        var theme = localStorage.getItem('devcenter_theme');
-        if (theme === 'light') {
-          document.documentElement.classList.add('light-theme');
-          document.body && document.body.classList.add('light-theme');
-        } else {
-          document.documentElement.classList.add('dark-theme');
-          document.body && document.body.classList.add('dark-theme');
+        var storedTheme = localStorage.getItem('devcenter_theme');
+        var theme = null;
+        if (storedTheme) {
+          try { theme = JSON.parse(storedTheme); } catch (_) { theme = storedTheme; }
         }
+
+        var root = document.documentElement;
+        root.classList.remove('light-theme', 'dark-theme');
+        if (theme === 'light') root.classList.add('light-theme');
+        else if (theme === 'dark') root.classList.add('dark-theme');
+        // No saved choice: the shared design system follows prefers-color-scheme.
       } catch (e) {}
     })();
   </script>
+  <link rel="stylesheet" href="/styles/design-system.css">
 </head>
 <body>
   <script>
