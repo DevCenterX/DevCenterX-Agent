@@ -1,48 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
+
+<url>
     <loc>https://devcenterx-agent.vercel.app/</loc>
-    <lastmod>2026-03-17</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
-  <url>
-    <loc>https://devcenterx-agent.vercel.app/index.html</loc>
-    <lastmod>2026-03-17</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://devcenterx-agent.vercel.app/agent.html</loc>
-    <lastmod>2026-03-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
+
+<url>
     <loc>https://devcenterx-agent.vercel.app/login/</loc>
     <lastmod>2026-03-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>
+
+<url>
     <loc>https://devcenterx-agent.vercel.app/create/</loc>
     <lastmod>2026-03-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
+
+<url>
     <loc>https://devcenterx-agent.vercel.app/Apps/</loc>
     <lastmod>2026-03-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>
+
+<url>
     <loc>https://devcenterx-agent.vercel.app/terminos-de-servicio/</loc>
     <lastmod>2026-03-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url>
+
+<url>
     <loc>https://devcenterx-agent.vercel.app/politica-de-privacidad/</loc>
     <lastmod>2026-03-17</lastmod>
     <changefreq>yearly</changefreq>

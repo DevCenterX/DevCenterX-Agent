@@ -1,3 +1,16 @@
+
+function getPostAuthDestination() {
+  const fallback = "/dashboard/";
+  const requested = new URLSearchParams(window.location.search).get("next");
+  if (!requested || !requested.startsWith("/") || requested.startsWith("//") || requested.includes("\\")) return fallback;
+  try {
+    const target = new URL(requested, window.location.origin);
+    if (target.origin !== window.location.origin) return fallback;
+    if (!(target.pathname === "/dashboard/" || target.pathname === "/dashboard" || target.pathname.startsWith("/Programar/"))) return fallback;
+    return target.pathname + target.search + target.hash;
+  } catch { return fallback; }
+}
+
 // ============================================
 // CREATE ACCOUNT PAGE - Firebase Authentication + Onboarding
 // ============================================
@@ -246,7 +259,7 @@ function showUsernameStep(modal) {
     await saveFinalUserData(username);
     modal.remove();
     NotificationSystem.success('¡Perfil completo!');
-    setTimeout(() => { window.location.href = '/'; }, 800);
+    setTimeout(() => { window.location.replace(getPostAuthDestination()); }, 800);
   });
 }
 
@@ -532,7 +545,7 @@ function attachEventListeners() {
     if (backBtn) {
       backBtn.addEventListener('click', function(e) {
         e.preventDefault();
-        window.location.href = '/agent.html';
+        window.location.href = '/';
       });
     }
 

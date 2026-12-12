@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-dcx-ui="2026" data-dcx-layout="editor">
+<html lang="es" data-dcx-ui="2026" data-dcx-layout="editor" data-dcx-auth-state="checking">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,6 +31,11 @@
   <meta name="apple-mobile-web-app-title" content="DevCenterX">
 
   <meta name="color-scheme" content="light dark">
+  <style>
+    html[data-dcx-auth-state="checking"] body { visibility: hidden; }
+    html[data-dcx-auth-state="checking"]::before { content: "Verificando tu cuenta…"; position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; background: var(--dcx-bg, #080d16); color: var(--dcx-text, #f3f7fc); font: 500 14px system-ui, sans-serif; }
+  </style>
+  <script type="module" src="/scripts/require-firebase-auth.js"></script>
 </head>
 <body>
 

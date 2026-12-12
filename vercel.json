@@ -9,6 +9,14 @@
     {
       "source": "/Programar/crear-app/",
       "destination": "/Programar/crear-app/index.html"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/dashboard/index.html"
+    },
+    {
+      "source": "/dashboard/",
+      "destination": "/dashboard/index.html"
     }
   ],
   "headers": [
@@ -124,9 +132,40 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
+    },
+    {
+      "source": "/Programar/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/dashboard/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
     }
   ],
   "redirects": [
+    {
+      "source": "/agent.html",
+      "destination": "/",
+      "permanent": true
+    },
     {
       "source": "/crear-app",
       "destination": "/Programar/crear-app/",

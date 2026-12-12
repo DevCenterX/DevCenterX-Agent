@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es" data-dcx-ui="2026" data-dcx-layout="dashboard" data-dcx-auth-state="checking">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="google-site-verification" content="s58vqf8ELxo0LaSObVfyLFs17qJAKJ1H7o7uvfCNH9g" />
+
+  <title>Crear Apps con IA | DevCenterX</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://devcenterx-agent.vercel.app/dashboard/">
+
+  <meta name="description" content="DevCenterX. Crea, edita y publica aplicaciones web con IA. Gestiona tus proyectos, estadísticas y almacenamiento en la nube.">
+  <meta name="keywords" content="crear apps, panel de control, desarrollo web, IA, generador de aplicaciones, dashboard">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://devcenterx-agent.vercel.app/dashboard/">
+  <meta property="og:title" content="DevCenterX: Crea Apps Profesionales con IA">
+  <meta property="og:description" content="Potencia tu desarrollo: plataforma para crear, publicar y monitorear aplicaciones web. Diseñada para flujos de trabajo ágiles y modernos.">
+  <meta property="og:image" content="https://devcenterx-agent.vercel.app/Images/dcx-workspace-scene.svg">
+  <meta property="og:image:alt" content="DevCenterX - Interfaz de creación de aplicaciones">
+
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="DevCenterX">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DevCenterX | El futuro del desarrollo de Apps">
+  <meta name="twitter:description" content="Transforma tus ideas en software real. Gestiona tus proyectos y escala tu productividad con nuestro ecosistema inteligente para desarrolladores.">
+  <meta name="twitter:image" content="https://devcenterx-agent.vercel.app/Images/dcx-workspace-scene.svg">
+  <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="apple-mobile-web-app-title" content="DevCenterX">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.js"></script>
+  <script src="docs/assets/doc-generator.js"></script>
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "DevCenterX Dashboard",
+    "url": "https://devcenterx-agent.vercel.app/dashboard/",
+    "description": "Panel de control para crear y gestionar aplicaciones web con inteligencia artificial",
+    "applicationCategory": "DeveloperApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script>
+    (function() {
+      try {
+        var storedTheme = localStorage.getItem('devcenter_theme');
+        var theme = null;
+        if (storedTheme) {
+          try { theme = JSON.parse(storedTheme); } catch (_) { theme = storedTheme; }
+        }
+
+        var root = document.documentElement;
+        root.classList.remove('light-theme', 'dark-theme');
+        if (theme === 'light') root.classList.add('light-theme');
+        else if (theme === 'dark') root.classList.add('dark-theme');
+        // No saved choice: the shared design system follows prefers-color-scheme.
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles/design-system.css">
+  <link rel="stylesheet" href="/styles/module-polish.css">
+  <link rel="stylesheet" href="/styles/live-motion.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="mask-icon" href="/favicon.svg" color="#F0443B">
+  <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="DevCenterX">
+
+  <meta name="color-scheme" content="light dark">
+  <style>
+    html[data-dcx-auth-state="checking"] body { visibility: hidden; }
+    html[data-dcx-auth-state="checking"]::before { content: "Verificando tu cuenta…"; position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center; background: var(--dcx-bg, #080d16); color: var(--dcx-text, #f3f7fc); font: 500 14px system-ui, sans-serif; }
+  </style>
+  <script type="module" src="/scripts/require-firebase-auth.js"></script>
+</head>
+<body>
+
+
+  <!-- LOADING SCREEN -->
+  <div id="loadingScreen" class="loading-screen" style="display: none;">
+    <div class="loading-content">
+      <div class="loading-animation-elegant">
+        <div class="loading-orb"></div>
+        <div class="loading-ring"></div>
+        <div class="loading-ring loading-ring-2"></div>
+        <div class="loading-ring loading-ring-3"></div>
+        <div class="loading-particles">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <p class="loading-text">Preparando tu espacio de trabajo...</p>
+    </div>
+  </div>
+
+  <!-- SIDEBAR COLLAPSED CONTROLS -->
+  <div class="sidebar-collapsed-controls" id="sidebarCollapsedControls">
+    <button class="sidebar-toggle-open" id="sidebarOpenBtn" title="Abrir panel">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+        <line x1="9" y1="3" x2="9" y2="21"/>
+      </svg>
+    </button>
+    <button class="options-btn" id="optionsBtn" title="Opciones">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- OPTIONS MENU -->
+  <div class="options-menu" id="optionsMenu">
+    <div class="logo-menu-item" id="optionsMenuAccount">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+      <span>Cuenta</span>
+    </div>
+    <div class="logo-menu-item" id="optionsMenuHelp">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+      </svg>
+      <span>Ayuda</span>
+    </div>
+    <div class="logo-menu-divider"></div>
+    <div class="logo-menu-item" id="optionsMenuLogout">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      <span>Cerrar sesión</span>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="mainSidebar">
+    <div class="sidebar-header">
+      <button class="logo logo-btn" id="logoBtn" title="Menú de DevCenterX">
+        <img class="brand-logo-img" src="/Images/DevCenter.png" alt="DevCenterX" width="30" height="30">
+        <svg class="logo-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+      <button class="search-btn" title="Cerrar panel">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <line x1="15" y1="9" x2="9" y2="9"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- LOGO MENU -->
+    <div class="logo-menu" id="logoMenu">
+      <div class="logo-menu-item" id="menuAccount">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span id="accountText">Cuenta</span>
+      </div>
+      <div class="logo-menu-item logo-menu-theme" id="menuTheme">
+        <div class="menu-theme-inner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span>Tema</span>
+        </div>
+        <div class="theme-icons">
+          <button class="theme-icon" data-theme="dark" title="Modo oscuro">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+          <button class="theme-icon" data-theme="light" title="Modo claro">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="logo-menu-item" id="menuHelp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <span>Documentación</span>
+      </div>
+      <div class="logo-menu-divider"></div>
+      <div class="logo-menu-item" id="menuLogout">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>Cerrar sesión</span>
+      </div>
+    </div>
+
+    <button class="create-btn" id="mainCreateBtn">
+      <span>+</span> Crear App
+    </button>
+
+    <!-- NAVIGATION MENU -->
+    <nav class="nav-menu">
+      <a href="#" class="nav-item active" data-section="home" data-tooltip="Inicio">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Inicio</span>
+      </a>
+      <a href="Apps/" class="nav-item" data-section="apps" data-tooltip="Apps y Archivos">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/>
+          <rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        <span>Apps y Archivos</span>
+      </a>
+      <a href="Published-apps/" class="nav-item" data-section="published" data-tooltip="Publicadas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>Publicadas</span>
+      </a>
+      <a href="Ajustes/" class="nav-item" data-tooltip="Ajustes">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>Ajustes</span>
+      </a>
+    </nav>
+
+    <!-- SIDEBAR FOOTER -->
+    <div class="sidebar-footer">
+      <div class="user-section">
+        <div class="plan-info">
+          <div class="plan-title" id="userPlanTitle">Plan Inicial</div>
+          <div class="plan-stats">
+            <div class="stat">
+              <span class="stat-label">Apps creadas</span>
+              <span class="stat-value" id="userAppsCount">0/10 creadas</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Capacidad de IA</span>
+              <span class="stat-value" id="userAgentUsage">0% usado</span>
+            </div>
+          </div>
+        </div>
+        <button class="upgrade-btn" id="upgradeAgentBtn">
+          <span>+</span> Mejorar Agente
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- HOME SECTION -->
+    <section id="home-section" class="content-section active">
+      <!-- HERO GREETING -->
+      <div class="home-hero">
+        <div class="greeting greeting-centered">
+          <div class="dashboard-hero-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+              <polyline points="2 17 12 22 22 17"/>
+              <polyline points="2 12 12 17 22 12"/>
+            </svg>
+
+          </div>
+          <h1 id="greetingText">Hola, ¿qué quieres crear hoy?</h1>
+          <p class="dashboard-hero-subtitle">Describe tu proyecto y continúa en el editor, el chat o las herramientas de documentos desde un mismo espacio.</p>
+        </div>
+
+      </div>
+
+      <!-- MAIN AI PROMPT BOX -->
+      <div class="home-search">
+        <div class="input-wrapper">
+          <div class="home-search__main">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <textarea id="searchBox" rows="3" placeholder="Describe tu idea de aplicación, componentes, documentación o scripts..."></textarea>
+          </div>
+          <div class="home-search__actions">
+            <button class="start-chat-btn" id="startChatBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 2L11 13"/>
+                <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+              </svg>
+              <span>Iniciar chat</span>
+            </button>
+          </div>
+          
+          <div class="home-search__chips">
+            <button class="mode-selector active" data-mode="chat" title="Modo Asistente / Chat">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span>Chat IA</span>
+            </button>
+            <button class="mode-selector" data-mode="programar" title="Modo Generador de Código">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              <span>Programar Código</span>
+            </button>
+            <button class="mode-selector" data-mode="docs" id="docsBtn" title="Modo Generador de Documentos">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+              <span>Docs &amp; Office</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- QUICK SUGGESTIONS -->
+        <div class="home-quick-suggestions">
+          <span class="suggestion-label">Sugerencias rápidas:</span>
+          <div class="suggestion-chips">
+            <button class="suggestion-chip" data-mode="programar" data-prompt="Crea una landing page moderna para una startup de software con modo oscuro, animaciones y formulario">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>
+              Landing Page Moderna
+            </button>
+            <button class="suggestion-chip" data-mode="programar" data-prompt="Crea un dashboard financiero interactivo con gráficos de ingresos y transacciones">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              Dashboard Financiero
+            </button>
+            <button class="suggestion-chip" data-mode="docs" data-prompt="Genera una presentación ejecutiva de 5 diapositivas sobre arquitectura Cloud y microservicios">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+              Presentación PowerPoint
+            </button>
+            <button class="suggestion-chip" data-mode="docs" data-prompt="Genera una plantilla Excel de balance contable con fórmulas de suma y promedios">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+              Hoja de Cálculo
+            </button>
+          </div>
+        </div>
+      </div>
+
+        <div class="dashboard-motion-stage" aria-label="Vista del entorno de desarrollo DevCenterX">
+          <img class="dashboard-scene-image" src="/Images/dcx-workspace-scene.svg" alt="Estación de desarrollo con una pantalla de código y conexiones visuales">
+          <div class="dashboard-scene-shade" aria-hidden="true"></div>
+          <div class="dashboard-orbit-core" aria-hidden="true"><img src="/Images/DevCenter.png" alt=""></div>
+          <div class="dashboard-orbit-track" aria-hidden="true">
+            <span class="dashboard-orbit-node node-gemini"><img src="/assets/icons/gemini.svg" alt=""></span>
+            <span class="dashboard-orbit-node node-firebase"><img src="/assets/icons/firebase.svg" alt=""></span>
+            <span class="dashboard-orbit-node node-vercel"><img src="/assets/icons/vercel.svg" alt=""></span>
+          </div>
+          <div class="dashboard-stage-label"><span class="dashboard-stage-dot"></span><span>Un espacio para crear y programar</span></div>
+          <button class="dcx-motion-toggle dashboard-motion-toggle" type="button" data-motion-toggle aria-label="Pausar animaciones" aria-pressed="false"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
+        </div>
+
+      <!-- FAST LAUNCH SHORTCUTS CARDS -->
+      <div class="fast-launch-grid">
+        <a href="/Programar/crear-app" class="fast-launch-card card-code">
+          <div class="fast-launch-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <div class="fast-launch-info">
+            <h3>Editor Fullstack</h3>
+            <p>Genera apps en HTML5, CSS y JS con previsualización en vivo.</p>
+          </div>
+          <span class="fast-launch-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+        </a>
+
+        <a href="/docs/" class="fast-launch-card card-docs">
+          <div class="fast-launch-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+          </div>
+          <div class="fast-launch-info">
+            <h3>Docs &amp; Documentos</h3>
+            <p>Genera reportes Word, diapositivas PowerPoint y hojas Excel.</p>
+          </div>
+          <span class="fast-launch-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+        </a>
+
+        <a href="/Published-apps/" class="fast-launch-card card-apps">
+          <div class="fast-launch-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+            </svg>
+          </div>
+          <div class="fast-launch-info">
+              <h3>Apps Públicas</h3>
+              <p>Explora y accede a todas las apps públicas creadas por la comunidad.</p>
+          </div>
+          <span class="fast-launch-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+        </a>
+      </div>
+
+      <!-- USER RECENT APPS SECTION -->
+      <div id="userProjectsSection" class="projects-section projects-section-premium">
+        <div class="section-header-premium">
+          <div class="section-header-left">
+            <div class="section-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+            </div>
+            <div>
+              <h2>Apps y Proyectos Recientes</h2>
+              <p class="text-xs text-slate-400" id="recentAppsCount">0 apps</p>
+            </div>
+          </div>
+          <div class="section-header-right">
+            <a href="/Apps/" class="section-view-all-link">
+              <span>Ver todas las apps</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+            <button id="createAppHeaderBtn" class="create-app-btn-premium">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span>Crear App</span>
+            </button>
+          </div>
+        </div>
+        
+        <div id="userProjectsGrid" class="projects-grid projects-grid-premium"></div>
+        
+        <div id="userProjectsEmpty" class="empty-state-premium">
+          <div class="empty-state-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M12 8v8M8 12h8"/>
+            </svg>
+          </div>
+          <div class="empty-state-content">
+            <h3 id="emptyStateTitle">Aún no tienes aplicaciones creadas</h3>
+            <p id="emptyStateDescription">Empieza describiendo una idea en el cuadro superior o usa el editor fullstack.</p>
+          </div>
+          <button id="createFirstAppBtn" class="empty-state-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span id="createFirstAppBtnText">Crear Primera App</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- USER RECENT DOCS SECTION -->
+      <div id="recentDocsSection" class="projects-section projects-section-premium mt-8">
+        <div class="section-header-premium">
+          <div class="section-header-left">
+            <div class="section-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </div>
+            <div>
+              <h2>Documentos y Archivos Recientes</h2>
+              <p class="text-xs text-slate-400" id="recentDocsCount">0 documentos</p>
+            </div>
+          </div>
+          <div class="section-header-right">
+            <a href="/docs/" class="section-view-all-link">
+              <span>Abrir Docs</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+            <button id="createDocHeaderBtn" class="create-app-btn-premium">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span>Generar Docs</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="recentDocsList" class="projects-grid projects-grid-premium"></div>
+
+        <div id="recentDocsEmpty" class="empty-state empty-state-premium">
+          <div class="empty-state-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+          </div>
+          <div class="empty-state-content">
+            <h3>Aún no has generado documentos</h3>
+            <p>Genera presentaciones PowerPoint, hojas de cálculo Excel y reportes Word en segundos.</p>
+          </div>
+          <button id="createDocEmptyBtn" type="button" class="create-app-btn-premium">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span>Generar Documento</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- DASHBOARD FOOTER -->
+      <footer class="dashboard-footer">
+        <div class="dashboard-footer-content">
+          <div class="dashboard-footer-brand">
+            <div class="footer-logo">
+              <img src="/Images/DevCenter.png" alt="DevCenterX" width="20" height="20">
+            </div>
+            <span>DevCenterX &copy; 2026. Todos los derechos reservados.</span>
+          </div>
+
+          <div class="dashboard-footer-links">
+            <a href="terminos-de-servicio/">Términos de Servicio</a>
+            <a href="politica-de-privacidad/">Política de Privacidad</a>
+            <a href="eliminacion-datos/">Eliminación de Datos</a>
+            <a href="https://wa.me/15551844455" target="_blank" rel="noopener" class="footer-whatsapp">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+              </svg>
+              <span>Soporte WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="script.js?v=5.0"></script>
+<script src="/scripts/ambient-ui.js" defer></script>
+</body>
+</html>

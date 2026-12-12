@@ -136,6 +136,9 @@ function showToast(msg, type = 'success') {
 // ── Init ─────────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', async () => {
 
+  const authenticatedUser = await (window.DCX_REQUIRE_AUTH || Promise.resolve(null));
+  if (!authenticatedUser) return;
+
   // Validate the persisted Firebase session; localStorage markers are only UI hints.
   try {
     const { user } = await getFirestoreWithAuth();

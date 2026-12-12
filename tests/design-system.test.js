@@ -9,7 +9,14 @@ const css = readFileSync(new URL('../styles/design-system.css', import.meta.url)
 const moduleCss = readFileSync(new URL('../styles/module-polish.css', import.meta.url), 'utf8');
 const chatCss = readFileSync(new URL('../chat/style.css', import.meta.url), 'utf8');
 const dashboard = readFileSync(new URL('../script.js', import.meta.url), 'utf8');
-const dashboardHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const dashboardHtml = readFileSync(new URL('../dashboard/index.html', import.meta.url), 'utf8');
+const homeHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const editorHtml = readFileSync(new URL('../Programar/index.html', import.meta.url), 'utf8');
+const editorScript = readFileSync(new URL('../Programar/script.js', import.meta.url), 'utf8');
+const editorCreateHtml = readFileSync(new URL('../Programar/crear-app/index.html', import.meta.url), 'utf8');
+const editorCreateScript = readFileSync(new URL('../Programar/crear-app/script.js', import.meta.url), 'utf8');
+const firebaseGate = readFileSync(new URL('../scripts/require-firebase-auth.js', import.meta.url), 'utf8');
+const vercelConfig = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
 const landing = readFileSync(new URL('../agent.js', import.meta.url), 'utf8');
 const landingCss = readFileSync(new URL('../agent.css', import.meta.url), 'utf8');
 const motionCss = readFileSync(new URL('../styles/live-motion.css', import.meta.url), 'utf8');
@@ -17,7 +24,8 @@ const landingWorkspaceCss = readFileSync(new URL('../styles/landing-workspace.cs
 const interactiveWorkspaceCss = readFileSync(new URL('../styles/interactive-workspace.css', import.meta.url), 'utf8');
 const interactiveWorkspaceJs = readFileSync(new URL('../interactive-workspace.js', import.meta.url), 'utf8');
 const creatorHtml = readFileSync(new URL('../Programar/crear-app/index.html', import.meta.url), 'utf8');
-const landingHtml = readFileSync(new URL('../agent.html', import.meta.url), 'utf8');
+const landingHtml = homeHtml;
+const legacyLandingHtml = readFileSync(new URL('../agent.html', import.meta.url), 'utf8');
 const faviconSvg = readFileSync(new URL('../favicon.svg', import.meta.url), 'utf8');
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -255,18 +263,56 @@ test('favicon artwork uses the original transparent brand mark without a forced 
   assert.match(faviconSvg, /<image[^>]*href=\"\/Images\/DevCenter\.png\"/);
 });
 
-test('landing feature cards, shortcuts and preview controls navigate to real routes', () => {
-  for (const route of ['/Programar/', '/chat/', '/docs/', '/Published-apps/', '/Programar/crear-app/']) {
-    assert.ok(landingHtml.includes('href="' + route + '"'), 'Missing landing shortcut: ' + route);
+test('public landing shortcuts stay out of the protected editor and use account entry points', () => {
+  for (const route of ['/login/', '/create/', '/chat/', '/docs/', '/Published-apps/']) {
+    assert.ok(homeHtml.includes('href="' + route + '"'), 'Missing public route: ' + route);
   }
+  assert.doesNotMatch(homeHtml, /href="\/Programar(?:\/|["?])/);
+  assert.doesNotMatch(landingHtml, /href="\/Programar(?:\/|["?])/);
+  assert.match(homeHtml, /href="\/login\/"/);
+  assert.match(homeHtml, /href="\/create\/"/);
   assert.match(landingHtml, /class="capability-feature capability-feature--chat" href="\/chat\/"/);
   assert.match(landingHtml, /class="capability-feature capability-feature--docs" href="\/docs\/"/);
   assert.match(landingHtml, /class="workflow-track-step"/);
-  assert.match(landingHtml, /href="\/Programar\/crear-app\/"/);
+  assert.match(landingHtml, /href="\/create\/"/);
   assert.match(landingHtml, /href="#ejemplos"/);
   assert.match(landingHtml, /data-suite-nav="programar"/);
   assert.match(landingHtml, /data-suite-nav="chat"/);
   assert.match(landingHtml, /data-suite-nav="docs"/);
+});
+
+test('root is the canonical public landing and /agent.html permanently resolves to it', () => {
+  assert.match(homeHtml, /rel="canonical" href="https:\/\/devcenterx-agent\.vercel\.app\/"/);
+  assert.doesNotMatch(homeHtml, /agent\.html/);
+  assert.match(legacyLandingHtml, /http-equiv="refresh" content="0;url=\/"/);
+  assert.match(legacyLandingHtml, /window\.location\.replace\('\/'\)/);
+  assert.ok(vercelConfig.redirects.some(rule => rule.source === '/agent.html' && rule.destination === '/' && rule.permanent));
+  assert.match(dashboardHtml, /canonical" href="https:\/\/devcenterx-agent\.vercel\.app\/dashboard\//);
+  assert.match(dashboardHtml, /require-firebase-auth\.js/);
+});
+
+test('editor and project creation routes wait for a real Firebase Auth user before showing or booting', () => {
+  for (const html of [editorHtml, editorCreateHtml]) {
+    assert.match(html, /data-dcx-auth-state="checking"/);
+    assert.match(html, /src="\/scripts\/require-firebase-auth\.js"/);
+    assert.match(html, /data-dcx-auth-state="checking"\]\s*body\s*\{\s*visibility:\s*hidden;/);
+  }
+  assert.match(firebaseGate, /onAuthStateChanged/);
+  assert.match(firebaseGate, /user\.getIdToken\(\)/);
+  assert.match(firebaseGate, /if \(!user \|\| !user\.uid\) return redirectToLogin\(\)/);
+  assert.match(firebaseGate, /searchParams\.set\('next', destination/);
+  assert.match(editorScript, /await \(window\.DCX_REQUIRE_AUTH \|\| Promise\.resolve\(null\)\)/);
+  assert.match(editorCreateScript, /await \(window\.DCX_REQUIRE_AUTH \|\| Promise\.resolve\(null\)\)/);
+  assert.doesNotMatch(firebaseGate, /localStorage\.getItem\('devcenter_isLoggedIn'\)/);
+});
+
+test('login and signup return to a safe requested editor route after Firebase sign-in', () => {
+  for (const path of ['../login/index.html', '../create/index.html']) {
+    const html = readFileSync(new URL(path, import.meta.url), 'utf8');
+    assert.match(html, /DCX_getPostAuthDestination/);
+    assert.match(html, /target\.origin !== window\.location\.origin/);
+    assert.match(html, /window\.location\.replace\(.*DCX_getPostAuthDestination\(\)/);
+  }
 });
 
 
@@ -287,4 +333,17 @@ test('landing lower page has distinct capability, workflow, example, FAQ and clo
   assert.match(landingHtml, /href="\/styles\/landing-remodel.css"/);
   assert.doesNotMatch(landingHtml, /class="landing-section tools-section"/);
   assert.match(landingHtml, /aria-controls="faq-answer-1"/);
+});
+
+
+test('robots and sitemap exclude authenticated workspace routes', () => {
+  const robots = readFileSync(new URL('../robots.txt', import.meta.url), 'utf8');
+  const sitemap = readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
+  assert.ok(vercelConfig.headers.some(rule => rule.source === '/Programar/(.*)' && rule.headers.some(header => header.key === 'Cache-Control' && header.value === 'no-store')));
+  assert.ok(vercelConfig.headers.some(rule => rule.source === '/dashboard/(.*)' && rule.headers.some(header => header.key === 'Cache-Control' && header.value === 'no-store')));
+  for (const path of ['/Programar/', '/dashboard/', '/agent.html']) {
+    assert.match(robots, new RegExp('Disallow: ' + path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.doesNotMatch(sitemap, new RegExp(path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
+  assert.match(sitemap, /<loc>https:\/\/devcenterx-agent\.vercel\.app\/<\/loc>/);
 });

@@ -201,6 +201,19 @@
   <meta name="apple-mobile-web-app-title" content="DevCenterX">
 
   <meta name="color-scheme" content="light dark">
+  <script>
+    window.DCX_getPostAuthDestination = function () {
+      const fallback = "/dashboard/";
+      const requested = new URLSearchParams(window.location.search).get("next");
+      if (!requested || !requested.startsWith("/") || requested.startsWith("//") || requested.includes("\\")) return fallback;
+      try {
+        const target = new URL(requested, window.location.origin);
+        if (target.origin !== window.location.origin) return fallback;
+        if (!(target.pathname === "/dashboard/" || target.pathname === "/dashboard" || target.pathname.startsWith("/Programar/"))) return fallback;
+        return target.pathname + target.search + target.hash;
+      } catch { return fallback; }
+    };
+  </script>
 </head>
   <script>
     (function(){
@@ -752,7 +765,7 @@ function attachEventListeners() {
           const result = await signInWithEmailAndPassword(auth, email, password);
           await saveUserData(result.user, 'email');
           NotificationSystem.success('¡Bienvenido!');
-          setTimeout(() => { window.location.href = '/'; }, 800);
+          setTimeout(() => { window.location.replace(window.DCX_getPostAuthDestination()); }, 800);
         } catch (error) {
           handleAuthError(error);
           setButtonLoading(submitBtn, false);
@@ -776,7 +789,7 @@ function attachEventListeners() {
           const result = await signInWithPopup(auth, provider);
           await saveUserData(result.user, 'google');
           NotificationSystem.success('¡Sesión iniciada!');
-          setTimeout(() => { window.location.href = '/'; }, 800);
+          setTimeout(() => { window.location.replace(window.DCX_getPostAuthDestination()); }, 800);
         } catch (error) {
           if (error.code !== 'auth/popup-blocked') handleAuthError(error);
           setButtonLoading(googleBtn, false);
@@ -800,7 +813,7 @@ function attachEventListeners() {
           const result = await signInWithPopup(auth, provider);
           await saveUserData(result.user, 'github');
           NotificationSystem.success('¡Sesión iniciada!');
-          setTimeout(() => { window.location.href = '/'; }, 800);
+          setTimeout(() => { window.location.replace(window.DCX_getPostAuthDestination()); }, 800);
         } catch (error) {
           if (error.code !== 'auth/popup-blocked') handleAuthError(error);
           setButtonLoading(githubBtn, false);
@@ -813,7 +826,7 @@ function attachEventListeners() {
     if (backBtn) {
       backBtn.addEventListener('click', function(e) {
         e.preventDefault();
-        window.location.href = '/agent.html';
+        window.location.href = '/';
       });
       console.log('[LOGIN] ✅ Back button listener attached');
     }

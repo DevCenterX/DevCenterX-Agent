@@ -1,20 +1,27 @@
 User-agent: *
+Disallow: /agent.html
+Disallow: /dashboard/
+Disallow: /Programar/
+Disallow: /api/
+Disallow: /admin/
 Allow: /
 Allow: /index.html
-Allow: /agent.html
 Allow: /login/
 Allow: /create/
 Allow: /Apps/
 Allow: /terminos-de-servicio/
 Allow: /politica-de-privacidad/
-Disallow: /api/
-Disallow: /admin/
-Sitemap: https://devcenterx-agent.vercel.app/sitemap.xml
 
-# Google
 User-agent: Googlebot
-Allow: /
+Disallow: /agent.html
+Disallow: /dashboard/
+Disallow: /Programar/
+Disallow: /api/
 
-# Bing
 User-agent: Bingbot
-Allow: /
+Disallow: /agent.html
+Disallow: /dashboard/
+Disallow: /Programar/
+Disallow: /api/
+
+Sitemap: https://devcenterx-agent.vercel.app/sitemap.xml

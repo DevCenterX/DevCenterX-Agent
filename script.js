@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (error) {
         console.warn('Error al limpiar datos de sesión:', error);
       }
-      window.location.replace('/agent.html');
+      window.location.replace('/');
     }
   }
 

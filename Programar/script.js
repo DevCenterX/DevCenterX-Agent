@@ -2492,6 +2492,9 @@ function setupAgentPanel(){
 
 // ==================== INIT ====================
 document.addEventListener('DOMContentLoaded', async function init(){
+    const authenticatedUser = await (window.DCX_REQUIRE_AUTH || Promise.resolve(null));
+    if (!authenticatedUser) return;
+
     // Show loading bar briefly while the UI shell is built
     const loadingBar = document.getElementById('loadingBar');
     const progressBar = document.getElementById('loadingProgressBar');
