@@ -210,8 +210,8 @@
     const appTemplates = {
       dashboard: {
         title: 'Panel de proyectos',
-        description: 'Resumen de tareas, progreso y actividad.',
-        html: '<!doctype html><html lang="es"><meta charset="utf-8"><style>body{margin:0;padding:24px;font:14px system-ui;background:#f4f7fb;color:#172337}header{display:flex;justify-content:space-between;align-items:center}small{color:#728096}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.cards div{padding:15px;border:1px solid #e1e7ef;border-radius:10px;background:white}strong{display:block;font-size:25px;margin-top:8px;color:#216bd5}</style><header><b>Mi proyecto</b><small>Vista de ejemplo</small></header><section class="cards"><div>Proyectos<strong>12</strong></div><div>Completados<strong>84%</strong></div><div>Actividad<strong>246</strong></div></section></html>'
+        description: 'Una vista de muestra para organizar proyectos.',
+        html: '<!doctype html><html lang="es"><meta charset="utf-8"><style>body{margin:0;padding:24px;font:14px system-ui;background:#f4f7fb;color:#172337}header{display:flex;justify-content:space-between;align-items:center;gap:12px}small{color:#728096}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}.cards div{min-width:0;padding:15px;border:1px solid #e1e7ef;border-radius:10px;background:white}strong{display:block;font-size:17px;margin-top:8px;color:#216bd5}</style><header><b>Proyectos de muestra</b><small>Contenido ficticio</small></header><section class="cards"><div><small>01 · WEB</small><strong>Portfolio</strong></div><div><small>02 · APP</small><strong>Gestión</strong></div><div><small>03 · UI</small><strong>Identidad</strong></div></section></html>'
       },
       portfolio: {
         title: 'Portfolio creativo',

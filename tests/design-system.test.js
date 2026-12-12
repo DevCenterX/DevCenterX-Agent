@@ -21,6 +21,7 @@ const landing = readFileSync(new URL('../agent.js', import.meta.url), 'utf8');
 const landingCss = readFileSync(new URL('../agent.css', import.meta.url), 'utf8');
 const motionCss = readFileSync(new URL('../styles/live-motion.css', import.meta.url), 'utf8');
 const landingWorkspaceCss = readFileSync(new URL('../styles/landing-workspace.css', import.meta.url), 'utf8');
+const landingExcellenceCss = readFileSync(new URL('../styles/landing-excellence.css', import.meta.url), 'utf8');
 const interactiveWorkspaceCss = readFileSync(new URL('../styles/interactive-workspace.css', import.meta.url), 'utf8');
 const interactiveWorkspaceJs = readFileSync(new URL('../interactive-workspace.js', import.meta.url), 'utf8');
 const creatorHtml = readFileSync(new URL('../Programar/crear-app/index.html', import.meta.url), 'utf8');
@@ -121,7 +122,7 @@ test('legal pages wrap their navigation controls on narrow mobile screens', () =
 
 test('public landing clearly explains the product and offers a direct start action', () => {
   assert.match(landingHtml, /data-dcx-layout="landing"/);
-  assert.match(landingHtml, /<h1 id="heroTitle">Convierte una idea en una aplicación que puedas probar<\/h1>/);
+  assert.match(landingHtml, /<h1 id="heroTitle">Convierte tu idea en una app web.<\/h1>/);
   assert.match(landingHtml, /class="button-primary" href="\/create\/"/);
   assert.match(landingHtml, /href="#funciones"/);
   assert.match(landingHtml, /href="#flujo"/);
@@ -131,6 +132,8 @@ test('public landing clearly explains the product and offers a direct start acti
 test('landing product preview explains the complete request-to-result flow and keeps FAQ controls accessible', () => {
   assert.match(landingHtml, /href="\/styles\/landing-workspace.css"/);
   assert.match(landingHtml, /class="demo-suite-sidebar"/);
+  assert.match(landingHtml, /href="\/styles\/landing-excellence.css"/);
+  assert.match(landingExcellenceCss, /demo-flow-prompt \{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(landingHtml, /class="demo-suite-content" data-suite-content/);
   assert.match(landingHtml, /data-suite-shell/);
   for (const view of ['inicio', 'programar', 'chat', 'docs', 'apps']) {
@@ -319,6 +322,9 @@ test('login and signup return to a safe requested editor route after Firebase si
 test('landing lower page has distinct capability, workflow, example, FAQ and closing sections', () => {
   assert.match(landingHtml, /class="lower-wrap lower-tech-layout"/);
   assert.match(landingHtml, /class="capability-bento"/);
+  assert.match(landingHtml, /class="demo-flow-grid"/);
+  assert.match(landingHtml, /Petición de ejemplo/);
+  assert.match(landingHtml, /Muestra visual con datos ficticios/);
   assert.equal((landingHtml.match(/class="capability-feature(?: [^"]*)?"/g) || []).length, 3);
   assert.doesNotMatch(landingHtml, /capability-feature--publish/);
   assert.match(landingHtml, /class="workflow-track"/);

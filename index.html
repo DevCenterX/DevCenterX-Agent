@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="google-site-verification" content="s58vqf8ELxo0LaSObVfyLFs17qJAKJ1H7o7uvfCNH9g">
-  <title>DevCenterX — Crea aplicaciones desde una conversación</title>
-  <meta name="description" content="Crea aplicaciones, trabaja con código, resuelve dudas técnicas y genera documentos desde DevCenterX.">
+  <title>DevCenterX — Crea, edita y prueba aplicaciones</title>
+  <meta name="description" content="Describe tu idea, crea una aplicación web, edita el código y prueba el resultado desde DevCenterX.">
   <meta name="robots" content="index, follow">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
@@ -14,13 +14,13 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://devcenterx-agent.vercel.app/">
   <meta property="og:site_name" content="DevCenterX">
-  <meta property="og:title" content="DevCenterX — Crea aplicaciones desde una conversación">
-  <meta property="og:description" content="Describe lo que quieres crear, trabaja con el código y revisa tu proyecto desde un mismo espacio.">
+  <meta property="og:title" content="DevCenterX — Crea, edita y prueba aplicaciones">
+  <meta property="og:description" content="Describe tu idea, crea una aplicación web, edita el código y prueba el resultado desde DevCenterX.">
   <meta property="og:image" content="https://devcenterx-agent.vercel.app/Images/dcx-workspace-scene.svg">
   <meta property="og:locale" content="es_MX">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="DevCenterX — Crea aplicaciones desde una conversación">
-  <meta name="twitter:description" content="Programa, conversa con IA y prepara documentos desde DevCenterX.">
+  <meta name="twitter:title" content="DevCenterX — Crea, edita y prueba aplicaciones">
+  <meta name="twitter:description" content="Describe tu idea, crea una aplicación web y prueba el resultado desde un mismo espacio.">
   <meta name="twitter:image" content="https://devcenterx-agent.vercel.app/Images/dcx-workspace-scene.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="/styles/landing-workspace.css">
   <link rel="stylesheet" href="/styles/interactive-workspace.css">
   <link rel="stylesheet" href="/styles/landing-remodel.css">
+  <link rel="stylesheet" href="/styles/landing-excellence.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="mask-icon" href="/favicon.svg" color="#F0443B">
@@ -82,20 +83,16 @@
     <section class="landing-hero" id="inicio" aria-labelledby="heroTitle">
       <div class="landing-hero-inner">
         <div class="hero-copy" data-enter>
-          <p class="hero-kicker"><span class="hero-kicker-mark" aria-hidden="true"></span> Espacio de trabajo con IA</p>
-          <h1 id="heroTitle">Convierte una idea en una aplicación que puedas probar</h1>
-          <p class="hero-lead">Describe lo que necesitas, trabaja con el código y revisa el resultado desde DevCenterX. También puedes conversar con IA y preparar documentos en el mismo espacio.</p>
+          <p class="hero-kicker"><span class="hero-kicker-mark" aria-hidden="true"></span> Editor web con IA</p>
+          <h1 id="heroTitle">Convierte tu idea en una app web.</h1>
+          <p class="hero-lead">Descríbela, edita el código y prueba el resultado desde el navegador.</p>
 
           <div class="hero-actions">
-            <a class="button-primary" href="/create/">Crear mi cuenta <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="button-secondary" href="#funciones">Explorar funciones</a>
+            <a class="button-primary" href="/create/">Crear cuenta <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="button-secondary" href="#ejemplos">Ver ejemplos</a>
           </div>
 
-          <nav class="hero-capabilities" aria-label="Accesos rápidos">
-            <a href="/login/"><i class="fa-solid fa-code" aria-hidden="true"></i> Programación · con cuenta</a>
-            <a href="/chat/"><i class="fa-regular fa-comments" aria-hidden="true"></i> Chat con IA</a>
-            <a href="/docs/"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Documentos</a>
-          </nav>
+          <p class="hero-browser-note"><i class="fa-solid fa-globe" aria-hidden="true"></i> Funciona desde tu navegador</p>
         </div>
 
         <div class="hero-product" data-enter>
@@ -105,7 +102,7 @@
                 <img src="/Images/DevCenter.png" alt="" width="21" height="21">
                 <span>DevCenterX</span>
                 <span class="product-window-divider">/</span>
-                <span class="product-project-name">Mi proyecto</span>
+                <span class="product-project-name">Demo interactiva</span>
               </div>
             </div>
 
@@ -133,47 +130,89 @@
                 </div>
 
                 <div class="demo-suite-content" data-suite-content>
-  <section class="demo-suite-view" data-suite-panel="inicio" aria-labelledby="demoHomeTitle">
+  <section class="demo-suite-view demo-suite-home" data-suite-panel="inicio" aria-labelledby="demoHomeTitle">
     <header class="demo-view-heading">
       <div class="demo-view-heading-copy">
-        <p class="demo-view-kicker">WORKSPACE</p>
-        <h2 id="demoHomeTitle">Todo tu trabajo, aquí</h2>
-        <p>Una sola petición. Todas tus herramientas.</p>
+        <p class="demo-view-kicker">DEL MENSAJE AL RESULTADO</p>
+        <h2 id="demoHomeTitle">Una petición. Una app lista para probar.</h2>
+        <p>Así se ve el proceso dentro de DevCenterX.</p>
       </div>
-      <span class="demo-view-note">Tu espacio</span>
+      <span class="demo-view-note">Ejemplo interactivo</span>
     </header>
 
-    <form class="demo-request-form" data-demo-request-form>
-      <span class="demo-request-icon" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
-      <input type="text" name="request" aria-label="Describe lo que quieres crear" placeholder="¿Qué quieres crear hoy?" required>
-      <button class="demo-suite-button demo-suite-button--primary" type="submit">Crear <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-    </form>
+    <div class="demo-flow-grid">
+      <article class="demo-flow-request" aria-label="Petición de ejemplo y pasos">
+        <div class="demo-flow-user-message">
+          <span class="demo-flow-avatar" aria-hidden="true"><i class="fa-regular fa-user"></i></span>
+          <div>
+            <small>Petición de ejemplo</small>
+            <p>Quiero un portfolio para mostrar mis proyectos y servicios.</p>
+          </div>
+        </div>
 
-    <div class="demo-stat-grid" aria-label="Resumen del espacio">
-      <div class="demo-stat"><span>Proyectos</span><strong>12</strong><small>+3 este mes</small></div>
-      <div class="demo-stat"><span>Completados</span><strong>84%</strong><small>+8.2%</small></div>
-      <div class="demo-stat"><span>Actividad</span><strong>246</strong><small>Esta semana</small></div>
-    </div>
+        <ol class="demo-flow-steps" aria-label="Pasos completados de la demostración">
+          <li>
+            <span class="demo-flow-step-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+            <span><strong>Estructura creada</strong><small>Secciones y navegación</small></span>
+            <small class="demo-flow-step-state">Listo</small>
+          </li>
+          <li>
+            <span class="demo-flow-step-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+            <span><strong>Diseño preparado</strong><small>Estilos adaptables</small></span>
+            <small class="demo-flow-step-state">Listo</small>
+          </li>
+          <li>
+            <span class="demo-flow-step-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+            <span><strong>Vista previa disponible</strong><small>Resultado para revisar</small></span>
+            <small class="demo-flow-step-state">Listo</small>
+          </li>
+        </ol>
 
-    <p class="demo-section-label">Abre una herramienta</p>
-    <div class="demo-quick-grid">
-      <button class="demo-suite-action" type="button" data-suite-go="programar">
-        <span class="demo-action-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
-        <span><strong>Programar</strong><small>Edita y ejecuta código</small></span>
-      </button>
-      <button class="demo-suite-action" type="button" data-suite-go="chat">
-        <span class="demo-action-icon"><i class="fa-regular fa-comments" aria-hidden="true"></i></span>
-        <span><strong>Chat IA</strong><small>Prueba una conversación</small></span>
-      </button>
-      <button class="demo-suite-action" type="button" data-suite-go="docs">
-        <span class="demo-action-icon"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></span>
-        <span><strong>Docs</strong><small>Edita y descarga archivos</small></span>
-      </button>
-      <button class="demo-suite-action" type="button" data-suite-go="apps">
-        <span class="demo-action-icon"><i class="fa-solid fa-grip" aria-hidden="true"></i></span>
-        <span><strong>Mis apps</strong><small>Explora tus proyectos</small></span>
-      </button>
+        <form class="demo-request-form demo-flow-prompt" data-demo-request-form>
+          <label for="demoRequestInput">Prueba otra petición</label>
+          <div class="demo-flow-prompt-row">
+            <span class="demo-request-icon" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <input id="demoRequestInput" type="text" name="request" aria-label="Escribe una petición de ejemplo" placeholder="Describe una idea" required>
+            <button class="demo-suite-button demo-suite-button--primary" type="submit">Probar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </div>
+          <small class="demo-flow-note">La interacción usa respuestas de muestra; no inicia una generación real.</small>
+        </form>
+      </article>
+
+      <article class="demo-flow-result" aria-label="Resultado de ejemplo: portfolio creativo">
+        <header class="demo-flow-result-head">
+          <div><span class="demo-flow-result-label">RESULTADO</span><strong>Portfolio creativo</strong></div>
+          <span class="demo-flow-ready"><i aria-hidden="true"></i> Vista previa</span>
+        </header>
+        <div class="demo-result-browser">
+          <div class="demo-result-browser-bar" aria-hidden="true">
+            <span></span><span></span><span></span><small>mi-portfolio.devcenterx.app</small>
+          </div>
+          <div class="demo-result-site">
+            <nav class="demo-result-site-nav" aria-label="Navegación de la muestra">
+              <strong><span>DC</span> Alex Rivera</strong>
+              <span>Proyectos</span><span>Sobre mí</span><span>Contacto</span>
+            </nav>
+            <div class="demo-result-site-hero">
+              <small>PORTFOLIO · DESARROLLO CREATIVO</small>
+              <h3>Ideas que se convierten en proyectos.</h3>
+              <p>Diseño y desarrollo experiencias digitales claras, útiles y cuidadas.</p>
+              <span>Ver proyectos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="demo-result-projects" aria-label="Proyectos de muestra">
+              <div><span class="demo-result-project-art demo-result-project-art--one"></span><small>01 · WEB</small><strong>Estudio creativo</strong></div>
+              <div><span class="demo-result-project-art demo-result-project-art--two"></span><small>02 · PRODUCTO</small><strong>Panel de gestión</strong></div>
+              <div><span class="demo-result-project-art demo-result-project-art--three"></span><small>03 · DISEÑO</small><strong>Identidad visual</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-flow-result-actions">
+          <button class="demo-suite-button demo-suite-button--primary" type="button" data-suite-go="programar"><i class="fa-solid fa-code" aria-hidden="true"></i> Ver el código</button>
+          <button class="demo-suite-button" type="button" data-suite-go="apps">Probar otra plantilla</button>
+        </div>
+      </article>
     </div>
+    <p class="demo-flow-disclaimer"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Muestra visual con datos ficticios. Las plantillas no se guardan ni se publican.</p>
   </section>
 
   <section class="demo-suite-view" data-suite-panel="programar" aria-labelledby="demoCodeTitle" hidden>
@@ -396,9 +435,9 @@ En desarrollo.</textarea>
         <header class="lower-section-heading">
           <div>
             <p class="lower-kicker"><span></span> Construye a tu manera</p>
-            <h2 id="functionsTitle">De una idea a algo que funciona</h2>
+            <h2 id="functionsTitle">Herramientas para cada etapa del proyecto</h2>
           </div>
-          <p>Las herramientas trabajan juntas para que puedas crear, revisar y continuar sin perder el hilo.</p>
+          <p>Crea con IA, revisa el resultado y trabaja con tus archivos desde el mismo lugar.</p>
         </header>
 
         <div class="capability-bento">
@@ -463,9 +502,9 @@ En desarrollo.</textarea>
         <header class="lower-section-heading lower-section-heading--flow">
           <div>
             <p class="lower-kicker"><span></span> Un proceso conectado</p>
-            <h2 id="workflowTitle">Cada paso te acerca al resultado</h2>
+            <h2 id="workflowTitle">Describe, construye y continúa</h2>
           </div>
-          <p>Empieza con lo que tienes. DevCenterX te permite seguir construyendo sobre ello.</p>
+          <p>Tu idea pasa a código, una vista previa y un proyecto que puedes retomar.</p>
         </header>
         <ol class="workflow-track">
           <li class="workflow-track-step">
@@ -489,15 +528,15 @@ En desarrollo.</textarea>
         <header class="lower-section-heading">
           <div>
             <p class="lower-kicker"><span></span> Para empezar más rápido</p>
-            <h2 id="examplesTitle">Mira lo que puedes construir</h2>
+            <h2 id="examplesTitle">Plantillas que puedes abrir y editar</h2>
           </div>
-          <p>Abre una muestra y pruébala en tu espacio de trabajo, sin salir de esta página.</p>
+          <p>Explora tres ejemplos y abre sus vistas previas aquí mismo.</p>
         </header>
         <div class="example-grid">
           <article class="example-card example-card--dashboard">
             <div class="example-preview example-preview--dashboard" aria-hidden="true">
-              <div class="example-preview-header"><span>Panel de proyectos</span><i class="fa-solid fa-ellipsis"></i></div>
-              <div class="example-metric-row"><span><small>Proyectos</small><b>12</b></span><span><small>Completados</small><b>84%</b></span><span><small>Actividad</small><b>246</b></span></div>
+              <div class="example-preview-header"><span>Panel de proyectos · muestra</span><i class="fa-solid fa-ellipsis"></i></div>
+              <div class="example-metric-row"><span><small>Tipo</small><b>Portfolio</b></span><span><small>Sección</small><b>Proyectos</b></span><span><small>Estado</small><b>Demo</b></span></div>
               <div class="example-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
             </div>
             <div class="example-card-copy"><span>Plantilla 01</span><h3>Panel de proyectos</h3><p>Un resumen visual para seguir el avance de tu trabajo.</p><button type="button" data-workspace-example="dashboard">Abrir en el panel <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
@@ -526,7 +565,7 @@ En desarrollo.</textarea>
       <div class="lower-wrap faq-layout">
         <div class="faq-intro">
           <p class="lower-kicker"><span></span> Dudas frecuentes</p>
-          <h2 id="faqTitle">Lo que conviene saber antes de empezar</h2>
+          <h2 id="faqTitle">Respuestas antes de empezar</h2>
           <p>Una guía rápida para orientarte dentro de DevCenterX.</p>
           <a class="lower-text-link" href="/create/">Crear una cuenta <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
@@ -556,7 +595,7 @@ En desarrollo.</textarea>
         <div class="lower-close-mark" aria-hidden="true"><img src="/Images/DevCenter.png" alt="" width="44" height="44"></div>
         <div class="lower-close-copy">
           <p class="lower-kicker"><span></span> Tu espacio empieza aquí</p>
-          <h2 id="closeTitle">Tienes una idea. Vamos a construirla.</h2>
+          <h2 id="closeTitle">Empieza a construir tu próxima app.</h2>
           <p>Abre tu espacio de trabajo y convierte el siguiente paso en algo tangible.</p>
         </div>
         <a class="button-primary lower-close-button" href="/create/">Crear mi cuenta <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -606,7 +645,7 @@ En desarrollo.</textarea>
       <div class="footer-directory-bottom">
         <span>© 2026 DevCenterX</span>
         <a href="https://github.com/DevCenterX/DevCenterX-Agent" target="_blank" rel="noopener noreferrer">Código fuente <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-        <a href="https://devcenterx-agent.vercel.app/" target="_blank" rel="noopener noreferrer">Sitio oficial <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        <a href="https://devcenterx.vercel.app/" target="_blank" rel="noopener noreferrer">Sitio oficial <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
         <span>Hecho para crear.</span>
       </div>
     </div>
