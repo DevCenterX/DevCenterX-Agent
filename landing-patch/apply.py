@@ -20,7 +20,7 @@ def strip_prior_patches(h):
         '              <a class="button button-secondary" href="/ecosistemas.html">Ecosistemas <span aria-hidden="true">\u2197</span></a>\n',
         "")
     h = re.sub(
-        r'    <section class="eco-section[^>]*id="ecosistemas"[^>]*>.*?(?=    <section class="timeline-section)',
+        r'    <section class="eco-section[^>]*id="ecosistemas"[^>]*>.*?(?=    <section class="(?:timeline|social)-section)',
         "", h, count=1, flags=re.S)
     return h
 
@@ -38,11 +38,45 @@ def main():
     p = LANDING / "index.html"
     h = strip_prior_patches(p.read_text(encoding="utf-8"))
     h = h.replace('        <a href="/tareas.html">Tareas</a>\n', "")
-    h = h.replace('        <a href="#proyectos">Proyectos</a>\n',
-                  '        <a href="#proyectos">Proyectos</a>\n        <a href="/ecosistemas.html">Ecosistemas</a>\n', 1)
+
+    # Home simple y directo: navegación corta, textos breves y menos secciones.
+    short_nav = (
+        '        <a href="#nosotros">Nosotros</a>\n'
+        '        <a href="#proyectos">Proyectos</a>\n'
+        '        <a href="/ecosistemas.html">Ecosistemas</a>\n'
+        '        <a href="#redes">Redes</a>\n'
+    )
+    h = re.sub(
+        r'(<nav class="primary-nav" id="primary-nav"[^>]*>\n).*?(      </nav>)',
+        lambda m: m.group(1) + short_nav + m.group(2), h, count=1, flags=re.S)
+
     h = h.replace(
+        '<p class="hero-kicker"><span class="status-dot" aria-hidden="true"></span> Laboratorio independiente <span class="hero-kicker-divider" aria-hidden="true">/</span> Software \u00b7 Sistemas \u00b7 Experiencias</p>',
+        '<p class="hero-kicker"><span class="status-dot" aria-hidden="true"></span> Laboratorio independiente de desarrollo</p>')
+    h = h.replace(
+        '            <p class="hero-lede">Dise\u00f1amos y construimos software, herramientas y experiencias digitales para escritorio, Android y web. Cada proyecto nace de una necesidad concreta y mejora con pruebas reales.</p>\n',
+        '            <p class="hero-lede">Creamos software, herramientas y experiencias digitales para escritorio, Android y web.</p>\n')
+    h = h.replace(
+        '              <a class="button button-primary" href="#proyectos">Explorar proyectos <span aria-hidden="true">\u2197</span></a>\n'
         '              <a class="button button-secondary" href="#nosotros">Conocer el laboratorio <span aria-hidden="true">\u2192</span></a>\n',
-        '              <a class="button button-secondary" href="#nosotros">Conocer el laboratorio <span aria-hidden="true">\u2192</span></a>\n              <a class="button button-secondary" href="/ecosistemas.html">Ecosistemas <span aria-hidden="true">\u2197</span></a>\n', 1)
+        '              <a class="button button-primary" href="#proyectos">Ver proyectos <span aria-hidden="true">\u2197</span></a>\n'
+        '              <a class="button button-secondary" href="/ecosistemas.html">Ecosistemas <span aria-hidden="true">\u2197</span></a>\n')
+    h = re.sub(r'            <div class="hero-capabilities".*?</div>\n', '', h, count=1, flags=re.S)
+    h = re.sub(r'        <div class="hero-bottomline shell">.*?</div>\n', '', h, count=1, flags=re.S)
+
+    h = re.sub(r'          <p>El trabajo combina.*?</p>\n', '', h, count=1, flags=re.S)
+    h = h.replace('          <a class="text-link" href="#historia">Ver etapas del desarrollo <span aria-hidden="true">\u2197</span></a>\n', "")
+    h = re.sub(r'      <div class="shell principles">.*?\n      </div>\n', '', h, count=1, flags=re.S)
+
+    h = re.sub(r'        <div class="project-filters".*?\n        </div>\n\n', '', h, count=1, flags=re.S)
+    for project_name in ["Minador", "Empresa 3D", "Studio \u2014 Imagen y v\u00eddeo", "Agent-MEM"]:
+        h = re.sub(
+            r'          <article class="project-card"[^>]*>(?:(?!</article>).)*?<h3>' + re.escape(project_name) + r'</h3>.*?</article>\n\n',
+            '', h, count=1, flags=re.S)
+
+    h = re.sub(r'    <section class="timeline-section section-pad".*?(?=    <section class="closing-section">)', '', h, count=1, flags=re.S)
+    h = re.sub(r'    <section class="closing-section">.*?(?=    <section class="social-section)', '', h, count=1, flags=re.S)
+
     compact = (
         '    <section class="eco-section section-pad" id="ecosistemas" aria-labelledby="eco-title">\n'
         '      <div class="shell">\n'
@@ -57,11 +91,9 @@ def main():
         '      </div>\n'
         '    </section>\n\n'
     )
-    marker = '    <section class="timeline-section section-pad" id="historia"'
-    assert marker in h, "timeline marker not found"
+    marker = '    <section class="social-section section-pad" id="redes"'
+    assert marker in h, "social marker not found"
     h = h.replace(marker, compact + marker, 1)
-    h = h.replace('        <a class="button button-primary" href="#proyectos">Volver al portafolio <span aria-hidden="true">\u2191</span></a>',
-                  '        <a class="button button-primary" href="/">Volver al portafolio <span aria-hidden="true">\u2191</span></a>')
     p.write_text(h, encoding="utf-8")
 
     # --- Build ecosistemas.html ---
@@ -72,12 +104,7 @@ def main():
 
     nav_old = (
         '      <nav class="primary-nav" id="primary-nav" aria-label="Navegaci\u00f3n principal">\n'
-        '        <a href="#nosotros">Nosotros</a>\n'
-        '        <a href="#proyectos">Proyectos</a>\n'
-        '        <a href="/ecosistemas.html">Ecosistemas</a>\n'
-        '        <a href="#historia">Historia</a>\n'
-        '        <a href="#fundador">Fundador</a>\n'
-        '        <a href="#redes">Redes</a>\n'
+        + short_nav +
         '      </nav>'
     )
     nav_new = (
@@ -86,12 +113,11 @@ def main():
         '        <a href="/#nosotros">Nosotros</a>\n'
         '        <a href="/#proyectos">Proyectos</a>\n'
         '        <a href="/ecosistemas.html" aria-current="page">Ecosistemas</a>\n'
-        '        <a href="/#historia">Historia</a>\n'
-        '        <a href="/#fundador">Fundador</a>\n'
         '        <a href="/#redes">Redes</a>\n'
         '      </nav>'
     )
     out = out.replace(nav_old, nav_new)
+    out = out.replace('href="#inicio"', 'href="/"')
     out = out.replace('        <a href="/tareas.html">Tareas</a>\n', "")
     out = out.replace("<title>DevCenterX</title>", "<title>Ecosistemas \u2014 DevCenterX</title>")
     out = out.replace("https://devcenterx.vercel.app/", "https://devcenterx.vercel.app/ecosistemas.html")
@@ -108,10 +134,12 @@ def main():
     idx = base_css.find(marker)
     if idx != -1:
         base_css = base_css[:idx].rstrip()
+    home_css = (PATCH / "home-simplify.css").read_text(encoding="utf-8")
     css.write_text(base_css +
                    "\n\n/* ============================================================\n   Ecosistemas — mapa central de apps, redes y agentes de IA\n   ============================================================ */\n" +
                    eco_css +
-                   "\n\n/* Ecosistemas CTA */\n.eco-cta { display: flex; justify-content: center; margin-top: 28px; }\n",
+                   "\n\n/* Ecosistemas CTA */\n.eco-cta { display: flex; justify-content: center; margin-top: 28px; }\n" +
+                   "\n" + home_css,
                    encoding="utf-8")
     print("landing rebuilt")
 
