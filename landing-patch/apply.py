@@ -1,5 +1,6 @@
 import os
 import pathlib
+import re
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -9,6 +10,19 @@ BASE = "https://devcenterx.vercel.app/"
 
 FILES = ["index.html", "styles.css", "script.js", "robots.txt", "sitemap.xml",
          "tareas.html", "tareas.css", "tareas.js"]
+
+
+def strip_prior_patches(h):
+    """Remove what earlier builds injected into the live HTML, so the patches
+    below apply once and never stack (the live site already contains them)."""
+    h = h.replace('        <a href="/ecosistemas.html">Ecosistemas</a>\n', "")
+    h = h.replace(
+        '              <a class="button button-secondary" href="/ecosistemas.html">Ecosistemas <span aria-hidden="true">\u2197</span></a>\n',
+        "")
+    h = re.sub(
+        r'    <section class="eco-section[^>]*id="ecosistemas"[^>]*>.*?(?=    <section class="timeline-section)',
+        "", h, count=1, flags=re.S)
+    return h
 
 
 def main():
@@ -22,7 +36,7 @@ def main():
 
     # --- Modify home index.html ---
     p = LANDING / "index.html"
-    h = p.read_text(encoding="utf-8")
+    h = strip_prior_patches(p.read_text(encoding="utf-8"))
     h = h.replace('        <a href="/tareas.html">Tareas</a>\n', "")
     h = h.replace('        <a href="#proyectos">Proyectos</a>\n',
                   '        <a href="#proyectos">Proyectos</a>\n        <a href="/ecosistemas.html">Ecosistemas</a>\n', 1)
@@ -87,7 +101,14 @@ def main():
     # --- Append Ecosistemas styles (full map + CTA) ---
     css = LANDING / "styles.css"
     eco_css = (PATCH / "ecosistemas-styles.css").read_text(encoding="utf-8")
-    css.write_text(css.read_text(encoding="utf-8") +
+    base_css = css.read_text(encoding="utf-8")
+    # The live site already carries the Ecosistemas block from the last build.
+    # Cut it first so each rebuild starts from the base styles and nothing repeats.
+    marker = "/* ============================================================\n   Ecosistemas \u2014 mapa central de apps, redes y agentes de IA"
+    idx = base_css.find(marker)
+    if idx != -1:
+        base_css = base_css[:idx].rstrip()
+    css.write_text(base_css +
                    "\n\n/* ============================================================\n   Ecosistemas — mapa central de apps, redes y agentes de IA\n   ============================================================ */\n" +
                    eco_css +
                    "\n\n/* Ecosistemas CTA */\n.eco-cta { display: flex; justify-content: center; margin-top: 28px; }\n",

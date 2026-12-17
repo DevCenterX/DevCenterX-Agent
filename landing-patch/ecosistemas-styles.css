@@ -78,6 +78,7 @@
 }
 
 .eco-map {
+  --eco-gap: clamp(16px, 2vw, 28px);
   position: relative;
   z-index: 1;
 }
@@ -87,9 +88,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 26px;
   width: fit-content;
-  margin: 0 auto 12px;
+  margin: 0 auto;
   text-align: center;
 }
 .eco-hub-logo {
@@ -154,40 +155,80 @@
   text-transform: uppercase;
 }
 
-/* Lines */
-.eco-links { width: 100%; height: 120px; margin-bottom: 8px; }
-.eco-links svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.eco-line {
-  fill: none;
-  stroke: var(--line-strong);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
+/* Lines: hub -> bus -> three drops, built on the same grid as the cards
+   so every line ends exactly on the center of its card at any width. */
+.eco-links {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--eco-gap);
+  width: 100%;
+  height: 112px;
+  padding-bottom: 16px;
+  box-sizing: border-box;
 }
-.eco-line-flow {
-  stroke: url(#ecoGrad);
-  stroke-width: 2;
-  stroke-dasharray: 6 14;
-  animation: eco-flow 1.6s linear infinite;
+.eco-links::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2.4px;
+  height: 30px;
+  transform: translateX(-50%);
+  background:
+    repeating-linear-gradient(180deg, var(--blue) 0 6px, transparent 6px 15px),
+    linear-gradient(180deg, color-mix(in srgb, var(--blue) 45%, transparent), color-mix(in srgb, var(--blue-strong) 55%, transparent));
   filter: drop-shadow(0 0 6px color-mix(in srgb, var(--blue) 60%, transparent));
+  animation: eco-flow-y 1.6s linear infinite;
 }
-.eco-line-dot {
-  fill: var(--blue);
-  stroke: var(--bg);
-  stroke-width: 3;
-  vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--blue) 80%, transparent));
-  animation: eco-dot-pulse 2s ease-in-out infinite;
+.eco-bus {
+  position: absolute;
+  top: 30px;
+  left: calc((100% - 2 * var(--eco-gap)) / 6);
+  right: calc((100% - 2 * var(--eco-gap)) / 6);
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--line-strong), color-mix(in srgb, var(--blue) 55%, var(--line-strong)) 50%, var(--line-strong));
 }
-@keyframes eco-dot-pulse {
-  0%, 100% { r: 4; }
-  50% { r: 6; }
+.eco-drop {
+  position: relative;
+  justify-self: center;
+  width: 2.4px;
+  height: calc(100% - 30px);
+  margin-top: 30px;
+  background:
+    repeating-linear-gradient(180deg, var(--blue) 0 6px, transparent 6px 15px),
+    linear-gradient(180deg, color-mix(in srgb, var(--blue) 45%, transparent), color-mix(in srgb, var(--blue-strong) 55%, transparent));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--blue) 60%, transparent));
+  animation: eco-flow-y 1.6s linear infinite;
+}
+.eco-drop::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 6px);
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--blue);
+  border: 3px solid var(--bg);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent),
+    0 0 14px color-mix(in srgb, var(--blue) 80%, transparent);
+  animation: eco-dot-breathe 2s ease-in-out infinite;
+}
+@keyframes eco-flow-y { to { background-position: 0 15px, 0 0; } }
+@keyframes eco-dot-breathe {
+  0%, 100% { transform: translateX(-50%) scale(.85); }
+  50% { transform: translateX(-50%) scale(1.15); }
 }
 
 /* Branches */
 .eco-branches {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 28px);
+  align-items: start;
+  gap: var(--eco-gap);
 }
 .eco-branch {
   position: relative;
@@ -348,21 +389,59 @@ a.eco-node:focus-visible .eco-arrow {
 
 /* Animations */
 @keyframes eco-spin { to { transform: rotate(360deg); } }
-@keyframes eco-flow { to { stroke-dashoffset: -40; } }
 
 /* Responsive */
 @media (max-width: 1180px) {
   .eco-list--cols { grid-template-columns: minmax(0, 1fr); }
 }
+/* Tablet and phone: one canvas column. The hub stays centered and a glowing
+   spine connects the hub to every branch card. */
 @media (max-width: 900px) {
-  .eco-branches { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .eco-links { display: none; }
+  .eco-hub { margin-bottom: 0; }
+  .eco-branches { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .eco-branch { margin-top: 56px; }
+  .eco-branch::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: 2px;
+    height: 56px;
+    transform: translateX(-50%);
+    background:
+      repeating-linear-gradient(180deg, var(--blue) 0 6px, transparent 6px 15px),
+      linear-gradient(180deg, color-mix(in srgb, var(--blue) 40%, transparent), color-mix(in srgb, var(--blue-strong) 55%, transparent));
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--blue) 60%, transparent));
+    animation: eco-flow-y 1.6s linear infinite;
+    pointer-events: none;
+  }
+  .eco-branch::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -34px;
+    width: 12px;
+    height: 12px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid var(--bg);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent),
+      0 0 14px color-mix(in srgb, var(--blue) 80%, transparent);
+    animation: eco-dot-breathe 2s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
 }
 @media (max-width: 760px) {
-  .eco-links { display: none; }
-  .eco-hub { margin-bottom: 28px; }
   .eco-hub-logo { width: 140px; height: 140px; }
   .eco-hub-logo img { width: 86px; height: 82px; }
-  .eco-branch { padding: 16px; }
+  .eco-hub { gap: 22px; }
+  .eco-branch { padding: 16px; margin-top: 48px; }
+  .eco-branch::before { height: 48px; }
+  .eco-branch::after { top: -30px; }
   .eco-branch-head h3 { font-size: 20px; }
   .eco-branch-head { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; text-align: left; }
 }
@@ -374,11 +453,14 @@ a.eco-node:focus-visible .eco-arrow {
 @media (prefers-reduced-motion: reduce) {
   .eco-hub-ring::before,
   .eco-hub-ring::after,
-  .eco-line-flow,
-  .eco-line-dot,
+  .eco-links::before,
+  .eco-drop,
+  .eco-drop::after,
   .eco-hub-logo img,
   .eco-hub-glow,
-  .eco-section::after {
+  .eco-section::after,
+  .eco-branch::before,
+  .eco-branch::after {
     animation: none !important;
   }
   .eco-node, .eco-arrow, .eco-branch, .eco-branch-icon {
