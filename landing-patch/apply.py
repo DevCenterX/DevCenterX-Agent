@@ -70,6 +70,7 @@ def main():
         base_css = base_css[:idx].rstrip()
     eco_css = (PATCH / "ecosistemas-styles.css").read_text(encoding="utf-8")
     home_css = (PATCH / "home-v2.css").read_text(encoding="utf-8")
+    header_css = (PATCH / "home-header-fix.css").read_text(encoding="utf-8")
     css.write_text(
         base_css +
         "\n\n/* ============================================================\n"
@@ -77,7 +78,8 @@ def main():
         "   ============================================================ */\n" +
         eco_css +
         "\n\n/* Ecosistemas CTA */\n.eco-cta { display: flex; justify-content: center; margin-top: 28px; }\n" +
-        "\n" + home_css,
+        "\n" + home_css +
+        "\n" + header_css,
         encoding="utf-8")
     print("landing rebuilt")
 
