@@ -2324,6 +2324,7 @@ h2 {
 }
 
 .eco-map {
+  --eco-gap: clamp(16px, 2vw, 28px);
   position: relative;
   z-index: 1;
 }
@@ -2333,405 +2334,9 @@ h2 {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 26px;
   width: fit-content;
-  margin: 0 auto 12px;
-  text-align: center;
-}
-.eco-hub-logo {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 176px;
-  height: 176px;
-}
-.eco-hub-logo img {
-  position: relative;
-  z-index: 3;
-  width: 108px;
-  height: 104px;
-  object-fit: contain;
-  filter: drop-shadow(0 14px 34px color-mix(in srgb, var(--blue) 40%, transparent));
-  animation: eco-hub-float 4s ease-in-out infinite;
-}
-@keyframes eco-hub-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-.eco-hub-ring {
-  position: absolute;
-  inset: 0;
-  border: 1.5px solid var(--line-strong);
-  border-radius: 50%;
-  box-shadow: 0 0 40px color-mix(in srgb, var(--blue) 12%, transparent);
-}
-.eco-hub-ring::before {
-  content: "";
-  position: absolute;
-  inset: -14px;
-  border: 1.5px dashed color-mix(in srgb, var(--blue) 55%, transparent);
-  border-radius: 50%;
-  animation: eco-spin 34s linear infinite;
-}
-.eco-hub-ring::after {
-  content: "";
-  position: absolute;
-  inset: 18px;
-  border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent);
-  border-radius: 50%;
-  animation: eco-spin 22s linear infinite reverse;
-}
-.eco-hub-glow {
-  position: absolute;
-  inset: -40px;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--blue) 28%, transparent), transparent 60%);
-  animation: eco-pulse 3s ease-in-out infinite;
-  z-index: 0;
-}
-@keyframes eco-pulse {
-  0%, 100% { transform: scale(.85); opacity: .5; }
-  50% { transform: scale(1.15); opacity: .9; }
-}
-.eco-hub > strong {
-  color: var(--text-soft);
-  font: 600 12px/1 "IBM Plex Mono", monospace;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-}
-
-/* Lines */
-.eco-links { width: 100%; height: 120px; margin-bottom: 8px; }
-.eco-links svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.eco-line {
-  fill: none;
-  stroke: var(--line-strong);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-}
-.eco-line-flow {
-  stroke: url(#ecoGrad);
-  stroke-width: 2;
-  stroke-dasharray: 6 14;
-  animation: eco-flow 1.6s linear infinite;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--blue) 60%, transparent));
-}
-.eco-line-dot {
-  fill: var(--blue);
-  stroke: var(--bg);
-  stroke-width: 3;
-  vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--blue) 80%, transparent));
-  animation: eco-dot-pulse 2s ease-in-out infinite;
-}
-@keyframes eco-dot-pulse {
-  0%, 100% { r: 4; }
-  50% { r: 6; }
-}
-
-/* Branches */
-.eco-branches {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 28px);
-}
-.eco-branch {
-  position: relative;
-  min-width: 0;
-  padding: clamp(18px, 2.4vw, 28px);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--surface) 70%, transparent), color-mix(in srgb, var(--bg-raised) 50%, transparent));
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow:
-    0 1px 0 color-mix(in srgb, var(--blue) 8%, transparent) inset,
-    0 18px 40px color-mix(in srgb, #000 25%, transparent);
-  transition: transform 220ms var(--ease), border-color 220ms var(--ease), box-shadow 220ms var(--ease);
-}
-.eco-branch:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--blue) 45%, transparent);
-  box-shadow:
-    0 1px 0 color-mix(in srgb, var(--blue) 18%, transparent) inset,
-    0 24px 50px color-mix(in srgb, var(--blue) 18%, transparent);
-}
-.eco-branch-head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 16px;
-  text-align: center;
-}
-.eco-branch-head h3 {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  font: 700 22px/1.1 var(--font-display);
-  letter-spacing: -.025em;
-}
-.eco-branch-icon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 auto;
-  border-radius: 12px;
-  color: var(--blue);
-  background: var(--blue-wash);
-  box-shadow: 0 0 20px color-mix(in srgb, var(--blue) 25%, transparent);
-  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
-}
-.eco-branch:hover .eco-branch-icon {
-  transform: rotate(8deg) scale(1.08);
-  box-shadow: 0 0 28px color-mix(in srgb, var(--blue) 40%, transparent);
-}
-.eco-branch-icon svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.eco-branch-count {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  color: var(--blue);
-  background: var(--blue-wash);
-  font: 600 10px/1 "IBM Plex Mono", monospace;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-
-/* Nodes */
-.eco-list {
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.eco-list--cols {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(10px, 1.5vw, 20px);
-}
-.eco-node {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  color: var(--text);
-  font-size: 13.5px;
-  font-weight: 500;
-  line-height: 1.35;
-  text-decoration: none;
-  background: color-mix(in srgb, var(--surface) 40%, transparent);
-  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms var(--ease);
-}
-.eco-node > span:first-child { min-width: 0; overflow-wrap: anywhere; }
-a.eco-node:hover,
-a.eco-node:focus-visible {
-  color: var(--blue);
-  background: var(--blue-wash);
-  border-color: color-mix(in srgb, var(--blue) 40%, transparent);
-  transform: translateX(3px);
-}
-.eco-arrow {
-  flex: 0 0 auto;
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 13px;
-  transition: color 180ms ease, transform 180ms ease;
-}
-a.eco-node:hover .eco-arrow,
-a.eco-node:focus-visible .eco-arrow {
-  color: var(--blue);
-  transform: translate(3px, -3px);
-}
-.eco-kind {
-  flex: 0 0 auto;
-  margin-left: auto;
-  color: var(--muted);
-  font: 600 9px/1 "IBM Plex Mono", monospace;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--muted) 12%, transparent);
-}
-.eco-kind + .eco-arrow { margin-left: 6px; }
-.eco-node--static {
-  color: var(--text-soft);
-  background: transparent;
-  cursor: default;
-}
-.eco-node--static:hover { transform: none; background: transparent; border-color: transparent; color: var(--text-soft); }
-
-/* CTA */
-.eco-cta {
-  display: flex;
-  justify-content: center;
-  margin-top: 36px;
-  position: relative;
-  z-index: 1;
-}
-.eco-cta .button {
-  padding: 14px 28px;
-  font-size: 15px;
-  box-shadow: 0 0 30px color-mix(in srgb, var(--blue) 25%, transparent);
-}
-
-/* Animations */
-@keyframes eco-spin { to { transform: rotate(360deg); } }
-@keyframes eco-flow { to { stroke-dashoffset: -40; } }
-
-/* Responsive */
-@media (max-width: 1180px) {
-  .eco-list--cols { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 900px) {
-  .eco-branches { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-}
-@media (max-width: 760px) {
-  .eco-links { display: none; }
-  .eco-hub { margin-bottom: 28px; }
-  .eco-hub-logo { width: 140px; height: 140px; }
-  .eco-hub-logo img { width: 86px; height: 82px; }
-  .eco-branch { padding: 16px; }
-  .eco-branch-head h3 { font-size: 20px; }
-  .eco-branch-head { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; text-align: left; }
-}
-@media (max-width: 420px) {
-  .eco-node { font-size: 13px; padding: 9px 10px; }
-  .eco-branch-head h3 { font-size: 18px; }
-  .eco-heading h2 { font-size: 30px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .eco-hub-ring::before,
-  .eco-hub-ring::after,
-  .eco-line-flow,
-  .eco-line-dot,
-  .eco-hub-logo img,
-  .eco-hub-glow,
-  .eco-section::after {
-    animation: none !important;
-  }
-  .eco-node, .eco-arrow, .eco-branch, .eco-branch-icon {
-    transition: none !important;
-  }
-}
-
-
-/* Ecosistemas CTA */
-.eco-cta { display: flex; justify-content: center; margin-top: 28px; }
-
-
-/* ============================================================
-   Ecosistemas — mapa central de apps, redes y agentes de IA
-   ============================================================ */
-/* ============================================================
-   Ecosistemas — mapa épico de apps, redes y agentes de IA
-   ============================================================ */
-.eco-section {
-  position: relative;
-  border-top: 1px solid var(--line);
-  background:
-    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--blue) 16%, transparent), transparent 46%),
-    radial-gradient(ellipse at 20% 100%, color-mix(in srgb, var(--blue-strong) 10%, transparent), transparent 50%),
-    radial-gradient(ellipse at 80% 100%, color-mix(in srgb, var(--blue) 8%, transparent), transparent 50%),
-    var(--bg);
-  overflow: hidden;
-}
-.eco-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--line) 60%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--line) 60%, transparent) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 75%);
-  pointer-events: none;
-  opacity: .5;
-}
-.eco-section::after {
-  content: "";
-  position: absolute;
-  inset: -20%;
-  background:
-    radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--blue) 14%, transparent), transparent 40%);
-  animation: eco-aura 8s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes eco-aura {
-  0%, 100% { transform: scale(1); opacity: .7; }
-  50% { transform: scale(1.12); opacity: 1; }
-}
-
-.eco-heading {
-  position: relative;
-  z-index: 1;
-  max-width: 820px;
-  margin: 0 auto clamp(40px, 5vw, 64px);
-  text-align: center;
-}
-.eco-heading .section-overline {
-  justify-content: center;
-  color: var(--blue);
-  letter-spacing: .22em;
-}
-.eco-heading .section-overline::before,
-.eco-heading .section-overline::after {
-  content: "";
-  width: 40px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--blue) 70%, transparent));
-}
-.eco-heading .section-overline::after {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--blue) 70%, transparent), transparent);
-}
-.eco-heading h2 {
-  margin-bottom: 14px;
-  font-size: clamp(34px, 5.2vw, 58px);
-  letter-spacing: -.03em;
-  background: linear-gradient(135deg, var(--text) 0%, var(--blue) 60%, var(--blue-strong) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.eco-intro {
-  max-width: 58ch;
   margin: 0 auto;
-  color: var(--text-soft);
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-.eco-map {
-  position: relative;
-  z-index: 1;
-}
-
-/* Hub */
-.eco-hub {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  width: fit-content;
-  margin: 0 auto 12px;
   text-align: center;
 }
 .eco-hub-logo {
@@ -2796,40 +2401,80 @@ a.eco-node:focus-visible .eco-arrow {
   text-transform: uppercase;
 }
 
-/* Lines */
-.eco-links { width: 100%; height: 120px; margin-bottom: 8px; }
-.eco-links svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.eco-line {
-  fill: none;
-  stroke: var(--line-strong);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
+/* Lines: hub -> bus -> three drops, built on the same grid as the cards
+   so every line ends exactly on the center of its card at any width. */
+.eco-links {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--eco-gap);
+  width: 100%;
+  height: 112px;
+  padding-bottom: 16px;
+  box-sizing: border-box;
 }
-.eco-line-flow {
-  stroke: url(#ecoGrad);
-  stroke-width: 2;
-  stroke-dasharray: 6 14;
-  animation: eco-flow 1.6s linear infinite;
+.eco-links::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2.4px;
+  height: 30px;
+  transform: translateX(-50%);
+  background:
+    repeating-linear-gradient(180deg, var(--blue) 0 6px, transparent 6px 15px),
+    linear-gradient(180deg, color-mix(in srgb, var(--blue) 45%, transparent), color-mix(in srgb, var(--blue-strong) 55%, transparent));
   filter: drop-shadow(0 0 6px color-mix(in srgb, var(--blue) 60%, transparent));
+  animation: eco-flow-y 1.6s linear infinite;
 }
-.eco-line-dot {
-  fill: var(--blue);
-  stroke: var(--bg);
-  stroke-width: 3;
-  vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--blue) 80%, transparent));
-  animation: eco-dot-pulse 2s ease-in-out infinite;
+.eco-bus {
+  position: absolute;
+  top: 30px;
+  left: calc((100% - 2 * var(--eco-gap)) / 6);
+  right: calc((100% - 2 * var(--eco-gap)) / 6);
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--line-strong), color-mix(in srgb, var(--blue) 55%, var(--line-strong)) 50%, var(--line-strong));
 }
-@keyframes eco-dot-pulse {
-  0%, 100% { r: 4; }
-  50% { r: 6; }
+.eco-drop {
+  position: relative;
+  justify-self: center;
+  width: 2.4px;
+  height: calc(100% - 30px);
+  margin-top: 30px;
+  background:
+    repeating-linear-gradient(180deg, var(--blue) 0 6px, transparent 6px 15px),
+    linear-gradient(180deg, color-mix(in srgb, var(--blue) 45%, transparent), color-mix(in srgb, var(--blue-strong) 55%, transparent));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--blue) 60%, transparent));
+  animation: eco-flow-y 1.6s linear infinite;
+}
+.eco-drop::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 6px);
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--blue);
+  border: 3px solid var(--bg);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent),
+    0 0 14px color-mix(in srgb, var(--blue) 80%, transparent);
+  animation: eco-dot-breathe 2s ease-in-out infinite;
+}
+@keyframes eco-flow-y { to { background-position: 0 15px, 0 0; } }
+@keyframes eco-dot-breathe {
+  0%, 100% { transform: translateX(-50%) scale(.85); }
+  50% { transform: translateX(-50%) scale(1.15); }
 }
 
 /* Branches */
 .eco-branches {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 28px);
+  align-items: start;
+  gap: var(--eco-gap);
 }
 .eco-branch {
   position: relative;
@@ -2990,21 +2635,59 @@ a.eco-node:focus-visible .eco-arrow {
 
 /* Animations */
 @keyframes eco-spin { to { transform: rotate(360deg); } }
-@keyframes eco-flow { to { stroke-dashoffset: -40; } }
 
 /* Responsive */
 @media (max-width: 1180px) {
   .eco-list--cols { grid-template-columns: minmax(0, 1fr); }
 }
+/* Tablet and phone: one canvas column. The hub stays centered and a glowing
+   spine connects the hub to every branch card. */
 @media (max-width: 900px) {
-  .eco-branches { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .eco-links { display: none; }
+  .eco-hub { margin-bottom: 0; }
+  .eco-branches { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .eco-branch { margin-top: 56px; }
+  .eco-branch::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: 2px;
+    height: 56px;
+    transform: translateX(-50%);
+    background:
+      repeating-linear-gradient(180deg, var(--blue) 0 6px, transparent 6px 15px),
+      linear-gradient(180deg, color-mix(in srgb, var(--blue) 40%, transparent), color-mix(in srgb, var(--blue-strong) 55%, transparent));
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--blue) 60%, transparent));
+    animation: eco-flow-y 1.6s linear infinite;
+    pointer-events: none;
+  }
+  .eco-branch::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -34px;
+    width: 12px;
+    height: 12px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid var(--bg);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent),
+      0 0 14px color-mix(in srgb, var(--blue) 80%, transparent);
+    animation: eco-dot-breathe 2s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
 }
 @media (max-width: 760px) {
-  .eco-links { display: none; }
-  .eco-hub { margin-bottom: 28px; }
   .eco-hub-logo { width: 140px; height: 140px; }
   .eco-hub-logo img { width: 86px; height: 82px; }
-  .eco-branch { padding: 16px; }
+  .eco-hub { gap: 22px; }
+  .eco-branch { padding: 16px; margin-top: 48px; }
+  .eco-branch::before { height: 48px; }
+  .eco-branch::after { top: -30px; }
   .eco-branch-head h3 { font-size: 20px; }
   .eco-branch-head { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; text-align: left; }
 }
@@ -3016,11 +2699,14 @@ a.eco-node:focus-visible .eco-arrow {
 @media (prefers-reduced-motion: reduce) {
   .eco-hub-ring::before,
   .eco-hub-ring::after,
-  .eco-line-flow,
-  .eco-line-dot,
+  .eco-links::before,
+  .eco-drop,
+  .eco-drop::after,
   .eco-hub-logo img,
   .eco-hub-glow,
-  .eco-section::after {
+  .eco-section::after,
+  .eco-branch::before,
+  .eco-branch::after {
     animation: none !important;
   }
   .eco-node, .eco-arrow, .eco-branch, .eco-branch-icon {
