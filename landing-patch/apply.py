@@ -81,11 +81,15 @@ def main():
     out = out.replace('        <a href="/tareas.html">Tareas</a>\n', "")
     out = out.replace("<title>DevCenterX</title>", "<title>Ecosistemas \u2014 DevCenterX</title>")
     out = out.replace("https://devcenterx.vercel.app/", "https://devcenterx.vercel.app/ecosistemas.html")
+    out = out.replace("ecosistemas.htmlassets", "ecosistemas.html/assets")
     (LANDING / "ecosistemas.html").write_text(out, encoding="utf-8")
 
-    # --- Append .eco-cta CSS ---
+    # --- Append Ecosistemas styles (full map + CTA) ---
     css = LANDING / "styles.css"
+    eco_css = (PATCH / "ecosistemas-styles.css").read_text(encoding="utf-8")
     css.write_text(css.read_text(encoding="utf-8") +
+                   "\n\n/* ============================================================\n   Ecosistemas — mapa central de apps, redes y agentes de IA\n   ============================================================ */\n" +
+                   eco_css +
                    "\n\n/* Ecosistemas CTA */\n.eco-cta { display: flex; justify-content: center; margin-top: 28px; }\n",
                    encoding="utf-8")
     print("landing rebuilt")
