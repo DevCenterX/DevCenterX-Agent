@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devcenterx.vercel.app/sitemap.xml
+Disallow: /tareas.html
+Disallow: /api/

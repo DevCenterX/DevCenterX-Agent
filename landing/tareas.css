@@ -1,0 +1,210 @@
+.tasks-page { min-height: 100vh; display: flex; flex-direction: column; }
+.tasks-header { position: sticky; }
+.tasks-header .nav-wrap { min-height: 72px; }
+.tasks-nav { display: flex; align-items: center; gap: 16px; color: var(--text-soft); font-size: 13px; }
+.tasks-nav a { color: var(--text-soft); text-decoration: none; }
+.tasks-nav a:hover { color: var(--blue); }
+.nav-divider { width: 1px; height: 16px; background: var(--line-strong); }
+.nav-current { color: var(--text); }
+.tasks-main { flex: 1; padding-block: 58px 84px; }
+.tasks-login { width: min(100%, 440px); margin: 8vh auto 10vh; padding: 36px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.login-mark { width: 64px; height: 64px; display: grid; place-items: center; margin-bottom: 22px; border: 1px solid var(--line); border-radius: 15px; background: var(--bg-raised); }
+.login-mark img { width: 42px; height: 40px; object-fit: contain; }
+.tasks-eyebrow { margin: 0 0 10px; color: var(--blue); font: 500 11px/1.4 "IBM Plex Mono", monospace; letter-spacing: .055em; text-transform: uppercase; }
+.tasks-login h1, .board-heading h1 { margin: 0; font-size: clamp(30px, 4vw, 42px); line-height: 1.12; font-weight: 500; letter-spacing: -.045em; }
+.login-copy { margin: 16px 0 26px; max-width: 340px; color: var(--text-soft); font-size: 14px; line-height: 1.75; }
+.login-form, .task-form { display: flex; flex-direction: column; gap: 10px; }
+.login-form label, .task-form label { color: var(--text-soft); font-size: 13px; font-weight: 500; }
+.login-form input, .task-form input, .task-form textarea, .task-form select {
+  width: 100%; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--bg); color: var(--text);
+  padding: 12px 13px; font: 400 14px/1.5 "IBM Plex Sans", sans-serif; outline: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.login-form input:focus, .task-form input:focus, .task-form textarea:focus, .task-form select:focus { border-color: var(--blue); }
+.task-form textarea { resize: vertical; min-height: 150px; }
+.login-form .button { margin-top: 8px; width: 100%; }
+.form-message { min-height: 18px; margin: 2px 0 0; color: #dc7777; font-size: 12px; }
+.form-message:empty { display: none; }
+.login-back { display: inline-flex; margin-top: 20px; color: var(--muted); font-size: 12px; text-decoration: none; }
+.login-back:hover { color: var(--blue); }
+.task-board[hidden], .tasks-login[hidden] { display: none !important; }
+.board-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 30px; }
+.board-heading h1 { font-size: clamp(32px, 4vw, 44px); }
+.board-description { margin: 12px 0 0; color: var(--text-soft); font-size: 14px; }
+.agent-presence { display: flex; align-items: center; gap: 12px; min-width: 230px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.presence-dot { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+.agent-presence.is-online .presence-dot { background: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 15%, transparent); }
+.presence-copy { display: flex; flex-direction: column; min-width: 0; line-height: 1.4; }
+.presence-copy strong { font-size: 13px; font-weight: 500; }
+.presence-copy small { margin-top: 4px; color: var(--muted); font-size: 11px; }
+.task-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+.metric { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.metric span { color: var(--text-soft); font-size: 12px; }
+.metric strong { color: var(--text); font: 500 26px/1 "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+.board-layout { display: grid; grid-template-columns: minmax(275px, .78fr) minmax(0, 1.55fr); align-items: start; gap: 18px; }
+.create-panel, .task-list-panel { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.create-panel { padding: 22px; }
+.task-list-panel { padding: 22px; }
+.panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+.panel-heading .tasks-eyebrow { margin-bottom: 5px; }
+.panel-heading h2 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -.02em; }
+.panel-index { color: var(--muted); font: 12px/1.4 "IBM Plex Mono", monospace; }
+.task-form { gap: 9px; }
+.task-form label:not(:first-child) { margin-top: 7px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 12px; }
+.field-row select { min-height: 42px; padding-block: 8px; }
+.form-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.form-foot > span { max-width: 155px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.form-foot .button { min-height: 42px; padding-inline: 13px; font-size: 12px; white-space: nowrap; }
+.list-heading { align-items: center; margin-bottom: 15px; }
+.quiet-button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-raised); color: var(--text-soft); font-size: 12px; cursor: pointer; }
+.quiet-button:hover { border-color: var(--line-strong); color: var(--text); }
+.quiet-button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.task-filters { display: flex; flex-wrap: wrap; gap: 7px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.filter-chip { min-height: 31px; padding: 5px 11px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; }
+.filter-chip:hover { color: var(--text); background: var(--bg-raised); }
+.filter-chip.is-active { border-color: var(--line-strong); background: var(--bg-raised); color: var(--text); }
+.task-list { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; }
+.task-empty { padding: 42px 18px; text-align: center; color: var(--muted); }
+.task-empty strong { display: block; margin-top: 12px; color: var(--text-soft); font-size: 14px; font-weight: 500; }
+.task-empty p { margin: 4px 0 0; font-size: 12px; }
+.empty-line { display: block; width: 36px; height: 1px; margin-inline: auto; background: var(--line-strong); }
+.task-card { padding: 15px 16px; border: 1px solid var(--line); border-radius: 11px; background: var(--bg); }
+.task-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.task-card h3 { margin: 0; font-size: 14px; line-height: 1.45; font-weight: 500; overflow-wrap: anywhere; }
+.task-card-description { margin: 8px 0 0; color: var(--text-soft); font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.task-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 13px; color: var(--muted); font-size: 11px; }
+.task-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 7px; border-radius: 6px; background: var(--bg-raised); color: var(--text-soft); font-size: 10px; white-space: nowrap; }
+.task-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.task-status.pending { color: var(--amber); }
+.task-status.running { color: var(--blue); }
+.task-status.completed { color: var(--green); }
+.task-status.failed { color: #d98282; }
+.task-status.canceled { color: var(--muted); }
+.task-priority { color: var(--muted); }
+.task-priority.high { color: #d98282; }
+.task-priority.low { color: var(--muted); }
+.task-actions { display: flex; align-items: center; gap: 10px; }
+.task-cancel { border: 0; background: transparent; color: var(--muted); padding: 3px 0; font-size: 11px; cursor: pointer; }
+.task-cancel:hover { color: #d98282; }
+.task-result { margin-top: 13px; padding: 11px 12px; border-left: 2px solid var(--green); border-radius: 0 7px 7px 0; background: var(--bg-raised); }
+.task-result.is-error { border-left-color: #d98282; }
+.task-result strong { display: block; margin-bottom: 5px; color: var(--text-soft); font-size: 11px; font-weight: 500; }
+.task-result pre { margin: 0; color: var(--text-soft); font: 400 11px/1.7 "IBM Plex Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow: auto; }
+.list-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 17px; padding-top: 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+.board-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 20px; color: var(--muted); font-size: 11px; }
+.logout-button { border: 0; padding: 6px 0; background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; }
+.logout-button:hover { color: var(--text); }
+.tasks-site-footer { border-top: 1px solid var(--line); }
+.tasks-site-footer > div { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--muted); font-size: 11px; }
+@media (max-width: 900px) {
+  .board-layout { grid-template-columns: 1fr; }
+  .create-panel { order: 0; }
+  .task-list-panel { order: 1; }
+}
+@media (max-width: 680px) {
+  .tasks-main { padding-block: 34px 58px; }
+  .tasks-header .nav-wrap { min-height: 64px; }
+  .tasks-nav { display: none; }
+  .tasks-login { margin: 5vh auto 8vh; padding: 25px 22px; }
+  .board-heading { display: block; }
+  .agent-presence { margin-top: 20px; width: 100%; }
+  .task-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .metric { min-height: 74px; padding: 12px 13px; }
+  .metric strong { font-size: 23px; }
+  .create-panel, .task-list-panel { padding: 17px; }
+  .form-foot { align-items: stretch; flex-direction: column; }
+  .form-foot > span { max-width: none; }
+  .form-foot .button { width: 100%; }
+  .task-card-top { display: block; }
+  .task-meta { align-items: flex-start; }
+  .tasks-site-footer > div { min-height: 58px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tasks-page *, .tasks-page *::before, .tasks-page *::after { transition: none !important; animation: none !important; }
+}
+
+/* Mobile refinement for the private agent task board. */
+.tasks-page { min-height: 100svh; }
+.tasks-main { min-width: 0; }
+.tasks-login, .task-board, .board-layout, .create-panel, .task-list-panel { min-width: 0; }
+.tasks-login { box-shadow: 0 24px 70px rgba(0, 0, 0, .08); }
+.login-form input, .task-form input, .task-form textarea, .task-form select {
+  min-height: 46px;
+  font-size: 16px;
+}
+.task-form textarea { min-height: 148px; }
+.task-card, .task-result, .task-card pre { min-width: 0; overflow-wrap: anywhere; }
+.task-filters { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.task-filters::-webkit-scrollbar { display: none; }
+@media (max-width: 760px) {
+  .tasks-main { padding-block: 28px 48px; }
+  .tasks-login { width: min(100%, 480px); margin: 4vh auto 7vh; padding: clamp(22px, 6vw, 30px); }
+  .login-mark { width: 58px; height: 58px; margin-bottom: 18px; }
+  .login-copy { margin-bottom: 22px; }
+  .board-heading { display: grid; grid-template-columns: minmax(0, 1fr); gap: 17px; margin-bottom: 22px; }
+  .board-description { max-width: 60ch; line-height: 1.65; }
+  .agent-presence { min-width: 0; width: 100%; margin: 0; }
+  .task-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .metric { min-width: 0; min-height: 76px; padding: 12px 14px; }
+  .metric span { font-size: 11px; line-height: 1.35; }
+  .metric strong { font-size: clamp(20px, 5vw, 24px); }
+  .board-layout { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+  .create-panel, .task-list-panel { padding: clamp(15px, 4vw, 20px); border-radius: 16px; }
+  .panel-heading { gap: 9px; margin-bottom: 18px; }
+  .panel-heading h2 { font-size: 19px; }
+  .task-form { gap: 8px; }
+  .task-form textarea { min-height: 132px; }
+  .form-foot { align-items: stretch; flex-direction: column; gap: 10px; }
+  .form-foot > span { max-width: none; }
+  .form-foot .button { width: 100%; min-height: 48px; }
+  .list-heading { align-items: flex-start; }
+  .quiet-button { flex: 0 0 auto; min-height: 42px; }
+  .task-filters { flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 12px; }
+  .filter-chip { flex: 0 0 auto; white-space: nowrap; min-height: 38px; }
+  .task-list { gap: 9px; }
+  .task-card { padding: 13px; }
+  .task-card-top { display: flex; align-items: flex-start; gap: 10px; }
+  .task-card h3 { min-width: 0; }
+  .task-actions { flex: 0 0 auto; }
+  .task-meta { gap: 7px 10px; }
+  .task-status { white-space: normal; }
+  .task-result pre { max-height: 220px; font-size: 11px; }
+  .list-foot, .board-footer { align-items: flex-start; flex-wrap: wrap; gap: 8px 14px; }
+  .tasks-site-footer > div { min-height: 58px; flex-wrap: wrap; padding-block: 12px; }
+}
+@media (max-width: 480px) {
+  .tasks-main { padding-block: 22px 38px; }
+  .tasks-header .nav-wrap { min-height: 62px; }
+  .tasks-login { padding: 23px 18px; border-radius: 16px; }
+  .tasks-login h1, .board-heading h1 { font-size: clamp(29px, 8vw, 36px); }
+  .login-form .button { min-height: 48px; }
+  .task-metrics { gap: 8px; }
+  .metric { min-height: 70px; padding: 11px 12px; }
+  .metric strong { font-size: 20px; }
+  .panel-heading { align-items: center; }
+  .panel-index { font-size: 10px; }
+  .field-row { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .field-row select { width: 100%; }
+  .list-heading { display: flex; flex-wrap: wrap; align-items: center; }
+  .list-heading > div { flex: 1 1 150px; }
+  .quiet-button { min-height: 42px; padding-inline: 9px; }
+  .task-card-top { display: block; }
+  .task-actions { margin-top: 8px; }
+  .task-meta { font-size: 10px; }
+  .list-foot, .board-footer { font-size: 10px; }
+  .tasks-site-footer > div { align-items: flex-start; flex-direction: column; gap: 4px; }
+}
+@media (max-width: 359px) {
+  .tasks-login { padding-inline: 15px; }
+  .metric { padding-inline: 10px; }
+  .metric span { font-size: 10px; }
+  .metric strong { font-size: 19px; }
+  .create-panel, .task-list-panel { padding: 14px; }
+  .task-card { padding: 11px; }
+  .quiet-button { font-size: 11px; }
+}
+@supports (height: 100dvh) {
+  .tasks-page { min-height: 100dvh; }
+  .tasks-login { margin-top: clamp(18px, 4dvh, 54px); margin-bottom: clamp(24px, 6dvh, 70px); }
+}

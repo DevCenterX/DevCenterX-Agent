@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b1119">
+  <title>Tareas del agente — DevCenterX</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="same-origin">
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/tareas.css">
+  <script src="/tareas.js" defer></script>
+</head>
+<body class="tasks-page">
+  <a class="skip-link" href="#tasks-main">Saltar al contenido</a>
+  <header class="site-header tasks-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="/" aria-label="DevCenterX, inicio">
+        <img src="/assets/logo.png" width="42" height="40" alt="">
+        <span>DevCenterX</span>
+      </a>
+      <nav class="tasks-nav" aria-label="Navegación secundaria">
+        <a href="/">Sitio principal</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <span class="nav-current">Tareas del agente</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="tasks-main shell" id="tasks-main">
+    <section class="tasks-login" id="login-view" aria-labelledby="login-title">
+      <div class="login-mark"><img src="/assets/logo.png" width="48" height="46" alt=""></div>
+      <p class="tasks-eyebrow">Área privada · DevCenterX</p>
+      <h1 id="login-title">Panel de tareas</h1>
+      <p class="login-copy">Crea una tarea y asígnala al agente que está conectado a tu PC. Los resultados aparecerán aquí.</p>
+      <form id="login-form" class="login-form">
+        <label for="login-password">Contraseña de acceso</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button button-primary" type="submit">Entrar al panel <span aria-hidden="true">→</span></button>
+        <p class="form-message" id="login-message" role="alert"></p>
+      </form>
+      <a class="login-back" href="/">Volver a DevCenterX</a>
+    </section>
+
+    <section class="task-board" id="board-view" hidden>
+      <div class="board-heading">
+        <div>
+          <p class="tasks-eyebrow">Centro de ejecución</p>
+          <h1>Tareas del agente</h1>
+          <p class="board-description">Envía trabajo al agente de tu PC y revisa el progreso desde cualquier dispositivo.</p>
+        </div>
+        <div class="agent-presence" id="agent-presence" aria-live="polite">
+          <span class="presence-dot" aria-hidden="true"></span>
+          <span class="presence-copy"><strong id="agent-status">Comprobando conexión</strong><small id="agent-detail">Consultando el conector local</small></span>
+        </div>
+      </div>
+
+      <div class="task-metrics" aria-label="Resumen de tareas">
+        <div class="metric"><span>Pendientes</span><strong id="count-pending">0</strong></div>
+        <div class="metric"><span>En ejecución</span><strong id="count-running">0</strong></div>
+        <div class="metric"><span>Completadas</span><strong id="count-completed">0</strong></div>
+        <div class="metric"><span>Con error</span><strong id="count-failed">0</strong></div>
+      </div>
+
+      <div class="board-layout">
+        <section class="create-panel" aria-labelledby="create-title">
+          <div class="panel-heading">
+            <div><p class="tasks-eyebrow">Nueva instrucción</p><h2 id="create-title">Crear tarea</h2></div>
+            <span class="panel-index">01</span>
+          </div>
+          <form id="task-form" class="task-form">
+            <label for="task-title">Título</label>
+            <input id="task-title" name="title" maxlength="120" placeholder="Ej. Revisar el proyecto" required>
+            <div class="field-row">
+              <label for="task-priority">Prioridad</label>
+              <select id="task-priority" name="priority">
+                <option value="normal">Normal</option>
+                <option value="high">Alta</option>
+                <option value="low">Baja</option>
+              </select>
+            </div>
+            <label for="task-description">Instrucciones para el agente</label>
+            <textarea id="task-description" name="description" rows="7" maxlength="4000" placeholder="Describe qué debe hacer, dónde y qué resultado esperas..." required></textarea>
+            <div class="form-foot">
+              <span>El agente ejecutará esta tarea en tu PC.</span>
+              <button class="button button-primary" id="submit-task" type="submit">Enviar tarea <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="form-message" id="task-message" role="status"></p>
+          </form>
+        </section>
+
+        <section class="task-list-panel" aria-labelledby="list-title">
+          <div class="panel-heading list-heading">
+            <div><p class="tasks-eyebrow">Cola de trabajo</p><h2 id="list-title">Actividad reciente</h2></div>
+            <button class="quiet-button" type="button" id="refresh-button" title="Actualizar tareas">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 12-2L20 12M4 12l2.5 5a7 7 0 0 0 12-2"/></svg>
+              Actualizar
+            </button>
+          </div>
+          <div class="task-filters" role="group" aria-label="Filtrar tareas">
+            <button type="button" class="filter-chip is-active" data-task-filter="all" aria-pressed="true">Todas</button>
+            <button type="button" class="filter-chip" data-task-filter="pending" aria-pressed="false">Pendientes</button>
+            <button type="button" class="filter-chip" data-task-filter="running" aria-pressed="false">En curso</button>
+            <button type="button" class="filter-chip" data-task-filter="completed" aria-pressed="false">Terminadas</button>
+          </div>
+          <div class="task-list" id="task-list" aria-live="polite">
+            <div class="task-empty"><span class="empty-line"></span><strong>Cargando tareas</strong><p>Conectando con el panel privado.</p></div>
+          </div>
+          <div class="list-foot"><span id="sync-label">Sincronizando</span><span>Actualización automática</span></div>
+        </section>
+      </div>
+      <div class="board-footer">
+        <span>Conexión privada con el agente local</span>
+        <button type="button" class="logout-button" id="logout-button">Cerrar sesión</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tasks-site-footer">
+    <div class="shell"><span>DevCenterX</span><span>Panel privado de automatización</span></div>
+  </footer>
+</body>
+</html>
