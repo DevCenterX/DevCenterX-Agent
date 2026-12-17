@@ -2241,5 +2241,266 @@ h2 {
   transform: none;
 }
 
+/* ============================================================
+   Ecosistemas — mapa central de apps, redes y agentes de IA
+   ============================================================ */
+/* ============================================================
+   Ecosistemas — mapa central de apps, redes y agentes de IA
+   ============================================================ */
+.eco-section {
+  position: relative;
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--blue) 9%, transparent), transparent 44%),
+    var(--bg);
+}
+.eco-heading {
+  max-width: 720px;
+  margin: 0 auto clamp(34px, 4.6vw, 58px);
+  text-align: center;
+}
+.eco-heading .section-overline { justify-content: center; }
+.eco-heading .section-overline::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: color-mix(in srgb, var(--blue) 55%, transparent);
+}
+.eco-heading h2 { margin-bottom: 13px; }
+.eco-intro {
+  max-width: 48ch;
+  margin: 0 auto;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.eco-map { position: relative; }
+.eco-hub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 0 auto;
+  text-align: center;
+}
+.eco-hub-logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 132px;
+}
+.eco-hub-logo img {
+  position: relative;
+  z-index: 1;
+  width: 96px;
+  height: 92px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 26px color-mix(in srgb, var(--blue) 22%, transparent));
+}
+.eco-hub-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+}
+.eco-hub-ring::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 1px dashed color-mix(in srgb, var(--blue) 48%, transparent);
+  border-radius: 50%;
+  animation: eco-spin 46s linear infinite;
+}
+.eco-hub > strong {
+  color: var(--text-soft);
+  font: 600 11px/1 "IBM Plex Mono", monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.eco-links { width: 100%; height: 104px; }
+.eco-links svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.eco-line {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.eco-line-flow {
+  stroke: color-mix(in srgb, var(--blue) 66%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 9;
+  animation: eco-flow 1.9s linear infinite;
+}
+.eco-line-dot {
+  fill: var(--blue);
+  stroke: var(--bg);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.eco-branches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.eco-branch {
+  min-width: 0;
+  padding: 0 clamp(12px, 1.6vw, 26px);
+}
+.eco-branch + .eco-branch { border-left: 1px solid var(--line); }
+.eco-branch-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  text-align: center;
+}
+.eco-branch-head h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font: 600 19px/1.2 var(--font-display);
+  letter-spacing: -.02em;
+}
+.eco-branch-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  border-radius: 9px;
+  color: var(--blue);
+  background: var(--blue-wash);
+}
+.eco-branch-icon svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.eco-branch-count {
+  color: var(--muted);
+  font: 500 10px/1 "IBM Plex Mono", monospace;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.eco-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.eco-list--cols {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(10px, 1.5vw, 24px);
+}
+.eco-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.eco-node > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+a.eco-node:hover,
+a.eco-node:focus-visible {
+  color: var(--blue);
+  border-bottom-color: color-mix(in srgb, var(--blue) 55%, transparent);
+}
+.eco-arrow {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  transition: color 160ms ease, transform 160ms ease;
+}
+a.eco-node:hover .eco-arrow,
+a.eco-node:focus-visible .eco-arrow {
+  color: var(--blue);
+  transform: translate(2px, -2px);
+}
+.eco-kind {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--muted);
+  font: 500 9px/1 "IBM Plex Mono", monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.eco-kind + .eco-arrow { margin-left: 0; }
+.eco-node--static { color: var(--text-soft); }
+
+@keyframes eco-spin { to { transform: rotate(360deg); } }
+@keyframes eco-flow { to { stroke-dashoffset: -24; } }
+
+@media (max-width: 1180px) {
+  .eco-list--cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .eco-links { display: none; }
+  .eco-hub { margin-bottom: 26px; }
+  .eco-hub-logo { width: 112px; height: 112px; }
+  .eco-hub-logo img { width: 82px; height: 78px; }
+  .eco-branches { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .eco-branch {
+    position: relative;
+    padding: 0 0 0 22px;
+    border-left: 1px solid var(--line-strong);
+  }
+  .eco-branch + .eco-branch { border-left: 1px solid var(--line-strong); }
+  .eco-branch::before {
+    content: "";
+    position: absolute;
+    left: -4.5px;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 0 5px var(--blue-wash);
+  }
+  .eco-branch-head {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 6px 10px;
+    text-align: left;
+    margin-bottom: 8px;
+  }
+  .eco-branch-head h3 { font-size: 18px; }
+}
+@media (max-width: 420px) {
+  .eco-node { font-size: 13px; }
+  .eco-branch-head h3 { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eco-hub-ring::before,
+  .eco-line-flow {
+    animation: none !important;
+  }
+  .eco-node,
+  .eco-arrow {
+    transition: none !important;
+  }
+}
+
+
 /* Ecosistemas CTA */
 .eco-cta { display: flex; justify-content: center; margin-top: 28px; }
