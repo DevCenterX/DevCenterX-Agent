@@ -88,6 +88,7 @@
         <div class="eco-map">
           <div class="eco-hub">
             <span class="eco-hub-logo">
+              <span class="eco-hub-glow" aria-hidden="true"></span>
               <span class="eco-hub-ring" aria-hidden="true"></span>
               <img src="/assets/logo.png" alt="Logo de DevCenterX" width="96" height="92">
             </span>
@@ -95,15 +96,22 @@
           </div>
 
           <div class="eco-links" aria-hidden="true">
-            <svg viewBox="0 0 1200 104" preserveAspectRatio="none" focusable="false">
-              <path class="eco-line" d="M600 0V22"/>
-              <path class="eco-line" d="M200 22H1000"/>
-              <path class="eco-line eco-line-flow" d="M200 22V84"/>
-              <path class="eco-line eco-line-flow" d="M600 22V84"/>
-              <path class="eco-line eco-line-flow" d="M1000 22V84"/>
-              <circle class="eco-line-dot" cx="200" cy="90" r="4"/>
-              <circle class="eco-line-dot" cx="600" cy="90" r="4"/>
-              <circle class="eco-line-dot" cx="1000" cy="90" r="4"/>
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" focusable="false">
+              <defs>
+                <linearGradient id="ecoGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="var(--blue-strong)" stop-opacity=".2"/>
+                  <stop offset="50%" stop-color="var(--blue)" stop-opacity="1"/>
+                  <stop offset="100%" stop-color="var(--blue-strong)" stop-opacity=".2"/>
+                </linearGradient>
+              </defs>
+              <path class="eco-line" d="M600 0V26"/>
+              <path class="eco-line" d="M200 26H1000"/>
+              <path class="eco-line eco-line-flow" d="M200 26V100"/>
+              <path class="eco-line eco-line-flow" d="M600 26V100"/>
+              <path class="eco-line eco-line-flow" d="M1000 26V100"/>
+              <circle class="eco-line-dot" cx="200" cy="108" r="5"/>
+              <circle class="eco-line-dot" cx="600" cy="108" r="5"/>
+              <circle class="eco-line-dot" cx="1000" cy="108" r="5"/>
             </svg>
           </div>
 
