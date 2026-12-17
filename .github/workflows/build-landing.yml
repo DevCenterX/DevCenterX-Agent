@@ -1,0 +1,25 @@
+name: Build public landing
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'landing-patch/**'
+      - '.github/workflows/build-landing.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild landing from live site
+        run: python3 landing-patch/apply.py
+      - name: Commit rebuilt landing
+        run: |
+          git config user.name "DevCenterX"
+          git config user.email "devcenterx@DevCenterX"
+          git add landing
+          git diff --cached --quiet || (git commit -m "chore(landing): rebuild public landing with Ecosistemas" && git push)
