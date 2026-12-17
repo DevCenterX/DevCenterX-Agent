@@ -2738,6 +2738,9 @@ a.eco-node:focus-visible .eco-arrow {
 .project-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.project-card:not(.project-featured):last-child {
+  grid-column: 1 / -1;
+}
 @media (max-width: 760px) {
   .project-grid {
     grid-template-columns: minmax(0, 1fr);
