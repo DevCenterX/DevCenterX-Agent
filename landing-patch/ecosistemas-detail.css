@@ -85,7 +85,7 @@
 @keyframes ep-blink { 50% { opacity: .35; } }
 .eco-player-count { color: var(--ep-muted); letter-spacing: .16em; white-space: nowrap; }
 
-.eco-screen { position: relative; aspect-ratio: 16 / 9; min-height: 240px; }
+.eco-screen { position: relative; aspect-ratio: 16 / 9; }
 .eco-scene {
   position: absolute; inset: 0; display: grid; place-items: center;
   padding: clamp(14px, 3.5vw, 34px); opacity: 0; visibility: hidden; transform: translateY(10px);
@@ -183,13 +183,14 @@
 
 @media (max-width: 640px) {
   .eco-detail-meta { grid-template-columns: minmax(0, 1fr); }
+  .eco-screen { aspect-ratio: auto; height: 260px; }
   .ep-winbody { grid-template-columns: 84px minmax(0, 1fr); min-height: 150px; }
   .ep-side span { padding: 5px 6px; font-size: 10px; }
   .eco-player-time { display: none; }
   .ep-platforms div { padding: 8px 6px; }
 }
 @media (max-width: 420px) {
-  .eco-screen { min-height: 236px; }
+  .eco-screen { height: 248px; }
   .ep-winbody { grid-template-columns: 78px minmax(0, 1fr); }
   .ep-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ep-tile:nth-child(3) { display: none; }
