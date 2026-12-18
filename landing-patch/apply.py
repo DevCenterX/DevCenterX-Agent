@@ -36,6 +36,9 @@ def build_ecosistemas(home_html, section):
     out = out.replace("<title>DevCenterX</title>", "<title>Ecosistemas \u2014 DevCenterX</title>")
     out = out.replace("https://devcenterx.vercel.app/", "https://devcenterx.vercel.app/ecosistemas.html")
     out = out.replace("ecosistemas.htmlassets", "ecosistemas.html/assets")
+    out = out.replace(
+        "</body>",
+        '  <script src="/ecosistemas-detail.js" defer></script>\n</body>')
     return out
 
 
@@ -60,6 +63,9 @@ def main():
     # --- Ecosistemas: misma cabecera y pie, con el mapa completo ---
     (LANDING / "ecosistemas.html").write_text(
         build_ecosistemas(home_html, section), encoding="utf-8")
+    (LANDING / "ecosistemas-detail.js").write_text(
+        (PATCH / "ecosistemas-detail.js").read_text(encoding="utf-8"),
+        encoding="utf-8")
 
     # --- Estilos: base viva + Ecosistemas + inicio v2 (sin duplicar) ---
     css = LANDING / "styles.css"
@@ -69,6 +75,7 @@ def main():
     if idx != -1:
         base_css = base_css[:idx].rstrip()
     eco_css = (PATCH / "ecosistemas-styles.css").read_text(encoding="utf-8")
+    detail_css = (PATCH / "ecosistemas-detail.css").read_text(encoding="utf-8")
     home_css = (PATCH / "home-v2.css").read_text(encoding="utf-8")
     header_css = (PATCH / "home-header-fix.css").read_text(encoding="utf-8")
     css.write_text(
@@ -77,6 +84,7 @@ def main():
         "   Ecosistemas \u2014 mapa central de apps, redes y agentes de IA\n"
         "   ============================================================ */\n" +
         eco_css +
+        "\n\n" + detail_css +
         "\n\n/* Ecosistemas CTA */\n.eco-cta { display: flex; justify-content: center; margin-top: 28px; }\n" +
         "\n" + home_css +
         "\n" + header_css,
