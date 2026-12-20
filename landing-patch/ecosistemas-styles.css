@@ -1,49 +1,65 @@
-/* Ecosistemas — mapa de pegatinas técnicas */
+/* Ecosistemas — paleta grafito, oro discreto y acero */
 .eco-section {
   position: relative;
   overflow: hidden;
-  --ink: #e8f2ff;
-  --paper: #132334;
-  --paper-2: #0b1624;
-  --on-accent: #07121d;
-  --on-yellow: #07121d;
-  --c-blue: #5aa9ff;
-  --c-coral: #ff7a59;
-  --c-yellow: #ffd24d;
-  --c-mint: #3fd9b0;
-  --c-violet: #a98bff;
+  --ink: #d6cfc0;
+  --paper: #14171d;
+  --paper-2: #0c0e12;
+  --text: #f0ece3;
+  --text-soft: #a9a59b;
+  --on-accent: #101216;
+  --on-yellow: #101216;
+  --c-blue: #6f8fae;
+  --c-coral: #c2a15e;
+  --c-yellow: #6f8fae;
+  --c-mint: #4f9a82;
+  --c-violet: #9c8cb5;
   border-top: 3px solid var(--ink);
   background:
-    radial-gradient(circle at 10% 16%, color-mix(in srgb, var(--c-coral) 18%, transparent), transparent 30%),
-    radial-gradient(circle at 90% 6%, color-mix(in srgb, var(--c-yellow) 16%, transparent), transparent 28%),
-    radial-gradient(circle at 84% 90%, color-mix(in srgb, var(--c-mint) 16%, transparent), transparent 32%),
+    radial-gradient(circle at 10% 16%, color-mix(in srgb, var(--c-coral) 14%, transparent), transparent 30%),
+    radial-gradient(circle at 90% 6%, color-mix(in srgb, var(--c-blue) 13%, transparent), transparent 28%),
+    radial-gradient(circle at 84% 90%, color-mix(in srgb, var(--c-mint) 13%, transparent), transparent 32%),
     var(--paper-2);
   color: var(--text);
 }
 html[data-theme="light"] .eco-section {
-  --ink: #16263b;
-  --paper: #ffffff;
-  --paper-2: #eef4fa;
+  --ink: #1c2430;
+  --paper: #fffdf8;
+  --paper-2: #f4f1ea;
+  --text: #1b2430;
+  --text-soft: #4d5663;
   --on-accent: #ffffff;
-  --on-yellow: #16263b;
-  --c-blue: #1f6fe0;
-  --c-coral: #e0441f;
-  --c-yellow: #f5b400;
-  --c-mint: #087f68;
-  --c-violet: #6240d8;
+  --on-yellow: #ffffff;
+  --c-blue: #31597a;
+  --c-coral: #7a5f24;
+  --c-yellow: #31597a;
+  --c-mint: #1f5e4c;
+  --c-violet: #4f4368;
+  background:
+    radial-gradient(circle at 10% 16%, color-mix(in srgb, var(--c-coral) 10%, transparent), transparent 30%),
+    radial-gradient(circle at 90% 6%, color-mix(in srgb, var(--c-blue) 9%, transparent), transparent 28%),
+    radial-gradient(circle at 84% 90%, color-mix(in srgb, var(--c-mint) 9%, transparent), transparent 32%),
+    var(--paper-2);
 }
 @media (prefers-color-scheme: light) {
   html[data-theme="system"] .eco-section {
-    --ink: #16263b;
-    --paper: #ffffff;
-    --paper-2: #eef4fa;
+    --ink: #1c2430;
+    --paper: #fffdf8;
+    --paper-2: #f4f1ea;
+    --text: #1b2430;
+    --text-soft: #4d5663;
     --on-accent: #ffffff;
-    --on-yellow: #16263b;
-    --c-blue: #1f6fe0;
-    --c-coral: #e0441f;
-    --c-yellow: #f5b400;
-    --c-mint: #087f68;
-    --c-violet: #6240d8;
+    --on-yellow: #ffffff;
+    --c-blue: #31597a;
+    --c-coral: #7a5f24;
+    --c-yellow: #31597a;
+    --c-mint: #1f5e4c;
+    --c-violet: #4f4368;
+    background:
+      radial-gradient(circle at 10% 16%, color-mix(in srgb, var(--c-coral) 10%, transparent), transparent 30%),
+      radial-gradient(circle at 90% 6%, color-mix(in srgb, var(--c-blue) 9%, transparent), transparent 28%),
+      radial-gradient(circle at 84% 90%, color-mix(in srgb, var(--c-mint) 9%, transparent), transparent 32%),
+      var(--paper-2);
   }
 }
 
