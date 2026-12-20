@@ -34,7 +34,27 @@ def build_ecosistemas(home_html, section):
     out = out.replace('href="#proyectos"', 'href="/#proyectos"')
     out = out.replace('href="#redes"', 'href="/#redes"')
     out = out.replace("<title>DevCenterX</title>", "<title>Ecosistemas \u2014 DevCenterX</title>")
-    out = out.replace("https://devcenterx.vercel.app/", "https://devcenterx.vercel.app/ecosistemas.html")
+    out = out.replace(
+        '<meta property="og:url" content="https://devcenterx.vercel.app/">',
+        '<meta property="og:url" content="https://devcenterx.vercel.app/ecosistemas.html">')
+    out = out.replace(
+        '<link rel="canonical" href="https://devcenterx.vercel.app/">',
+        '<link rel="canonical" href="https://devcenterx.vercel.app/ecosistemas.html">')
+    out = out.replace(
+        '<meta name="description" content="DevCenterX es un laboratorio independiente de desarrollo. Creamos software para escritorio, Android, web, automatización y experiencias interactivas.">',
+        '<meta name="description" content="Explora los ecosistemas de DevCenterX: aplicaciones, herramientas, redes y agentes de IA en un solo mapa.">')
+    out = out.replace(
+        '<meta property="og:title" content="DevCenterX">',
+        '<meta property="og:title" content="Ecosistemas \u2014 DevCenterX">')
+    out = out.replace(
+        '<meta property="og:description" content="Software, sistemas y experiencias digitales desarrolladas por un laboratorio independiente.">',
+        '<meta property="og:description" content="Explora los ecosistemas de DevCenterX: aplicaciones, herramientas, redes y agentes de IA en un solo mapa.">')
+    out = out.replace(
+        '<meta name="twitter:title" content="DevCenterX">',
+        '<meta name="twitter:title" content="Ecosistemas \u2014 DevCenterX">')
+    out = out.replace(
+        '<meta name="twitter:description" content="Un laboratorio independiente de desarrollo de software.">',
+        '<meta name="twitter:description" content="Aplicaciones, herramientas, redes y agentes de IA de DevCenterX en un solo mapa.">')
     out = out.replace("ecosistemas.htmlassets", "ecosistemas.html/assets")
     out = out.replace(
         "</body>",
