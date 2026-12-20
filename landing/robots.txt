@@ -1,6 +1,76 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://devcenterx.vercel.app/sitemap.xml
 Disallow: /tareas.html
 Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /tareas.html
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /tareas.html
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /tareas.html
+Disallow: /api/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /tareas.html
+Disallow: /api/
+
+User-agent: YandexBot
+Allow: /
+Disallow: /tareas.html
+Disallow: /api/
+
+User-agent: Baiduspider
+Allow: /
+Disallow: /tareas.html
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /tareas.html
+Disallow: /api/
+
+User-agent: Slurp
+Allow: /
+Disallow: /tareas.html
+Disallow: /api/
+
+User-agent: Sogou web spider
+Allow: /
+Disallow: /tareas.html
+Disallow: /api/
+
+User-agent: SeznamBot
+Allow: /
+Disallow: /tareas.html
+Disallow: /api/
+
+User-agent: PetalBot
+Allow: /
+Disallow: /tareas.html
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /tareas.html
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /tareas.html
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /tareas.html
+Disallow: /api/
+
+Sitemap: https://devcenterx.vercel.app/sitemap.xml
