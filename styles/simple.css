@@ -464,3 +464,85 @@ a, button, input, select, textarea, .settings-card, .app-card {
 .demo-result-site-nav > span {
   white-space: nowrap;
 }
+
+/* Mini demo interactiva: orden simple, sin columnas aplastadas */
+.product-workspace--demo .demo-suite-sidebar {
+  display: none !important;
+}
+
+.product-workspace--demo .demo-suite-main {
+  width: 100%;
+}
+
+.product-workspace--demo .demo-flow-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 16px !important;
+}
+
+.product-workspace--demo .demo-view-heading h2 {
+  font-size: 22px !important;
+  line-height: 1.2 !important;
+}
+
+.product-workspace--demo .demo-flow-user-message p {
+  line-height: 1.45;
+}
+
+.product-workspace--demo .demo-flow-steps {
+  display: grid;
+  gap: 8px;
+}
+
+.product-workspace--demo .demo-flow-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-workspace--demo .demo-flow-step-state {
+  margin-left: auto;
+}
+
+.product-workspace--demo .demo-flow-prompt-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.product-workspace--demo .demo-flow-prompt-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-workspace--demo .demo-suite-button--primary {
+  background: #c93a32 !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+}
+
+.product-workspace--demo .demo-flow-result-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.product-workspace--demo .demo-result-projects strong {
+  white-space: normal;
+  line-height: 1.25;
+}
+
+.product-workspace--demo {
+  display: block !important;
+}
+
+.product-workspace--demo .demo-suite-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
