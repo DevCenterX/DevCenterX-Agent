@@ -20,9 +20,9 @@
   background: rgba(4, 7, 12, .74);
   -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
 }
-.eco-detail[open] { animation: eco-detail-in 200ms var(--ease); }
+.eco-detail[open] { animation: eco-detail-in 260ms cubic-bezier(.22, .61, .36, 1); }
 @keyframes eco-detail-in {
-  from { opacity: 0; transform: scale(.992); }
+  from { opacity: 0; transform: scale(.988) translateY(6px); }
   to { opacity: 1; transform: none; }
 }
 .eco-detail-shell { display: flex; flex-direction: column; height: 100%; min-height: 0; }
@@ -62,13 +62,14 @@
   grid-template-columns: minmax(0, 1fr) clamp(290px, 23vw, 370px);
   gap: clamp(16px, 1.8vw, 32px);
   padding: clamp(12px, 1.5vw, 26px) clamp(16px, 2vw, 32px);
-  overflow: auto;
+  overflow: hidden;
   overscroll-behavior: contain;
 }
 .eco-detail-main { display: flex; min-width: 0; min-height: 0; }
 .eco-detail-side {
-  display: flex; flex-direction: column; gap: clamp(16px, 1.6vw, 24px);
-  min-width: 0; padding-right: 2px;
+  display: flex; flex-direction: column; gap: clamp(16px, 1.6vw, 22px);
+  min-width: 0; min-height: 0; padding-right: 6px; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-gutter: stable;
 }
 .eco-detail-desc {
   margin: 0; max-width: 42ch;
@@ -86,6 +87,39 @@
 .eco-detail-meta a { color: var(--c-coral); font-weight: 600; text-decoration: none; }
 .eco-detail-meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .eco-meta-muted { color: var(--text); font-weight: 500; }
+
+/* Bloques de información de la ficha */
+.eco-side-block { display: grid; gap: 8px; }
+.eco-side-block h3 {
+  margin: 0; color: var(--text); font: 600 13px/1.3 var(--font-body); letter-spacing: 0;
+}
+.eco-cat-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+.eco-cat-list li {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  padding: 7px 0; border-top: 1px solid var(--line-eco);
+  font-size: 13.5px; color: var(--text);
+}
+.eco-cat-list em { font: 500 11.5px/1 "IBM Plex Mono", monospace; color: var(--text-soft); font-style: normal; }
+.eco-dl-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.eco-dl-list li {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 0; border-top: 1px solid var(--line-eco);
+}
+.eco-dl-list li:last-child { border-bottom: 1px solid var(--line-eco); }
+.eco-dl-copy { display: grid; gap: 3px; min-width: 0; }
+.eco-dl-copy strong { font-size: 13.5px; font-weight: 600; color: var(--text); }
+.eco-dl-copy small { font-size: 12px; line-height: 1.35; color: var(--text-soft); }
+.eco-dl-list a {
+  flex: 0 0 auto; color: var(--c-coral); font-size: 12.5px; font-weight: 600; text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--c-coral) 45%, transparent); padding-bottom: 1px;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.eco-dl-list a:hover, .eco-dl-list a:focus-visible { color: var(--text); border-bottom-color: var(--text); }
+.eco-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.eco-steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.eco-steps li + li { padding-top: 10px; border-top: 1px solid var(--line-eco); }
+.eco-steps span { font: 500 11px/1 "IBM Plex Mono", monospace; color: var(--c-coral); }
+.eco-steps p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-soft); }
 
 /* Índice de escenas */
 .eco-scenes { display: grid; }
@@ -311,7 +345,8 @@
   .eco-detail-main { flex: none; }
   .eco-player { flex: none; }
   .eco-screen { flex: none; aspect-ratio: 5 / 4; }
-  .eco-detail-side { gap: 16px; padding-right: 0; }
+  .eco-detail-side { gap: 16px; padding-right: 0; overflow: visible; }
+  .eco-cat-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .eco-detail-actions { margin-top: 4px; }
   .eco-detail-actions .button { flex: 1 1 auto; justify-content: center; text-align: center; }
   .eco-player-time { display: none; }
@@ -359,8 +394,11 @@
   .ep-platforms { grid-template-columns: minmax(0, 1fr); }
   .ep-platforms li { grid-template-columns: 1fr auto; align-items: baseline; gap: 8px; }
 }
+@media (max-width: 380px) {
+  .eco-cat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (prefers-reduced-motion: reduce) {
   .eco-detail[open] { animation: none !important; }
   .eco-scene, .eco-ctrl, .eco-detail-close, .eco-detail-actions .button,
-  .eco-scenes button, .eco-meta-row a { transition: none !important; }
+  .eco-scenes button, .eco-meta-row a, .eco-dl-list a { transition: none !important; }
 }
