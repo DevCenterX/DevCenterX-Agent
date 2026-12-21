@@ -1,0 +1,221 @@
+/* ============================================================
+   DevCenterX · Sistema de diseño simple
+   Reglas para un proyecto grande:
+   1. Una acción principal por pantalla. Todo lo demás, secundario.
+   2. Un solo acento (rojo DevCenterX). El resto, neutros.
+      El color comunica estado o categoría, nunca decora.
+   3. Espaciado en múltiplos de 4. Aire antes que bordes.
+   4. Superficies planas: 1px de borde, sin brillos ni degradados.
+      Sombra solo en lo que flota (menús, modales, barra móvil).
+   5. Dos radios: 12 controles, 16 tarjetas. Nada más.
+   6. Tipografía: un tamaño por nivel, títulos con peso, texto
+      secundario gris y corto. Si un texto no ayuda, se quita.
+   7. Movimiento: 160ms para responder al toque. Sin animaciones
+      infinitas decorativas; solo carga y estado.
+   8. Iconos del mismo tamaño y trazo, en contenedor neutro.
+   ============================================================ */
+
+:root {
+  --dcx-accent: #e63b32;
+  --dcx-accent-hover: #d12f27;
+  --dcx-radius-control: 12px;
+  --dcx-radius-card: 16px;
+  --dcx-border: rgba(148, 163, 184, 0.18);
+  --dcx-surface: rgba(148, 163, 184, 0.06);
+  --dcx-text-2: #94a3b8;
+}
+
+body.light-theme,
+html[data-theme="light"] body {
+  --dcx-border: rgba(15, 23, 42, 0.1);
+  --dcx-surface: rgba(15, 23, 42, 0.035);
+  --dcx-text-2: #64748b;
+}
+
+/* ---------- Tipografía y ritmo ---------- */
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* ---------- Botones: uno principal, resto neutro ---------- */
+.button-primary, .landing-header-cta, .start-chat-btn,
+.settings-btn-primary, .create-btn, .publish-btn {
+  background: var(--dcx-accent) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: var(--dcx-radius-control) !important;
+  box-shadow: none !important;
+  font-weight: 600;
+}
+
+.button-primary:hover, .landing-header-cta:hover, .start-chat-btn:hover,
+.settings-btn-primary:hover, .create-btn:hover, .publish-btn:hover {
+  background: var(--dcx-accent-hover) !important;
+  transform: none;
+}
+
+.button-secondary, .settings-btn, .suggestion-chip, .mode-selector {
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid var(--dcx-border) !important;
+  border-radius: var(--dcx-radius-control) !important;
+  box-shadow: none !important;
+  font-weight: 550;
+}
+
+.mode-selector.active {
+  border-color: var(--dcx-accent) !important;
+  color: var(--dcx-accent) !important;
+}
+
+/* ---------- Tarjetas planas ---------- */
+.settings-card, .usage-card, .apps-card, .stat-card, .app-card,
+.faq-item, .feature-card, .product-window {
+  border: 1px solid var(--dcx-border) !important;
+  border-radius: var(--dcx-radius-card) !important;
+  box-shadow: none !important;
+}
+
+.settings-card:hover, .app-card:hover, .feature-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: rgba(148, 163, 184, 0.32) !important;
+}
+
+.settings-card-icon, .usage-card-icon, .welcome-icon {
+  background: var(--dcx-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--dcx-border);
+  border-radius: var(--dcx-radius-control) !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Campos ---------- */
+input, select, textarea {
+  border-radius: var(--dcx-radius-control) !important;
+  box-shadow: none !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--dcx-accent) !important;
+  outline: 2px solid rgba(230, 59, 50, 0.25);
+  outline-offset: 0;
+}
+
+/* ---------- Navegación lateral tranquila ---------- */
+.sidebar .nav-item, .sidebar a {
+  border-radius: var(--dcx-radius-control);
+  box-shadow: none !important;
+}
+
+.sidebar .nav-item.active, .sidebar a.active {
+  background: var(--dcx-surface) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  font-weight: 600;
+}
+
+/* Barra móvil: activa neutra con acento, sin degradado */
+.dcx-mobile-nav a[aria-current="page"] {
+  background: var(--dcx-surface) !important;
+  color: var(--dcx-accent) !important;
+}
+
+/* ---------- Fuera decoración que no informa ---------- */
+.dashboard-hero-badge,
+.chat-orbit-track,
+.floating-icons-container,
+.hero-glow, .aurora, .orb {
+  display: none !important;
+}
+
+.landing-hero::before, .landing-hero::after {
+  opacity: 0.35;
+  filter: none;
+}
+
+.hero-kicker {
+  color: var(--dcx-text-2) !important;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+/* ---------- Movimiento corto y útil ---------- */
+*, *::before, *::after {
+  animation-duration: 0.01ms;
+  animation-iteration-count: 1;
+}
+
+.loading-spinner, .spinner, [class*="loading"] [class*="spin"] {
+  animation-duration: 0.9s;
+  animation-iteration-count: infinite;
+}
+
+a, button, input, select, textarea, .settings-card, .app-card {
+  transition: background-color 160ms ease, border-color 160ms ease,
+    color 160ms ease, opacity 160ms ease, transform 160ms ease !important;
+}
+
+/* ---------- Landing: una idea por sección ---------- */
+.landing-hero-inner, .landing-section-inner {
+  max-width: 1120px;
+}
+
+.landing-hero h1 {
+  font-weight: 700;
+}
+
+.hero-lead {
+  max-width: 34rem;
+  color: var(--dcx-text-2);
+}
+
+.landing-header {
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--dcx-border);
+  box-shadow: none !important;
+}
+
+/* ---------- Inicio: el prompt es el protagonista ---------- */
+.greeting-centered h1 {
+  font-weight: 700;
+}
+
+.dashboard-hero-subtitle {
+  color: var(--dcx-text-2);
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.input-wrapper, .home-search .input-wrapper {
+  border: 1px solid var(--dcx-border) !important;
+  border-radius: var(--dcx-radius-card) !important;
+  box-shadow: none !important;
+}
+
+.suggestion-label {
+  color: var(--dcx-text-2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- Listas con divisores, no cajas dentro de cajas ---------- */
+.settings-option, .usage-stat, .faq-item {
+  border-color: var(--dcx-border) !important;
+}
+
+.settings-card-content, .usage-card-content {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
