@@ -97,6 +97,12 @@ def main():
         r'catch \{ data = \{ error: .*? \}; \}',
         'catch { data = { error: response.ok ? (text || "Respuesta no válida.") : "No se pudo conectar con el panel privado. Inténtalo de nuevo." }; }',
         tareas_src, count=1)
+    # En la comprobación inicial de sesión no se muestra un error antes de que
+    # el usuario haga nada; el aviso aparece si intenta entrar.
+    tareas_src = tareas_src.replace(
+        '    } catch (error) {\n      showLogin(error.message);\n    }\n  }\n\n  loginForm.addEventListener',
+        '    } catch {\n      showLogin();\n    }\n  }\n\n  loginForm.addEventListener',
+        1)
     tareas_js.write_text(tareas_src, encoding="utf-8")
     tareas_html = LANDING / "tareas.html"
     tareas_live = tareas_html.read_text(encoding="utf-8")
