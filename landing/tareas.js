@@ -114,7 +114,7 @@
       taskMessage.textContent = "Tarea guardada. El agente la recogerá cuando esté conectado.";
       await refreshTasks();
     } catch (error) {
-      taskMessage.style.color = "#d98282";
+      taskMessage.style.color = "#d39a95";
       taskMessage.textContent = error.message;
       if (error.status === 401) showLogin("Tu sesión ha caducado. Vuelve a entrar.");
     } finally {
@@ -142,7 +142,7 @@
       await request("/api/tasks", { method: "PATCH", body: JSON.stringify({ action: "cancel", taskId }) });
       await refreshTasks(true);
     } catch (error) {
-      taskMessage.style.color = "#d98282";
+      taskMessage.style.color = "#d39a95";
       taskMessage.textContent = error.message;
       button.disabled = false;
     }
