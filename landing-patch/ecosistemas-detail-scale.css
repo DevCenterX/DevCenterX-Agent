@@ -38,6 +38,9 @@
 .ep-platforms strong { font-size: clamp(15px, 2.3cqw, 40px); }
 .ep-platforms span { font-size: clamp(11px, 1.3cqw, 20px); }
 
+@media (max-width: 900px) {
+  .eco-detail-main, .eco-player { width: 100%; }
+}
 @media (max-width: 640px) {
   .ep-app { width: 100%; }
   .ep-area-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -45,8 +48,6 @@
   .ep-platforms li { padding: 10px 9px; }
   .ep-platforms strong { font-size: 13px; }
   .ep-platforms span { font-size: 10px; }
-}
-@media (max-width: 640px) {
   .ep-cover h3 { font-size: clamp(28px, 8.6cqw, 52px); }
   .ep-areas h3, .ep-download h3 { font-size: clamp(22px, 7.4cqw, 38px); }
 }
