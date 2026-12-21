@@ -50,3 +50,19 @@ pruebas (`npm test`) + actualizaciones semanales de dependencias.
 
 Abre un issue privado en GitHub o contacta al mantenedor. No publiques
 claves ni datos de usuarios en el reporte.
+
+## Backend y cookies (2026-12-21)
+
+- Sesión con cookie `__Host-dcx_session`: HttpOnly, Secure,
+  SameSite=Strict, Path=/, 12 horas, firmada con HMAC-SHA256
+  (`SESSION_SECRET` recomendado en Vercel). JavaScript no puede leerla.
+- Mutaciones con cookie exigen cabecera `X-DCX-Request: 1` (CSRF),
+  además de origen exacto permitido y CORS con credenciales solo ahí.
+- Sin cookies de rastreo ni publicidad: solo la cookie esencial de
+  sesión. Preferencias (tema, modelo BYOK) viven en el navegador.
+- API: límite de tamaño y tipo JSON, ritmo por usuario/IP con
+  cabeceras `X-RateLimit-*` y `Retry-After`, `X-Request-Id` en cada
+  respuesta y registro estructurado sin secretos ni correos.
+- Claves de proveedores en cabecera, nunca en la URL. Peticiones
+  salientes sin redirecciones y sin referrer.
+- `GET /api/health` para monitoreo y `/.well-known/security.txt`.

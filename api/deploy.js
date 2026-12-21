@@ -1,6 +1,7 @@
-import { allowRate, authenticateFirebaseRequest, buildProjectSlug, ownerHash, setApiCors, validateDeploymentContent, validateDeploymentFiles } from '../lib/api-security.js';
+import { authenticateFirebaseRequest, buildProjectSlug, checkRate, guardJsonBody, logEvent, ownerHash, requestId, setApiCors, setRateHeaders, validateDeploymentContent, validateDeploymentFiles } from '../lib/api-security.js';
 
 export default async function handler(request, response) {
+  const id = requestId(request, response);
   if (!setApiCors(request, response, ['POST'])) return response.status(403).json({ error: 'Origen no permitido.' });
   if (request.method === 'OPTIONS') return response.status(204).end();
   if (request.method !== 'POST') {
@@ -9,9 +10,13 @@ export default async function handler(request, response) {
   }
   const auth = await authenticateFirebaseRequest(request);
   if (!auth.user) return response.status(auth.status).json({ error: auth.error });
-  if (!allowRate(request, 'deploy:' + auth.user.uid, 6, 60000)) {
-    return response.status(429).json({ error: 'Has iniciado demasiados despliegues. Espera un momento.' });
+  const rate = checkRate(request, 'deploy:' + auth.user.uid, 6, 60000);
+  setRateHeaders(response, rate);
+  if (!rate.allowed) {
+    return response.status(429).json({ error: 'Has iniciado demasiados despliegues. Espera un momento.', requestId: id });
   }
+  const guard = guardJsonBody(request, 4500000);
+  if (!guard.ok) return response.status(guard.status).json({ error: guard.error, requestId: id });
 
   const body = request.body || {};
   const name = typeof body.name === 'string' ? body.name.trim() : '';
@@ -38,6 +43,8 @@ export default async function handler(request, response) {
         target: body.target === 'preview' ? 'preview' : 'production',
         meta: { dcxManaged: 'true', dcxOwnerHash: ownerHash(auth.user.uid), dcxProjectVersion: '2' },
       }),
+      redirect: 'error',
+      referrerPolicy: 'no-referrer',
       signal: AbortSignal.timeout(28000),
     });
     let data;
@@ -47,6 +54,7 @@ export default async function handler(request, response) {
       const status = [400, 402, 403, 409, 429].includes(vercelResponse.status) ? vercelResponse.status : 502;
       return response.status(status).json({ error: 'No se pudo crear el despliegue. Inténtalo nuevamente.' });
     }
+    logEvent('deploy.created', { requestId: id, projectSlug });
     return response.status(200).json({
       id: data.id || null, url: data.url || null,
       readyState: data.readyState || data.state || 'QUEUED', projectSlug,

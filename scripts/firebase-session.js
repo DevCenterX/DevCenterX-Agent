@@ -1,5 +1,5 @@
 (() => {
-  const TOKEN_KEY = 'devcenter_firebase_id_token';
+  const SESSION_FLAG = 'devcenter_session_cookie_at';
   const FIREBASE_CONFIG = Object.freeze({
     apiKey: 'AIzaSyCsgsrFZ_nTMrtK69f6815I0Hcc1kTASHY',
     authDomain: 'devcenter-agent-48c86.firebaseapp.com',
@@ -45,20 +45,33 @@
     const isLoggedIn = localStorage.getItem('devcenter_isLoggedIn') === 'true';
     const storedUid = localStorage.getItem('devcenter_user_id');
     if (!isLoggedIn || !storedUid) {
-      sessionStorage.removeItem(TOKEN_KEY);
       throw new Error('Inicia sesión nuevamente para continuar.');
     }
 
     const user = await getCurrentFirebaseUser();
     if (!user || user.uid !== storedUid) {
-      sessionStorage.removeItem(TOKEN_KEY);
       throw new Error('La sesión de Firebase no coincide con la cuenta activa. Inicia sesión nuevamente.');
     }
 
     const token = await user.getIdToken();
     if (!token) throw new Error('Firebase no pudo renovar la sesión.');
-    sessionStorage.setItem(TOKEN_KEY, token);
+    // El token vive solo en memoria. La sesión persistente es la cookie
+    // HttpOnly del servidor, que JavaScript no puede leer.
+    establishSessionCookie(token);
     return token;
+  }
+
+  function establishSessionCookie(token) {
+    try {
+      const last = Number(sessionStorage.getItem(SESSION_FLAG) || 0);
+      if (Date.now() - last < 10 * 60 * 1000) return;
+      sessionStorage.setItem(SESSION_FLAG, String(Date.now()));
+    } catch (_) { /* sin almacenamiento: se intenta igual */ }
+    fetch('/api/session', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Authorization': 'Bearer ' + token, 'X-DCX-Request': '1' },
+    }).catch(() => { /* el Bearer sigue funcionando como respaldo */ });
   }
 
   function getIdToken() {

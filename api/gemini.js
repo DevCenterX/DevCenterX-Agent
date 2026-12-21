@@ -1,9 +1,10 @@
-import { allowRate, authenticateFirebaseRequest, isSafeJsonSchema, setApiCors } from '../lib/api-security.js';
+import { authenticateFirebaseRequest, checkRate, guardJsonBody, isSafeJsonSchema, requestId, setApiCors, setRateHeaders } from '../lib/api-security.js';
 
 const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent';
 const isPlainObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 
 export default async function handler(request, response) {
+  const id = requestId(request, response);
   if (!setApiCors(request, response, ['POST'])) return response.status(403).json({ error: 'Origen no permitido.' });
   if (request.method === 'OPTIONS') return response.status(204).end();
   if (request.method !== 'POST') {
@@ -13,9 +14,13 @@ export default async function handler(request, response) {
 
   const auth = await authenticateFirebaseRequest(request);
   if (!auth.user) return response.status(auth.status).json({ error: auth.error });
-  if (!allowRate(request, 'generator:' + auth.user.uid, 20, 60000)) {
-    return response.status(429).json({ error: 'Has solicitado demasiadas generaciones. Espera un momento.' });
+  const rate = checkRate(request, 'generator:' + auth.user.uid, 20, 60000);
+  setRateHeaders(response, rate);
+  if (!rate.allowed) {
+    return response.status(429).json({ error: 'Has solicitado demasiadas generaciones. Espera un momento.', requestId: id });
   }
+  const guard = guardJsonBody(request, 512000);
+  if (!guard.ok) return response.status(guard.status).json({ error: guard.error, requestId: id });
 
   const body = request.body || {};
   const message = typeof body.message === 'string' ? body.message.trim() : '';
@@ -74,9 +79,11 @@ export default async function handler(request, response) {
   }
 
   try {
-    const geminiResponse = await fetch(GEMINI_ENDPOINT + '?key=' + encodeURIComponent(apiKey), {
+    const geminiResponse = await fetch(GEMINI_ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+      redirect: 'error',
+      referrerPolicy: 'no-referrer',
       body: JSON.stringify({ contents, generationConfig }),
       signal: AbortSignal.timeout(28000),
     });

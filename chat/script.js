@@ -89,7 +89,7 @@ async function callChatGemini({ url, payload, apiKeyOverride, contextLabel }) {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + idToken
+            'Authorization': 'Bearer ' + idToken, 'X-DCX-Request': '1'
         },
         body: JSON.stringify(requestBody)
     });

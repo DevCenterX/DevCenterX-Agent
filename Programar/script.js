@@ -1068,7 +1068,7 @@ async function generateCode(prompt){
             if (!authenticatedUser) throw new Error('Configura tu modelo en Ajustes → Tu modelo de IA, o inicia sesión para usar el modelo de respaldo.');
             const idToken = await authenticatedUser.getIdToken();
             sessionStorage.setItem('devcenter_firebase_id_token', idToken);
-            const res=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+idToken},body:JSON.stringify({message:fullPrompt,mode:'programar'})});
+            const res=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+idToken,'X-DCX-Request':'1'},body:JSON.stringify({message:fullPrompt,mode:'programar'})});
             if(!res.ok){const ed=await res.json().catch(()=>({}));throw new Error(ed?.error||`API ${res.status}: ${res.statusText}`);}
             const data=await res.json();rawText=data.reply||'';
         }
@@ -1449,7 +1449,7 @@ ${html}
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + idToken
+                'Authorization': 'Bearer ' + idToken, 'X-DCX-Request': '1'
             },
             body: JSON.stringify({
                 name: slug,
@@ -1520,7 +1520,7 @@ async function deleteVercelProject(slug) {
 
         const res = await fetch(`/api/delete-project?slug=${encodeURIComponent(slug)}`, {
             method: 'DELETE',
-            headers: { 'Authorization': 'Bearer ' + idToken }
+            headers: { 'Authorization': 'Bearer ' + idToken, 'X-DCX-Request': '1' }
         });
         const data = await res.json();
         if (!res.ok) {

@@ -594,7 +594,7 @@
                     const idToken = window.DCXAuth ? await window.DCXAuth.getIdToken() : '';
                     const response = await fetch(apiUrl, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + idToken },
+                        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + idToken, 'X-DCX-Request': '1' },
                         body: JSON.stringify(requestBody)
                     });
 
