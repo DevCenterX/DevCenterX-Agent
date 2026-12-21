@@ -3111,6 +3111,7 @@ a.eco-node:hover .eco-node-tag, a.eco-node:focus-visible .eco-node-tag { color: 
   stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
 }
 .home-social-list a:first-child svg { fill: currentColor; stroke: none; }
+.home-social-list a:nth-child(4) svg { width: 18px; height: 18px; flex-basis: 18px; }
 .home-social-list a:hover { color: var(--blue); background: var(--surface); }
 
 /* Pie */
@@ -3145,6 +3146,7 @@ a.eco-node:hover .eco-node-tag, a.eco-node:focus-visible .eco-node-tag { color: 
     grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center;
     justify-content: flex-start; gap: 8px 18px;
   }
+  .home-card-foot .project-state { margin-left: 0; }
   .home-eco-inner { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 20px; }
   .home-eco .button { width: 100%; }
   .home-social-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3152,12 +3154,16 @@ a.eco-node:hover .eco-node-tag, a.eco-node:focus-visible .eco-node-tag { color: 
   .home-social-list a + a { border-left: 0; }
   .home-social-list a:nth-child(even) { border-left: 1px solid var(--line); }
   .home-social-list a:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .home-social-list a:last-child:nth-child(odd) { grid-column: 1 / -1; border-left: 0; }
   .home-footer-main { min-height: 0; flex-direction: column; align-items: flex-start; gap: 8px; padding-block: 28px; }
+}
+@media (max-width: 560px) {
+  .home-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
 }
 @media (max-width: 420px) {
   .home-actions { flex-direction: column; align-items: stretch; }
   .home-actions .button { width: 100%; }
-  .home-facts { justify-content: space-between; gap: 14px; }
+  .home-facts { gap: 14px 16px; }
   .dx-sheet-list li { padding: 12px 14px; grid-template-columns: 22px minmax(0, 1fr); }
   .dx-sheet-tag { grid-column: 2; }
   .dx-sheet-head, .dx-sheet-foot { padding-inline: 14px; }
@@ -3296,7 +3302,6 @@ a.eco-node:hover .eco-node-tag, a.eco-node:focus-visible .eco-node-tag { color: 
 }
 @media (max-width: 420px) {
   .home-about-facts > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
-  .home-facts { justify-content: flex-start; gap: 12px 22px; }
   .home-download .button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
