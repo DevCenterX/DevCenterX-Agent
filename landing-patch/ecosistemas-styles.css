@@ -66,7 +66,7 @@ html[data-theme="light"] .eco-section {
   font: 600 clamp(36px, 4.6vw, 60px)/1.02 var(--font-display);
   letter-spacing: -.04em; color: var(--text);
 }
-.eco-intro { margin: 0; color: var(--text-soft); font-size: clamp(15px, 1.3vw, 17px); }
+.eco-intro { margin: 0; max-width: 62ch; color: var(--text-soft); font-size: clamp(15px, 1.3vw, 17px); line-height: 1.6; }
 
 /* Mapa: ramas abiertas con reglas finas, sin tarjetas */
 .eco-map { --eco-gap: clamp(20px, 2.4vw, 40px); position: relative; z-index: 1; }
@@ -112,7 +112,7 @@ html[data-theme="light"] .eco-section {
 }
 
 /* Ramas */
-.eco-branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: var(--eco-gap); }
+.eco-branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: var(--eco-gap); }
 .eco-branch { position: relative; min-width: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
 .eco-branch + .eco-branch { padding-left: var(--eco-gap); border-left: 1px solid var(--line-eco); }
 .eco-branch-head {
@@ -174,8 +174,13 @@ a.eco-node:hover .eco-node-tag, a.eco-node:focus-visible .eco-node-tag { color: 
 
 /* Responsive */
 @media (max-width: 900px) {
-  .eco-node-tag { display: none; }
   .eco-links { display: none; }
+  .eco-node { flex-wrap: wrap; row-gap: 2px; padding-block: 10px; }
+  a.eco-node { justify-content: flex-start; }
+  .eco-node-tag {
+    flex: 0 0 100%; margin-left: 0; padding-left: 0;
+    text-align: left; font-size: 12px; color: var(--muted);
+  }
   .eco-branches { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .eco-branch { margin-top: 36px; }
   .eco-branch + .eco-branch { padding-left: 0; border-left: 0; }
