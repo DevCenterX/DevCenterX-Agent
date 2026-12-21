@@ -1,6 +1,6 @@
 # DevCenterX Agent
 
-Plataforma web para crear, programar, editar, documentar y publicar aplicaciones con asistencia de inteligencia artificial.
+Plataforma web **gratuita** para crear, programar, editar, documentar y publicar aplicaciones con asistencia de inteligencia artificial. Sin planes ni límites de apps o mensajes: cada usuario conecta **su propio modelo** (clave gratuita de Gemini, Groq u OpenRouter, otro proveedor, u Ollama/LM Studio en su computadora) y su clave nunca pasa por los servidores de DevCenterX.
 
 ## Arquitectura actual
 
@@ -23,6 +23,7 @@ El proyecto mantiene una arquitectura multipágina basada en HTML, CSS y JavaScr
 | Documentación | `docs/` |
 | API de servidor | `api/` |
 | Seguridad y validadores de API | `lib/api-security.js` |
+| Tu modelo (BYOK) | `scripts/byok-models.js`, `scripts/byok-settings.js`, [docs/TU-MODELO.md](docs/TU-MODELO.md) |
 
 Las rutas heredadas se conservan mientras se comprueba su uso. No se deben eliminar directorios duplicados ni archivos estáticos hasta confirmar todas sus referencias y los enlaces publicados.
 
@@ -72,9 +73,18 @@ npm run preview
 ```
 
 
-## Modelos Gemini
+## Tu modelo de IA (BYOK)
 
-El asistente usa identificadores estables actuales para evitar depender de modelos retirados o alias que pueden cambiar: Gemini 3.8 Flash para programación, agente y tareas generales; Gemini 3.5 Flash-Lite para consultas ligeras. Los modelos los puede actualizar el equipo cuando Google publique nuevas versiones estables.
+En **Ajustes → Tu modelo de IA** cada usuario elige proveedor y modelo:
+Gemini, OpenRouter (modelos `:free`), Groq, Mistral, Cerebras, OpenAI,
+Anthropic Claude, Ollama y LM Studio locales, o cualquier endpoint compatible
+con OpenAI. La clave se guarda solo en su navegador y las peticiones van
+directo a su proveedor; se usa en Chat, Programar y Docs. Detalle y límites
+de cada proveedor en [docs/TU-MODELO.md](docs/TU-MODELO.md).
+
+Las claves Gemini del servidor (`GEMINI_API_PG`, `GEMINI_KEY_CHAT`) son solo
+un respaldo opcional del operador para usuarios sin modelo propio. Sin ellas,
+la plataforma sigue funcionando con el modelo de cada usuario.
 
 ## API y seguridad
 
@@ -102,9 +112,11 @@ El servicio de publicación crea nombres de proyecto con un espacio de nombres d
 
 Configura estos valores en Vercel, nunca en el código del navegador:
 
-- `VERCEL_TOKEN`: token utilizado exclusivamente por las funciones de servidor para crear y eliminar despliegues.
-- `GEMINI_API_PG`: clave del proveedor usada por el generador.
-- `GEMINI_KEY_CHAT`: clave fallback para el proxy de chat cuando el usuario no aporta su propia clave.
+- `VERCEL_TOKEN`: token utilizado exclusivamente por las funciones de servidor para crear y eliminar despliegues (único costo del operador, con límite de ritmo anti-abuso).
+- `GEMINI_API_PG` (opcional): respaldo de generación para usuarios sin modelo propio.
+- `GEMINI_KEY_CHAT` (opcional): respaldo de chat para usuarios sin modelo propio.
+
+Ver `.env.example`.
 - `FIREBASE_PROJECT_ID`: opcional; por defecto el proyecto Firebase usado por la aplicación.
 
 La configuración web de Firebase visible en el cliente es configuración pública del SDK. No sustituyas esta configuración por credenciales de cuenta de servicio ni publiques claves de servicio, tokens de Vercel o secretos privados.

@@ -52,8 +52,27 @@ const MODE_SPECIFIC_MODELS = {
 };
 
 async function callChatGemini({ url, payload, apiKeyOverride, contextLabel }) {
+    // Tu modelo primero: si el usuario configuró su clave en Ajustes, la
+    // petición va directo de su navegador a su proveedor (gratis para
+    // DevCenterX y sin pasar por su servidor).
+    if (window.DCXModels && window.DCXModels.isConfigured()) {
+        const cfg = window.DCXModels.getConfig();
+        const contents = (payload && payload.contents) || [];
+        const messages = contents.map((item) => ({
+            role: item.role === 'model' ? 'assistant' : 'user',
+            content: (item.parts || []).map((part) => part.text || '').join('')
+        })).filter((m) => m.content);
+        const requested = payload?.generationConfig?.maxOutputTokens || 4096;
+        const cap = cfg.kind === 'gemini' ? 65536 : cfg.kind === 'anthropic' ? 64000 : 16384;
+        const text = await window.DCXModels.generateText({
+            messages,
+            temperature: payload?.generationConfig?.temperature,
+            maxTokens: Math.min(requested, cap)
+        });
+        return { candidates: [{ content: { parts: [{ text }] } }] };
+    }
     if (!url) {
-        throw new Error('URL requerida para la llamada a ChatGemini');
+        throw new Error('Configura tu modelo en Ajustes → Tu modelo de IA.');
     }
 
     const requestBody = {
@@ -100,7 +119,7 @@ async function callChatGemini({ url, payload, apiKeyOverride, contextLabel }) {
 // ===========================================================================
 
 // ================= LIMITE DE MESAJES Y TIEMPO POR CHAT =====================
-let MAX_MESSAGES_PER_CHAT = 30; // <--- Cambia este valor para ajustar el límite
+let MAX_MESSAGES_PER_CHAT = Infinity; // Gratis: sin límite de DevCenterX; manda la cuota de tu proveedor // <--- Cambia este valor para ajustar el límite
 const RESET_LIMIT_MINUTES = 60; // Tiempo en minutos para restablecer el límite
 // ===========================================================================
 
@@ -4516,25 +4535,9 @@ function setMaxMessagesPerChat(val) {
 
 // --- APLICAR LÍMITE DE MENSAJES POR CHAT Y BLOQUEO DE ENVÍO ---
 function canSendMessage() {
-    const chat = getCurrentChat();
-    if (!chat) return true;
-
-    // --- NUEVO: Restablecer límite si han pasado más de 30 minutos desde el primer mensaje ---
-    if (chat.messages && chat.messages.length > 0) {
-        const firstMsgTime = new Date(chat.messages[0].timestamp || chat.messages[0].createdAt || chat.createdAt);
-        const now = new Date();
-        const diffMinutes = (now - firstMsgTime) / (1000 * 60);
-        if (diffMinutes >= RESET_LIMIT_MINUTES) {
-            chat.messages = [];
-            updateCurrentChat({});
-            saveChats();
-            return true;
-        }
-    }
-
-    const maxMsgs = getMaxMessagesPerChat();
-    const realMsgs = chat.messages.filter(m => m.type === 'user' || m.type === 'ai');
-    return realMsgs.length < maxMsgs;
+    // Sin límite de mensajes de DevCenterX y nunca se borra el historial
+    // por tiempo. Solo manda la cuota del proveedor del usuario.
+    return true;
 }
 
 window.retryGenerateMessage = async function (messageId) {

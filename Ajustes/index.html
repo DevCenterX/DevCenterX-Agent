@@ -34,6 +34,7 @@
   <meta name="apple-mobile-web-app-title" content="DevCenterX">
 
   <meta name="color-scheme" content="light dark">
+  <script type="module" src="/scripts/require-firebase-auth.js"></script>
 </head>
 <body>
   <!-- Controles colapsados (mostrados cuando el sidebar está cerrado) -->
@@ -165,22 +166,21 @@
       <div class="sidebar-footer">
         <div class="user-section">
           <div class="plan-info">
-            <div class="plan-title" id="userPlanTitle">Plan Inicial</div>
+            <div class="plan-title" id="userPlanTitle">Gratis · Tu modelo</div>
             <div class="plan-stats">
               <div class="stat">
-                <span class="stat-label">Free Apps</span>
-                <span class="stat-value" id="userAppsCount">0/10 creadas</span>
+                <span class="stat-label">Apps</span>
+                <span class="stat-value" id="userAppsCount">0 creadas</span>
               </div>
               
               <div class="stat">
-                <span class="stat-label">Agent Usage</span>
-                <span class="stat-value" id="userAgentUsage">0% usado</span>
+                <span class="stat-label">Uso del agente</span>
+                <span class="stat-value" id="userAgentUsage">Sin límite</span>
               </div>
             </div>
           </div>
-          <button class="upgrade-btn" id="upgradeAgentBtn">
-            <span>+</span> Mejorar Agente
-          </button>
+          <button class="upgrade-btn" id="upgradeAgentBtn" onclick="window.location.href='/Ajustes/#byokCard'">
+            <span>+</span> Tu modelo de IA</button>
         </div>
       </div>
   </aside>
@@ -243,6 +243,46 @@
         </div>
         <!-- (Integraciones removed) -->
         <!-- (Privacidad removed) -->
+        <!-- Tu modelo de IA (BYOK) -->
+        <div class="settings-card" id="byokCard">
+          <div class="settings-card-header">
+            <div class="settings-card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.4 2-1.4 3.4H9c0-1.4-.5-2.5-1.4-3.4C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>
+            </div>
+            <div class="settings-card-title">
+              <h3>Tu modelo de IA</h3>
+              <p>Gratis con tu propia clave o con un modelo local. Sin planes ni límites de DevCenterX.</p>
+            </div>
+          </div>
+          <div class="settings-card-content byok-form">
+            <p class="byok-privacy">Tu clave se guarda <strong>solo en este navegador</strong> y va directo a tu proveedor. DevCenterX no la recibe ni la guarda en sus servidores. Úsala solo en tu propio dispositivo.</p>
+            <label class="byok-field"><span>Proveedor</span>
+              <select id="byokProvider" autocomplete="off"></select>
+            </label>
+            <label class="byok-field"><span>Modelo</span>
+              <input id="byokModel" type="text" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="byok-field" id="byokBaseUrlWrap" hidden><span>URL base</span>
+              <input id="byokBaseUrl" type="url" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="byok-field" id="byokKeyWrap"><span>Tu clave API</span>
+              <span class="byok-key-row">
+                <input id="byokKey" type="password" autocomplete="off" spellcheck="false" placeholder="Pega tu clave">
+                <button type="button" class="settings-btn settings-btn-secondary" id="byokToggleKey">Mostrar</button>
+              </span>
+            </label>
+            <p class="byok-note" id="byokNote"></p>
+            <p class="byok-actions">
+              <a id="byokKeyLink" href="#" target="_blank" rel="noopener noreferrer">Conseguir mi clave gratis ↗</a>
+            </p>
+            <div class="byok-buttons">
+              <button type="button" class="settings-btn settings-btn-primary" id="byokSave">Guardar</button>
+              <button type="button" class="settings-btn settings-btn-secondary" id="byokTest">Probar conexión</button>
+              <button type="button" class="settings-btn settings-btn-secondary" id="byokClear">Borrar clave</button>
+            </div>
+            <p class="byok-status" id="byokStatus" role="status" aria-live="polite"></p>
+          </div>
+        </div>
         <!-- Cuenta -->
         <div class="settings-card">
           <div class="settings-card-header">
@@ -340,6 +380,8 @@
     })();
   </script>
   <script src="../script.js"></script>
+  <script src="/scripts/byok-models.js"></script>
+  <script src="/scripts/byok-settings.js"></script>
   <script src="script.js"></script>
 <script src="/scripts/ambient-ui.js" defer></script>
 </body>

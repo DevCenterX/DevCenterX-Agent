@@ -1,4 +1,4 @@
-import { allowRate, authenticateFirebaseRequest, isValidGeminiModelUrl, setApiCors } from '../lib/api-security.js';
+import { allowRate, authenticateFirebaseRequest, isAllowedGeminiModelUrl, sanitizeGeminiPayload, setApiCors } from '../lib/api-security.js';
 
 export default async function handler(request, response) {
   if (!setApiCors(request, response, ['POST'])) return response.status(403).json({ error: 'Origen no permitido.' });
@@ -20,17 +20,12 @@ export default async function handler(request, response) {
   const overrideKey = body.apiKey;
   const apiKey = typeof overrideKey === 'string' && overrideKey.trim() ? overrideKey.trim() : process.env.GEMINI_KEY_CHAT;
 
-  if (!apiKey || apiKey.length > 512) return response.status(503).json({ error: 'No hay una clave de Gemini disponible para esta sesión.' });
-  if (!isValidGeminiModelUrl(url)) return response.status(400).json({ error: 'URL de modelo no permitida.' });
-  if (!payload || typeof payload !== 'object' || Array.isArray(payload) ||
-      !Array.isArray(payload.contents) || payload.contents.length < 1 || payload.contents.length > 80) {
+  if (!apiKey || apiKey.length > 512) return response.status(503).json({ error: 'Configura tu modelo en Ajustes → Tu modelo de IA. Puedes usar una clave gratuita de Gemini, Groq u OpenRouter, o Ollama en tu computadora.' });
+  if (!isAllowedGeminiModelUrl(url)) return response.status(400).json({ error: 'Ese modelo no esta en el respaldo del servidor. Usa tu propio modelo en Ajustes.' });
+  const safePayload = sanitizeGeminiPayload(payload);
+  if (!safePayload) {
     return response.status(400).json({ error: 'El contenido de la conversación no es válido.' });
   }
-
-  let payloadSize;
-  try { payloadSize = Buffer.byteLength(JSON.stringify(payload), 'utf8'); }
-  catch { return response.status(400).json({ error: 'El contenido enviado no se puede procesar.' }); }
-  if (payloadSize > 700000) return response.status(413).json({ error: 'La solicitud supera el tamaño permitido.' });
 
   const targetUrl = new URL(url);
   targetUrl.search = '';
@@ -40,7 +35,7 @@ export default async function handler(request, response) {
     const geminiResponse = await fetch(targetUrl.toString(), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(safePayload),
       signal: AbortSignal.timeout(28000),
     });
     const text = await geminiResponse.text();

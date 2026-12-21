@@ -125,8 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const planKey = normalizePlan(plan);
-        const limits = { 'Normal': 10, 'Premium': 15, 'Pro': 30 };
-        const planLimits = limits[planKey] || 10;
+        const planLimits = Infinity; // Gratis: sin límite de apps
 
         // Actualizar datos de uso en DOM
         const appsCountEl = document.getElementById('appsCreatedCount');
@@ -136,14 +135,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const userPlanTitleEl = document.getElementById('userPlanTitle');
 
         if (appsCountEl) appsCountEl.textContent = createdCount;
-        if (appsLimitEl) appsLimitEl.textContent = `de ${planLimits}`;
-        if (currentPlanEl) currentPlanEl.textContent = plan;
-        if (planLimitsEl) planLimitsEl.textContent = `${planLimits} apps / ilimitados`;
+        if (appsLimitEl) appsLimitEl.textContent = 'sin límite';
+        if (currentPlanEl) currentPlanEl.textContent = 'Gratis';
+        if (planLimitsEl) planLimitsEl.textContent = 'Apps y mensajes sin límite de DevCenterX';
 
         // Actualizar sidebar
         if (userPlanTitleEl) {
-          if (planKey === 'Normal') userPlanTitleEl.textContent = (plan && /starter/i.test(plan)) ? 'Plan Inicial' : `Plan ${plan || 'Normal'}`;
-          else userPlanTitleEl.textContent = `Plan ${plan}`;
+          userPlanTitleEl.textContent = 'Gratis · Tu modelo';
         }
 
         // Aplicar clase global según plan
@@ -162,18 +160,14 @@ document.addEventListener('DOMContentLoaded', () => {
           let percent = 0;
           if (planLimits > 0) percent = Math.round((createdCount / planLimits) * 100);
           if (percent > 100) percent = 100;
-          usageEl.textContent = `${percent}% usado`;
+          usageEl.textContent = 'Sin límite';
         }
 
         // Actualizar botón de upgrade
         const upgradeBtn = document.getElementById('upgradeAgentBtn');
         if (upgradeBtn) {
           upgradeBtn.classList.remove('small', 'hidden');
-          if (planKey === 'Pro') {
-            upgradeBtn.classList.add('hidden');
-          } else if (planKey === 'Premium') {
-            upgradeBtn.classList.add('small');
-          }
+          upgradeBtn.classList.remove('small', 'hidden');
         }
 
       } catch (e) {

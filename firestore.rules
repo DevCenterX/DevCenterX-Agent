@@ -1,0 +1,73 @@
+rules_version = '2';
+
+// DevCenterX · Reglas de Firestore endurecidas.
+// Antes: cualquier usuario autenticado podia leer TODOS los perfiles
+// (correos incluidos) y escribirse plan/limit a si mismo.
+// Ahora: cada quien solo ve y toca lo suyo; plan y limit no se pueden
+// auto-asignar; todo lo demas queda denegado por defecto.
+//
+// Despliegue: Firebase Console > Firestore > Reglas (pegar este archivo)
+// o `firebase deploy --only firestore:rules` con firebase.json.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    // Perfil: solo el dueno lo lee. Al crear, plan/limit nacen en valores
+    // gratuitos; al actualizar no se pueden cambiar uid, email, plan,
+    // limit ni createdAt (nada de auto-subirse a Premium/Pro).
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && (!('plan' in request.resource.data)
+            || request.resource.data.plan in ['Normal', 'free', 'Gratis', 'Starter'])
+        && (!('limit' in request.resource.data)
+            || request.resource.data.limit == 0
+            || request.resource.data.limit == '0');
+      allow update: if isOwner(userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.get('email', '') == resource.data.get('email', '')
+        && request.resource.data.get('plan', '') == resource.data.get('plan', '')
+        && request.resource.data.get('limit', 0) == resource.data.get('limit', 0)
+        && request.resource.data.get('createdAt', null) == resource.data.get('createdAt', null);
+      allow delete: if isOwner(userId);
+    }
+
+    // Proyectos privados: solo el dueno, con tope tecnico del documento.
+    match /proyectos/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create, update: if isOwner(userId)
+        && (!('uid' in request.resource.data) || request.resource.data.uid == userId)
+        && request.resource.data.proyectos is list
+        && request.resource.data.proyectos.size() <= 500;
+      allow delete: if isOwner(userId);
+    }
+
+    // Proyectos publicados: lectura para usuarios con sesion,
+    // escritura solo del dueno.
+    match /proyectos-publicos/{userId} {
+      allow get, list: if signedIn();
+      allow create, update: if isOwner(userId)
+        && (!('uid' in request.resource.data) || request.resource.data.uid == userId)
+        && (!('proyectos' in request.resource.data)
+            || (request.resource.data.proyectos is list
+                && request.resource.data.proyectos.size() <= 500));
+      allow delete: if isOwner(userId);
+    }
+
+    // Todo lo demas: denegado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

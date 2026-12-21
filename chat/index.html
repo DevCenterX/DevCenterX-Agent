@@ -24,6 +24,7 @@
   <meta name="apple-mobile-web-app-title" content="DevCenterX">
 
   <meta name="color-scheme" content="light dark">
+  <script type="module" src="/scripts/require-firebase-auth.js"></script>
 </head>
 <body>
   <header class="header" role="banner">
@@ -222,7 +223,7 @@
         </button>
       </div>
     </div>
-    <iframe id="previewFrame" class="preview-frame" title="Vista previa del contenido"></iframe>
+    <iframe id="previewFrame" class="preview-frame" title="Vista previa aislada del contenido" sandbox="allow-scripts allow-modals allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
     <button id="previewMenuBtn" class="preview-menu-btn" aria-label="Más opciones" style="display:none;">
       <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
         <circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/>
@@ -429,6 +430,7 @@
   </div>
 
   <script src="/scripts/firebase-session.js"></script>
+  <script src="/scripts/byok-models.js"></script>
   <script src="script.js"></script>
 <script src="/scripts/ambient-ui.js" defer></script>
 </body>

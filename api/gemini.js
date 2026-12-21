@@ -1,4 +1,4 @@
-import { allowRate, authenticateFirebaseRequest, setApiCors } from '../lib/api-security.js';
+import { allowRate, authenticateFirebaseRequest, isSafeJsonSchema, setApiCors } from '../lib/api-security.js';
 
 const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent';
 const isPlainObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
@@ -26,7 +26,7 @@ export default async function handler(request, response) {
   if (message.length > 40000) return response.status(413).json({ error: 'La instrucción supera el tamaño permitido.' });
   if (!['chat', 'programar', 'docs'].includes(mode)) return response.status(400).json({ error: 'Modo de generación no válido.' });
   if (!Array.isArray(history) || history.length > 40) return response.status(400).json({ error: 'El historial de conversación no es válido.' });
-  if (schema !== undefined && (!isPlainObject(schema) || Buffer.byteLength(JSON.stringify(schema), 'utf8') > 16000)) {
+  if (schema !== undefined && (!isPlainObject(schema) || !isSafeJsonSchema(schema) || Buffer.byteLength(JSON.stringify(schema), 'utf8') > 16000)) {
     return response.status(400).json({ error: 'El esquema de respuesta no es válido.' });
   }
 
@@ -44,7 +44,7 @@ export default async function handler(request, response) {
   }
   if (historyBytes > 250000) return response.status(413).json({ error: 'El historial es demasiado grande.' });
   const apiKey = process.env.GEMINI_API_PG;
-  if (!apiKey) return response.status(503).json({ error: 'El proveedor de IA no está configurado.' });
+  if (!apiKey) return response.status(503).json({ error: 'Configura tu modelo en Ajustes → Tu modelo de IA. Puedes usar una clave gratuita de Gemini, Groq u OpenRouter, o Ollama en tu computadora.' });
 
   const requiresCode = mode === 'programar';
   const systemMessage = requiresCode ? [

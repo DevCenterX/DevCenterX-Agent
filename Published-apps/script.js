@@ -145,8 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Actualizar sidebar
         if (userPlanTitleEl) {
-          if (planKey === 'Normal') userPlanTitleEl.textContent = (plan && /starter/i.test(plan)) ? 'Plan Inicial' : `Plan ${plan || 'Normal'}`;
-          else userPlanTitleEl.textContent = `Plan ${plan}`;
+          userPlanTitleEl.textContent = 'Gratis · Tu modelo';
         }
 
         // Aplicar clase global según plan
@@ -162,20 +161,15 @@ document.addEventListener('DOMContentLoaded', () => {
         // Actualizar contadores en sidebar
         const appsCountEl = document.getElementById('userAppsCount');
         if (appsCountEl) {
-          const limits = { 'Normal': 10, 'Premium': 15, 'Pro': 30 };
-          const planLimits = limits[planKey] || 10;
-          appsCountEl.textContent = `0/${planLimits} creadas`;
+          const planLimits = Infinity;
+          appsCountEl.textContent = `${publishedCount} publicadas`;
         }
 
         // Actualizar botón de upgrade
         const upgradeBtn = document.getElementById('upgradeAgentBtn');
         if (upgradeBtn) {
           upgradeBtn.classList.remove('small', 'hidden');
-          if (planKey === 'Pro') {
-            upgradeBtn.classList.add('hidden');
-          } else if (planKey === 'Premium') {
-            upgradeBtn.classList.add('small');
-          }
+          upgradeBtn.classList.remove('small', 'hidden');
         }
 
       } catch (e) {

@@ -80,9 +80,39 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   if (deleteAccountBtn) {
-    deleteAccountBtn.addEventListener('click', () => {
-      if (confirm('¿Seguro que deseas eliminar tu cuenta? Esta acción es irreversible.')) {
+    deleteAccountBtn.addEventListener('click', async () => {
+      // Borrado real (antes solo mostraba una alerta): documentos de
+      // Firestore, cuenta de Firebase Auth y datos locales, incluida tu clave.
+      if (!confirm('¿Seguro que deseas eliminar tu cuenta y tus proyectos? Esta acción es irreversible.')) return;
+      if (!confirm('Última confirmación: se borrarán tu cuenta, tus proyectos guardados y tu clave de modelo de este navegador.')) return;
+      deleteAccountBtn.disabled = true;
+      try {
+        const appMod = await import('https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js');
+        const authMod = await import('https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js');
+        const firestoreMod = await import('https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js');
+        const app = window.__DEVCENTER_FIREBASE_APP || appMod.getApps()[0];
+        if (!app) throw new Error('No hay sesión activa.');
+        const auth = authMod.getAuth(app);
+        const user = auth.currentUser;
+        if (!user) throw new Error('Inicia sesión de nuevo para eliminar tu cuenta.');
+        const db = firestoreMod.getFirestore(app);
+        for (const collectionName of ['proyectos', 'proyectos-publicos', 'users']) {
+          try { await firestoreMod.deleteDoc(firestoreMod.doc(db, collectionName, user.uid)); } catch (e) { /* puede no existir */ }
+        }
+        await authMod.deleteUser(user);
+        try {
+          if (window.DCXModels) window.DCXModels.clearConfig();
+          ['devcenter_user_id','devcenter_isLoggedIn','devcenter_user_name','devCenter_aiConfigs','devCenter_selectedAiId','userProjects','devcenter_generated_docs','devcenter_published_apps'].forEach((k) => localStorage.removeItem(k));
+          sessionStorage.removeItem('devcenter_firebase_id_token');
+        } catch (e) { /* noop */ }
         alert('Cuenta eliminada.');
+        window.location.href = '/';
+      } catch (error) {
+        const needsLogin = error && error.code === 'auth/requires-recent-login';
+        alert(needsLogin
+          ? 'Por seguridad, cierra sesión, vuelve a entrar y elimina tu cuenta enseguida.'
+          : 'No se pudo eliminar tu cuenta: ' + (error.message || error));
+        deleteAccountBtn.disabled = false;
       }
     });
   }
@@ -177,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       
       if (nameEl) nameEl.textContent = username;
-      if (planEl) planEl.textContent = `Plan: ${plan}`;
+      if (planEl) planEl.textContent = 'Gratis · Tu modelo de IA';
 
       console.log('✅ Perfil cargado desde Firestore:', { username, plan, limit });
 
@@ -200,11 +230,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const planKey = normalizePlan(plan);
-        const limits = { 'Normal': 10, 'Premium': 15, 'Pro': 30 };
-        const planLimits = limits[planKey] || 10;
+        const planLimits = Infinity; // Gratis: sin límite de apps
 
         // Etiqueta para apps según plan
-        const appsLabelMap = { 'Normal': 'Free Apps', 'Premium': 'Premium Apps', 'Pro': 'Pro Apps' };
+        const appsLabelMap = { 'Normal': 'Apps', 'Premium': 'Apps', 'Pro': 'Apps' };
         const appsLabel = appsLabelMap[planKey] || 'Free Apps';
 
         // Actualizar sidebar (IDs: userPlanTitle, userAppsCount, userAgentUsage)
@@ -215,8 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (planTitleEl) {
           // Mostrar el nombre tal cual viene o con sufijo "Plan" para Normal
-            if (planKey === 'Normal') planTitleEl.textContent = (plan && /starter/i.test(plan)) ? 'Plan Inicial' : `Plan ${plan || 'Normal'}`;
-          else planTitleEl.textContent = plan + ' Plan';
+            planTitleEl.textContent = 'Gratis · Tu modelo';
         }
 
           // Aplicar clase global según plan para ajustar estilos (plan-normal, plan-premium, plan-pro)
@@ -230,7 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
 
         // Separar etiqueta (stat-label) del valor para evitar duplicados
-        if (appsCountEl) appsCountEl.textContent = `${createdCount}/${planLimits} creadas`;
+        if (appsCountEl) appsCountEl.textContent = `${createdCount} creadas`;
         try {
           const appsLabelEl = appsCountEl ? appsCountEl.parentElement.querySelector('.stat-label') : null;
           if (appsLabelEl) appsLabelEl.textContent = appsLabel;
@@ -242,16 +270,12 @@ document.addEventListener('DOMContentLoaded', () => {
         let percent = 0;
         if (planLimits > 0) percent = Math.round((createdCount / planLimits) * 100);
         if (percent > 100) percent = 100;
-        if (usageEl) usageEl.textContent = `${percent}% usado`;
+        if (usageEl) usageEl.textContent = 'Sin límite';
 
         // Ajustar boton Upgrade: pequeño si Premium, oculto si Pro
         if (upgradeBtn) {
           upgradeBtn.classList.remove('small', 'hidden');
-          if (planKey === 'Pro') {
-            upgradeBtn.classList.add('hidden');
-          } else if (planKey === 'Premium') {
-            upgradeBtn.classList.add('small');
-          }
+          upgradeBtn.classList.remove('small', 'hidden');
         }
       } catch (e) {
         console.warn('No se pudo cargar proyectos para conteo:', e);

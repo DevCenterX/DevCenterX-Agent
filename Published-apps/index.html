@@ -34,6 +34,7 @@
   <meta name="apple-mobile-web-app-title" content="DevCenterX">
 
   <meta name="color-scheme" content="light dark">
+  <script type="module" src="/scripts/require-firebase-auth.js"></script>
 </head>
 <body>
   <!-- Controles colapsados (mostrados cuando el sidebar está cerrado) -->
@@ -165,22 +166,21 @@
       <div class="sidebar-footer">
         <div class="user-section">
           <div class="plan-info">
-            <div class="plan-title" id="userPlanTitle">Plan Inicial</div>
+            <div class="plan-title" id="userPlanTitle">Gratis · Tu modelo</div>
             <div class="plan-stats">
               <div class="stat">
-                <span class="stat-label">Free Apps</span>
-                <span class="stat-value" id="userAppsCount">0/10 creadas</span>
+                <span class="stat-label">Apps</span>
+                <span class="stat-value" id="userAppsCount">0 creadas</span>
               </div>
               
               <div class="stat">
-                <span class="stat-label">Agent Usage</span>
-                <span class="stat-value" id="userAgentUsage">0% usado</span>
+                <span class="stat-label">Uso del agente</span>
+                <span class="stat-value" id="userAgentUsage">Sin límite</span>
               </div>
             </div>
           </div>
-          <button class="upgrade-btn" id="upgradeAgentBtn">
-            <span>+</span> Mejorar Agente
-          </button>
+          <button class="upgrade-btn" id="upgradeAgentBtn" onclick="window.location.href='/Ajustes/#byokCard'">
+            <span>+</span> Tu modelo de IA</button>
         </div>
       </div>
   </aside>

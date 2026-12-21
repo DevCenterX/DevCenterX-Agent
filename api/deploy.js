@@ -1,4 +1,4 @@
-import { allowRate, authenticateFirebaseRequest, buildProjectSlug, ownerHash, setApiCors, validateDeploymentFiles } from '../lib/api-security.js';
+import { allowRate, authenticateFirebaseRequest, buildProjectSlug, ownerHash, setApiCors, validateDeploymentContent, validateDeploymentFiles } from '../lib/api-security.js';
 
 export default async function handler(request, response) {
   if (!setApiCors(request, response, ['POST'])) return response.status(403).json({ error: 'Origen no permitido.' });
@@ -18,6 +18,8 @@ export default async function handler(request, response) {
   if (!name || name.length > 120) return response.status(400).json({ error: 'El nombre del proyecto no es válido.' });
   const fileValidation = validateDeploymentFiles(body.files);
   if (!fileValidation.valid) return response.status(400).json({ error: fileValidation.error });
+  const contentValidation = validateDeploymentContent(body.files);
+  if (!contentValidation.valid) return response.status(400).json({ error: contentValidation.error });
   if (body.target !== undefined && !['preview', 'production'].includes(body.target)) {
     return response.status(400).json({ error: 'Entorno de despliegue no válido.' });
   }

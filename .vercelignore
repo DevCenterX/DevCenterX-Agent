@@ -1,0 +1,33 @@
+# Nunca publicar en la web: codigo fuente interno, respaldos ni notas.
+# (La app se sirve desde la raiz, asi que sin esto todo seria descargable.)
+.git
+.github
+.taste-skill
+.vercel
+node_modules
+dist
+coverage
+tests
+todo.md
+.env
+.env.*
+!.env.example
+.env.example
+*.zip
+*.log
+**/desktop.ini
+chat/backup_prompts
+Apps/*.md
+Programar/README.md
+docs/API-SECURITY.md
+docs/TU-MODELO.md
+docs/UI-REDESIGN.md
+package-lock.json
+tailwind.config.js
+tailwind-input.css
+utils.ts
+metadata.json
+firestore.rules
+firebase.json
+SECURITY.md
+.github/dependabot.yml

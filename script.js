@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Help item en options menu
   if (optionsMenuHelp) {
     optionsMenuHelp.addEventListener('click', () => {
-      window.open('https://github.com/DevCenterX-Agent/docs', '_blank');
+      window.open('https://github.com/DevCenterX-Agent/docs', '_blank', 'noopener,noreferrer');
       if (optionsMenu) optionsMenu.classList.remove('active');
     });
   }
@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Help item
   if (menuHelp) {
     menuHelp.addEventListener('click', () => {
-      window.open('https://github.com/DevCenterX-Agent/docs', '_blank');
+      window.open('https://github.com/DevCenterX-Agent/docs', '_blank', 'noopener,noreferrer');
       if (logoMenu) logoMenu.classList.remove('active');
     });
   }
@@ -660,8 +660,7 @@ const greetings = [
         }
 
         const planKey = normalizePlan(plan);
-        const limits = { 'Normal': 10, 'Premium': 15, 'Pro': 30 };
-        const planLimits = limits[planKey] || 10;
+        const planLimits = Infinity; // Gratis: sin límite de apps
 
         // Actualizar sidebar
         const planTitleEl = document.getElementById('userPlanTitle');
@@ -670,17 +669,16 @@ const greetings = [
         const upgradeBtn = document.getElementById('upgradeAgentBtn');
 
         if (planTitleEl) {
-          if (planKey === 'Normal') planTitleEl.textContent = (plan && /starter/i.test(plan)) ? 'Plan Inicial' : `Plan ${plan || 'Normal'}`;
-          else planTitleEl.textContent = `Plan ${plan}`;
+          planTitleEl.textContent = 'Gratis · Tu modelo';
         }
 
-        if (appsCountEl) appsCountEl.textContent = `${createdCount}/${planLimits} creadas`;
+        if (appsCountEl) appsCountEl.textContent = `${createdCount} creadas`;
 
         if (usageEl) {
           let percent = 0;
           if (planLimits > 0) percent = Math.round((createdCount / planLimits) * 100);
           if (percent > 100) percent = 100;
-          usageEl.textContent = `${percent}% usado`;
+          usageEl.textContent = 'Sin límite';
         }
 
         if (upgradeBtn) {
@@ -690,18 +688,18 @@ const greetings = [
 
           if (planKey === 'Pro') {
             // Ocultar completamente para usuarios Pro
-            upgradeBtn.classList.add('hidden');
-            upgradeBtn.style.display = 'none';
+            upgradeBtn.classList.remove('hidden');
+            upgradeBtn.style.display = '';
           } else if (planKey === 'Premium') {
             // Mostrar versión compacta para Premium
             upgradeBtn.classList.add('small');
             upgradeBtn.style.display = '';
-            upgradeBtn.innerHTML = '<span>+</span> Mejorar';
+            upgradeBtn.innerHTML = '<span>+</span> Tu modelo de IA';
           } else {
             // Normal/Starter
             upgradeBtn.classList.remove('small', 'hidden');
             upgradeBtn.style.display = '';
-            upgradeBtn.innerHTML = '<span>+</span> Mejorar Agente';
+            upgradeBtn.innerHTML = '<span>+</span> Tu modelo de IA';
           }
         }
 

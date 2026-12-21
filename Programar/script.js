@@ -1040,7 +1040,6 @@ function sendMessage(){
     const input=document.getElementById('chatInput');
     const message=input?.value?.trim();
     if(!message||isGenerating)return;
-    if(dcxAgentUsed>=dcxAgentMax){showToast(`Límite de mensajes alcanzado (${dcxAgentMax}/${dcxAgentMax})`,'warn');return;}
     input.value='';input.style.height='auto';startChat();appendMessage(message,'user');generateCode(message);
 }
 
@@ -1057,13 +1056,22 @@ async function generateCode(prompt){
         const htmlCode=document.getElementById('htmlEditor')?.value||'',cssCode=document.getElementById('cssEditor')?.value||'',jsCode=document.getElementById('jsEditor')?.value||'';
         const context=htmlCode||cssCode||jsCode?`Código actual:\nHTML:\n${htmlCode}\nCSS:\n${cssCode}\nJS:\n${jsCode}\n\n`:'';
         const fullPrompt=`${context}Solicitud: ${prompt}\n\nGenera una app web completa con HTML, CSS, JS, un icono SVG representativo y un nombre creativo para la app.`;
-        const authenticatedUser = await dcxInit();
-        if (!authenticatedUser) throw new Error('Inicia sesión nuevamente para generar código.');
-        const idToken = await authenticatedUser.getIdToken();
-        sessionStorage.setItem('devcenter_firebase_id_token', idToken);
-        const res=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+idToken},body:JSON.stringify({message:fullPrompt,mode:'programar'})});
-        if(!res.ok){const ed=await res.json().catch(()=>({}));throw new Error(`API ${res.status}: ${ed?.error||res.statusText}`);}
-        const data=await res.json();const rawText=data.reply||'';
+        let rawText='';
+        if(window.DCXModels && window.DCXModels.isConfigured()){
+            // Tu modelo: directo de tu navegador a tu proveedor, sin costo para DevCenterX.
+            rawText=await window.DCXModels.generateText({
+                system:'Eres un experto generador de aplicaciones web. Responde únicamente con JSON válido, sin markdown ni bloques de código. El objeto debe contener html, css, js, message, svgIcon y appName. html debe contener solo el contenido del body, sin etiquetas html, head ni body. css debe ser independiente. js debe ser funcional y no incluir dependencias inesperadas. No incluyas secretos, claves privadas ni credenciales en el resultado.',
+                prompt:fullPrompt, json:true, temperature:0.35, maxTokens:16384
+            });
+        } else {
+            const authenticatedUser = await dcxInit();
+            if (!authenticatedUser) throw new Error('Configura tu modelo en Ajustes → Tu modelo de IA, o inicia sesión para usar el modelo de respaldo.');
+            const idToken = await authenticatedUser.getIdToken();
+            sessionStorage.setItem('devcenter_firebase_id_token', idToken);
+            const res=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+idToken},body:JSON.stringify({message:fullPrompt,mode:'programar'})});
+            if(!res.ok){const ed=await res.json().catch(()=>({}));throw new Error(ed?.error||`API ${res.status}: ${res.statusText}`);}
+            const data=await res.json();rawText=data.reply||'';
+        }
         // API now uses Gemini JSON mode — parse is always valid
         let parsed;
         try{parsed=JSON.parse(rawText);}
@@ -1231,7 +1239,7 @@ function exitAutoGenerateMode(){
 }
 
 // ==================== AGENT USAGE LIMIT (from Firebase users/{uid}.limit) ====================
-const AGENT_MAX = 10; // default max if DB doesn't specify
+const AGENT_MAX = Infinity; // Gratis: sin límite de mensajes de DevCenterX
 
 let dcxAgentMax  = AGENT_MAX; // will be updated from users/{uid}.limit
 let dcxAgentUsed = 0;         // will be loaded from users/{uid}.limit (tracks current usage)
@@ -1247,9 +1255,7 @@ async function loadAgentLimitFromFirebase() {
         const data = snap.data();
         // limit field = number of messages already used (starts at 0)
         dcxAgentUsed = parseInt(data.limit || '0');
-        // Plan-based max: Normal=10, Premium=25, Pro=unlimited(99)
-        const planMax = { Normal: 10, Premium: 25, Pro:80};
-        dcxAgentMax  = planMax[data.plan] || AGENT_MAX;
+        dcxAgentMax  = Infinity; // ya no hay planes que limiten mensajes
         renderAgentUsage();
     } catch(e) {
         console.warn('[DCX] loadAgentLimit failed:', e);
@@ -1274,52 +1280,29 @@ function renderAgentUsage() {
     const fill  = document.getElementById('agentUsageFill');
     const text  = document.getElementById('agentUsageText');
     const wrap  = document.getElementById('agentUsageWrap');
-    const used  = dcxAgentUsed;
-    const max   = dcxAgentMax;
-    const pct   = Math.min((used / max) * 100, 100);
-    if (fill) fill.style.width = pct + '%';
-    if (text) text.textContent = used + '/' + max;
-    if (wrap) wrap.title = `Uso del Agent: ${used}/${max} mensajes`;
-
-    const color = used < Math.floor(max * 0.7) ? '#22c55e'
-                : used < max                   ? '#fbbf24'
-                :                                '#ef4444';
-    if (fill) fill.style.background = color;
-    if (text) text.style.color = color;
-
-    const limitReached = used >= max;
-    const chatInput    = document.getElementById('chatInput');
-    const sendBtn      = document.getElementById('sendBtn');
-    const agpInput     = document.getElementById('agentPanelInput');
-    const agpSend      = document.getElementById('agentPanelSendBtn');
-    if (chatInput) chatInput.disabled = limitReached;
-    if (sendBtn)   sendBtn.disabled   = limitReached;
-    if (agpInput)  agpInput.disabled  = limitReached;
-    if (agpSend)   agpSend.disabled   = limitReached;
-    if (limitReached) {
-        const msg = `⛔ Límite de mensajes alcanzado (${max}/${max})`;
-        if (chatInput) chatInput.placeholder = msg;
-        if (agpInput)  agpInput.placeholder  = msg;
-    }
+    const cfg = window.DCXModels && window.DCXModels.getConfig();
+    const label = cfg ? cfg.label + ' · ' + cfg.model : 'Sin límite';
+    if (fill) { fill.style.width = '100%'; fill.style.background = '#22c55e'; }
+    if (text) { text.textContent = '∞'; text.style.color = '#22c55e'; }
+    if (wrap) wrap.title = 'Mensajes sin límite de DevCenterX · ' + label;
+    const chatInput = document.getElementById('chatInput');
+    const agpInput  = document.getElementById('agentPanelInput');
+    if (chatInput && /Límite de mensajes/.test(chatInput.placeholder)) chatInput.placeholder = 'Describe lo que quieres construir...';
+    if (agpInput && /Límite de mensajes/.test(agpInput.placeholder)) agpInput.placeholder = 'Describe lo que quieres construir...';
 }
-              
+
 function incrementAgentUsage() {
     dcxAgentUsed++;
     localStorage.setItem('dcx_agent_usage', String(dcxAgentUsed)); // local backup
     renderAgentUsage();
-    incrementLimitInFirebase(); // async, fire and forget
-    if (dcxAgentUsed >= dcxAgentMax) {
-        appendMessage(`⛔ Has llegado a tu límite de ${dcxAgentMax} mensajes.`, 'error');
-        showToast(`Límite de mensajes alcanzado (${dcxAgentMax}/${dcxAgentMax})`, 'warn');
-    }
+    // Solo contador local informativo: ya no bloquea ni escribe límites en Firestore.
 }
 
 // ==================== DEPLOY CREDITS ====================
-const DEPLOY_MAX = 50;
+const DEPLOY_MAX = Infinity; // publicar no consume créditos de DevCenterX
 
 function getDeployCredits() {
-    const saved = localStorage.getItem('dcx_deploy_credits');
-    return saved === null ? DEPLOY_MAX : parseInt(saved);
+    return Infinity;
 }
 function setDeployCredits(n) {
     localStorage.setItem('dcx_deploy_credits', String(Math.max(0, n)));
@@ -1331,21 +1314,13 @@ function renderDeployCredits() {
     const btn     = document.getElementById('publishBtn');
     const btnTxt  = document.getElementById('publishBtnText');
     if (el) {
-        el.textContent = credits;
-        el.style.color = credits > 10 ? '#94a3b8' : credits > 0 ? '#fbbf24' : '#ef4444';
-        el.title = `Créditos de deploy restantes: ${credits}`;
-    }
-    if (credits <= 0 && btn) {
-        btn.disabled = true;
-        btn.title = 'Sin créditos de deploy disponibles';
-        if (btnTxt) btnTxt.textContent = 'Sin créditos';
+        el.textContent = '∞';
+        el.style.color = '#94a3b8';
+        el.title = 'Publicaciones sin límite de créditos';
     }
 }
 
 function spendDeployCredit() {
-    const c = getDeployCredits();
-    if (c <= 0) return false;
-    setDeployCredits(c - 1);
     renderDeployCredits();
     return true;
 }
@@ -2167,7 +2142,7 @@ function setupAllListeners(){
     tl?.addEventListener('click',()=>cl&&(cl.style.display==='none'||!cl.style.display)?openCon():closeCon());
     cc?.addEventListener('click',closeCon);
     document.getElementById('clearLogs')?.addEventListener('click',()=>{const c=document.getElementById('consoleContent');if(c)c.innerHTML='';lc=0;ec=0;const b=document.getElementById('logBadge');if(b){b.textContent='0';b.style.display='none';}const eb=document.getElementById('errBadge');if(eb)eb.textContent='0';});
-    window.addEventListener('message',ev=>{if(!ev.data||ev.data.type!=='console')return;const content=document.getElementById('consoleContent');if(!content)return;const ts=new Date().toTimeString().split(' ')[0],lvl=ev.data.level||'log';const d=document.createElement('div');d.className='clog clog-'+(lvl==='log'?'log':lvl==='warn'?'warn':lvl==='info'?'info':'error');d.innerHTML=`<span class="clog-ts">${ts}</span>${String(ev.data.msg).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}`;content.appendChild(d);content.scrollTop=content.scrollHeight;lc++;if(cl&&(cl.style.display==='none'||!cl.style.display)){const b=document.getElementById('logBadge');if(b){b.textContent=lc;b.style.display='inline-flex';}}if(lvl==='error'){ec++;const eb=document.getElementById('errBadge');if(eb)eb.textContent=ec;}});
+    window.addEventListener('message',ev=>{const pf=document.getElementById('previewFrame');if(!pf||ev.source!==pf.contentWindow)return;if(!ev.data||ev.data.type!=='console')return;const content=document.getElementById('consoleContent');if(!content)return;const ts=new Date().toTimeString().split(' ')[0],lvl=ev.data.level||'log';const d=document.createElement('div');d.className='clog clog-'+(lvl==='log'?'log':lvl==='warn'?'warn':lvl==='info'?'info':'error');d.innerHTML=`<span class="clog-ts">${ts}</span>${String(ev.data.msg).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}`;content.appendChild(d);content.scrollTop=content.scrollHeight;lc++;if(cl&&(cl.style.display==='none'||!cl.style.display)){const b=document.getElementById('logBadge');if(b){b.textContent=lc;b.style.display='inline-flex';}}if(lvl==='error'){ec++;const eb=document.getElementById('errBadge');if(eb)eb.textContent=ec;}});
     document.getElementById('previewTab')?.addEventListener('click',()=>document.getElementById('previewTab')?.classList.remove('has-new-content'));
     // Find
     document.getElementById('findInput')?.addEventListener('input',doFind);
@@ -2407,12 +2382,6 @@ function setupAgentPanel(){
     async function agpSend() {
         const msg = agpIn.value.trim();
         if (!msg || isGenerating) return;
-
-        // Check usage limit
-        if (dcxAgentUsed >= dcxAgentMax) {
-            showToast(`Límite de mensajes alcanzado (${dcxAgentMax}/${dcxAgentMax})`, 'warn');
-            return;
-        }
 
         if (!agpCurId) { agpCurId = createAGPC(); renderDropdown(); }
         agpIn.value = ''; agpIn.style.height = 'auto';

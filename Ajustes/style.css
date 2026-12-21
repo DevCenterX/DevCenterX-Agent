@@ -466,3 +466,17 @@ body.plan-premium .user-avatar {
 }
 
 /* keep normal as default, no extra visual changes */
+/* Tu modelo de IA (BYOK) */
+.byok-form{display:flex;flex-direction:column;gap:1rem}
+.byok-privacy{margin:0;padding:.9rem 1rem;border:1px solid var(--border);border-radius:10px;background:rgba(20,184,166,.08);color:var(--text-secondary);line-height:1.55}
+.byok-field{display:flex;flex-direction:column;gap:.45rem;font-weight:600;color:var(--text-primary)}
+.byok-field input,.byok-field select{width:100%;box-sizing:border-box;padding:.8rem .9rem;border:1px solid var(--border);border-radius:10px;background:var(--card-bg);color:var(--text-primary);font:inherit;font-weight:400}
+.byok-field input:focus,.byok-field select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.byok-key-row{display:flex;gap:.6rem}.byok-key-row input{flex:1;min-width:0}
+.byok-note,.byok-actions{margin:0;color:var(--text-secondary);line-height:1.55}
+.byok-actions a{color:var(--accent);font-weight:600;text-decoration:none}
+.byok-buttons{display:flex;flex-wrap:wrap;gap:.7rem}
+.byok-status{margin:0;min-height:1.4em;line-height:1.55;color:var(--text-secondary)}
+.byok-status[data-kind="ok"]{color:#16a34a}
+.byok-status[data-kind="error"]{color:#dc2626}
+@media (max-width:640px){.byok-buttons .settings-btn{flex:1 1 100%}.byok-key-row{flex-direction:column}}

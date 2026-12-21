@@ -99,9 +99,9 @@
                 </div>
             </div>
             <div class="nav-divider"></div>
-            <button class="upgrade-btn">
+            <button class="upgrade-btn" onclick="window.location.href='/Ajustes/#byokCard'">
                 <svg width="10" height="12" viewBox="0 0 10 12" fill="none"><path d="M5 1L9 5.5H6.5V11H3.5V5.5H1L5 1Z" fill="currentColor"/></svg>
-                Upgrade
+                Tu modelo
             </button>
         </div>
         <div class="nav-center">
@@ -174,11 +174,11 @@
                 <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5L6.5 2L11.5 6.5V11.5H8.5V8.5H4.5V11.5H1.5V6.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
             </button>
             <!-- Agent usage limit bar (10 messages) -->
-            <div class="agent-usage-wrap" id="agentUsageWrap" title="Uso del Agent: 0/10 mensajes">
+            <div class="agent-usage-wrap" id="agentUsageWrap" title="Mensajes sin límite de DevCenterX">
                 <div class="agent-usage-bar">
                     <div class="agent-usage-fill" id="agentUsageFill" style="width:0%"></div>
                 </div>
-                <span class="agent-usage-text" id="agentUsageText">0/10</span>
+                <span class="agent-usage-text" id="agentUsageText">∞</span>
             </div>
             <button class="settings-btn" id="settingsBtn" title="Configuración">
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -472,7 +472,7 @@
                 <div class="preview-body">
                     <div class="preview-frame-wrapper" id="previewFrameWrapper">
                         <div class="preview-device-frame" id="previewDeviceFrame">
-                            <iframe id="previewFrame" class="preview-frame"></iframe>
+                            <iframe id="previewFrame" class="preview-frame" title="Vista previa aislada" sandbox="allow-scripts allow-modals allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
                         </div>
                     </div>
 
@@ -749,6 +749,7 @@
 
     <!-- Project name edit inline (no modal needed, inline in nav) -->
 
+    <script src="/scripts/byok-models.js"></script>
     <script src="/Programar/script.js"></script>
 <script src="/scripts/ambient-ui.js" defer></script>
 </body>

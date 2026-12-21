@@ -7,14 +7,14 @@
     <!-- Tailwind CSS compilado localmente -->
     <link rel="stylesheet" href="/docs/assets/tailwind.css">
     <!-- Iconos de Lucide -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <!-- Librería para generar Excel con estilos PRO (ExcelJS) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js" integrity="sha384-P7KKlGD3Ng66Ds7oTliLzTnol6DbK+k7PafNYXIBDQ4b5eFWtmqctplDVOxslglR" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <!-- Librería para generar PowerPoint (PptxGenJS) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.min.js" integrity="sha384-MKtHyQQnXtUFOKSavqQmtt5Qvk6cGeMJekOw28rk1RHMaEeFU5t0sG2KxvlG4Zue" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <!-- Librería para generar Word (docx) -->
-    <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js" integrity="sha384-FycsogZbaX8lWofCovAsu/4Zn+hNlGu29U1sGJnT30r7WWPzA4071wlpUKFPCw/m" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="assets/doc-generator.js"></script>
     
     <style>
@@ -208,6 +208,7 @@
   <meta name="apple-mobile-web-app-title" content="DevCenterX">
 
   <meta name="color-scheme" content="light dark">
+  <script type="module" src="/scripts/require-firebase-auth.js"></script>
 </head>
 <body class="min-h-screen bg-slate-950 flex items-center justify-center p-4 sm:p-8 text-slate-100 relative overflow-x-hidden">
     <script>
@@ -568,6 +569,17 @@
         }
 
         async function callGeminiAPI(prompt, schema) {
+            // Tu modelo primero: directo a tu proveedor con tu clave.
+            if (window.DCXModels && window.DCXModels.isConfigured()) {
+                const rawText = await window.DCXModels.generateText({
+                    system: 'Responde únicamente con JSON válido que cumpla este esquema: ' + JSON.stringify(schema || {}),
+                    prompt, json: true, temperature: 0.4, maxTokens: 8192
+                });
+                const start = rawText.indexOf('{');
+                const end = rawText.lastIndexOf('}');
+                if (start === -1 || end === -1) throw new Error('La IA no devolvió un JSON válido.');
+                return JSON.parse(rawText.substring(start, end + 1));
+            }
             const requestBody = {
                 message: prompt,
                 mode: 'docs',
@@ -581,9 +593,10 @@
                     const isProduction = window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1';
                     const apiUrl = isProduction ? '/api/gemini' : 'http://localhost:3000/api/gemini';
                     
+                    const idToken = window.DCXAuth ? await window.DCXAuth.getIdToken() : '';
                     const response = await fetch(apiUrl, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + idToken },
                         body: JSON.stringify(requestBody)
                     });
 
@@ -685,6 +698,8 @@
             errorArea.classList.remove('hidden');
         }
     </script>
+<script src="/scripts/byok-models.js"></script>
+<script src="/scripts/firebase-session.js"></script>
 <script src="/scripts/ambient-ui.js" defer></script>
 </body>
 </html>

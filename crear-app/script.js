@@ -94,16 +94,12 @@ async function createProjectInFirestore(name, description, tags) {
   const snap = await getDoc(ref);
 
   if (snap.exists()) {
-    // Check plan limit
-    const userRef  = doc(db, 'users', uid);
-    const userSnap = await getDoc(userRef);
-    const plan     = userSnap.data()?.plan || 'Normal';
-    const limits   = { Normal: 10, Premium: 15, Pro: 30 };
-    const limit    = limits[plan] ?? 10;
+    // Gratis y sin planes: no hay límite de apps de DevCenterX. Solo se
+    // protege el documento de Firestore (máx. 1 MiB) de un crecimiento
+    // que lo rompería; al llegar ahí conviene exportar/archivar proyectos.
     const existing = snap.data()?.proyectos || [];
-
-    if (existing.length >= limit) {
-      throw new Error(`Has alcanzado el límite de ${limit} apps para el plan ${plan}.`);
+    if (existing.length >= 500) {
+      throw new Error('Tu biblioteca llegó al máximo técnico de 500 proyectos en un solo documento. Exporta o elimina proyectos antiguos para seguir creando.');
     }
 
     await updateDoc(ref, { proyectos: arrayUnion(newProject) });

@@ -103,7 +103,7 @@
     }
 
     if (menuAccount) menuAccount.addEventListener('click', () => window.location.href = '/account');
-    if (menuHelp) menuHelp.addEventListener('click', () => window.open('https://github.com/DevCenterX-Agent/docs', '_blank'));
+    if (menuHelp) menuHelp.addEventListener('click', () => window.open('https://github.com/DevCenterX-Agent/docs', '_blank', 'noopener,noreferrer'));
     if (menuLogout) {
       menuLogout.addEventListener('click', () => {
         if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
@@ -660,8 +660,14 @@
     }
 
     if (item.url && item.url !== '#') {
-      window.location.href = item.url;
-      return;
+      // Solo rutas propias o https: nunca javascript:/data: desde datos guardados.
+      try {
+        const target = new URL(item.url, window.location.origin);
+        if (target.origin === window.location.origin || target.protocol === 'https:') {
+          window.location.href = target.href;
+          return;
+        }
+      } catch (e) { /* URL invalida: cae al editor */ }
     }
 
     window.location.href = `/Programar/?pid=${encodeURIComponent(item.id)}`;

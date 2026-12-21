@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         updateAvatarOptions(selectedAvatar, initial);
 
         // Display user plan
-        const planDisplay = userData.plan || 'Normal';
+        const planDisplay = 'Gratis';
         const planElements = document.querySelectorAll('.stat-value');
         if (planElements.length > 1) {
             planElements[1].textContent = planDisplay;
