@@ -240,3 +240,162 @@ a, button, input, select, textarea, .settings-card, .app-card {
   border: 0 !important;
   box-shadow: none !important;
 }
+
+/* ================= PC / escritorio ================= */
+@media (min-width: 821px) {
+  /* Contenido centrado con ancho de lectura profesional */
+  .main-content {
+    padding: 40px 48px 64px calc(var(--sidebar-width, 260px) + 48px) !important;
+  }
+
+  .main-content > * {
+    max-width: 1180px;
+    margin-inline: auto;
+  }
+
+  /* Inicio: una columna centrada, sin órbitas cruzando el texto */
+  .home-hero, .home-search, .home-quick-suggestions {
+    max-width: 860px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .greeting h1 {
+    font-size: clamp(40px, 4vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .dashboard-orbit-core, .dashboard-orbit-track,
+  .dashboard-hero-badge {
+    display: none !important;
+  }
+
+  .dashboard-motion-stage {
+    max-width: 1180px;
+    margin: 32px auto 0;
+  }
+
+  .suggestion-chips {
+    justify-content: center;
+  }
+
+  /* Panel lateral: aire, estados claros y tarjeta sin recortes */
+
+  .nav-item {
+    min-height: 44px;
+    border-radius: 12px;
+    transition: background 160ms ease, color 160ms ease;
+  }
+
+  .sidebar .plan-card, .sidebar [class*="plan"] {
+    overflow: visible;
+  }
+
+  .sidebar .plan-card *, .sidebar [class*="usage"] * {
+    white-space: normal;
+  }
+
+  /* Botones: un acento sólido, sin degradados azules */
+  .btn-primary, .primary-btn, .create-app-btn, .new-app-btn,
+  .theme-btn.active, .start-chat-btn {
+    background: #c93a32 !important;
+    background-image: none !important;
+    color: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .btn-primary:hover, .primary-btn:hover, .create-app-btn:hover,
+  .new-app-btn:hover, .start-chat-btn:hover {
+    background: #b0322b !important;
+  }
+
+  /* Foco visible con teclado en todo control */
+  button:focus-visible, a:focus-visible, input:focus-visible,
+  select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid #f0443b;
+    outline-offset: 2px;
+  }
+
+  /* Tarjetas y filas con hover sutil */
+  .fast-launch-card, .settings-card, .usage-card, .apps-card {
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+
+  .fast-launch-card:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Programar: código SVG sin recorte a la izquierda */
+  .svg-code-area {
+    padding: 16px 20px !important;
+  }
+
+  /* Chat: botones de cabecera neutros, sin bloques grises */
+  .header .icon-btn, .chat-header button {
+    background: transparent !important;
+    border: 1px solid rgba(148, 163, 184, 0.25) !important;
+    color: inherit;
+  }
+
+  /* Historial vacío honesto */
+  .history-empty {
+    opacity: 0.75;
+    padding: 16px 4px;
+  }
+}
+
+/* Ultrawide: no estirar el contenido a todo el monitor */
+@media (min-width: 2000px) {
+  .main-content > * {
+    max-width: 1320px;
+  }
+}
+
+@media (min-width: 821px) {
+  html[data-dcx-layout="dashboard"] #home-section.content-section.active {
+    display: block;
+  }
+
+  html[data-dcx-layout="dashboard"] .home-hero {
+    justify-content: center;
+    padding: 24px 0 8px;
+  }
+
+  html[data-dcx-layout="dashboard"] .home-hero .greeting,
+  html[data-dcx-layout="dashboard"] .home-hero .greeting-centered {
+    text-align: center;
+  }
+
+  html[data-dcx-layout="dashboard"] #greetingText {
+    max-width: none;
+    margin-inline: auto;
+  }
+
+  .app-btn-primary, .apps-btn-primary, .usage-btn-primary {
+    background: #c93a32 !important;
+    background-image: none !important;
+    color: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (min-width: 821px) {
+  .home-hero::before, .home-hero::after,
+  html[data-dcx-layout="dashboard"] #home-section .home-hero::before,
+  html[data-dcx-layout="dashboard"] #home-section .home-hero::after {
+    display: none !important;
+  }
+
+  .dashboard-hero-subtitle {
+    text-align: center;
+  }
+
+  html[data-dcx-layout="dashboard"] .home-search,
+  html[data-dcx-layout="dashboard"] .home-quick-suggestions {
+    max-width: 860px !important;
+    margin-inline: auto !important;
+  }
+}

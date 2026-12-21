@@ -441,7 +441,7 @@
     if (tabCountDocs) tabCountDocs.textContent = totalDocs;
     if (tabCountPublished) tabCountPublished.textContent = totalPublished;
 
-    if (userAppsCount) userAppsCount.textContent = `${totalAll}/10 creadas`;
+    if (userAppsCount) userAppsCount.textContent = `${totalAll} creadas`;
   }
 
   function getFilteredItems() {
