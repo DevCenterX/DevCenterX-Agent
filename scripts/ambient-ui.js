@@ -80,6 +80,18 @@
     });
     document.body.appendChild(nav);
     document.body.classList.add('dcx-has-mobile-nav');
+    /* La barra sigue el fondo real de la página, no una clase supuesta. */
+    const syncNavTheme = () => {
+      const bg = getComputedStyle(document.body).backgroundColor;
+      const match = bg.match(/\d+(\.\d+)?/g);
+      if (!match) return;
+      const [r, g, b] = match.map(Number);
+      const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      nav.classList.toggle('dcx-mobile-nav--light', luminance > 0.55);
+    };
+    syncNavTheme();
+    new MutationObserver(syncNavTheme).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    window.matchMedia?.('(prefers-color-scheme: light)').addEventListener?.('change', () => setTimeout(syncNavTheme, 60));
   };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot, { once: true });

@@ -1384,12 +1384,12 @@ function updatePublishButtonState(hasExisting) {
     const updIco = btn?.querySelector('.update-icon');
     if (!btn || !btnTxt) return;
     if (hasExisting) {
-        btnTxt.textContent = 'Update';
+        btnTxt.textContent = 'Actualizar';
         btn.title = 'Actualizar deploy en Vercel';
         if (pubIco) pubIco.style.display = 'none';
         if (updIco) updIco.style.display = 'block';
     } else {
-        btnTxt.textContent = 'Publish';
+        btnTxt.textContent = 'Publicar';
         btn.title = 'Publicar en Vercel';
         if (pubIco) pubIco.style.display = 'block';
         if (updIco) updIco.style.display = 'none';
@@ -1492,7 +1492,7 @@ ${html}
 
         btn.style.background = 'linear-gradient(135deg,#059669,#10b981)';
         btn.style.opacity    = '1';
-        if (btnTxt) btnTxt.textContent = isUpdate ? 'Updated ✓' : 'Published ✓';
+        if (btnTxt) btnTxt.textContent = isUpdate ? 'Actualizado ✓' : 'Publicado ✓';
         showToast((isUpdate ? '¡Actualizado' : '¡Publicado') + ' en Vercel 🚀  ' + shortUrl, 'success');
 
         setTimeout(() => {
@@ -1544,7 +1544,7 @@ function openDeployHistory() {
     const curSlug = projectNameToSlug(getProjectName());
 
     if (!history.length) {
-        body.innerHTML = '<div class="dhm-empty">Sin deploys aún. Haz clic en Publish para subir tu app.</div>';
+        body.innerHTML = '<div class="dhm-empty">Sin deploys aún. Toca Publicar para subir tu app.</div>';
     } else {
         body.innerHTML = '';
         history.forEach((d, i) => {
@@ -2008,7 +2008,7 @@ function setupCommandPalette() {
         { label: 'Buscar y reemplazar', hint: 'Ctrl+H', run: () => openFindPanel('replace') },
         { label: 'Refrescar preview', hint: 'Reload', run: () => updatePreview() },
         { label: 'Ver historial de deploys', hint: 'Deploys', run: () => openDeployHistory() },
-        { label: 'Publicar en Vercel', hint: 'Publish', run: () => deployToVercel() },
+        { label: 'Publicar en Vercel', hint: 'Publicar', run: () => deployToVercel() },
         { label: 'Cambiar tema', hint: 'Claro/Oscuro', run: () => {
             const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
             localStorage.setItem('dcx_theme', next);

@@ -1,4 +1,30 @@
 (() => {
+  /* Librerías pesadas solo cuando se genera un documento: la app arranca ligera. */
+  const LIBRARIES = {
+    docx: { global: 'docx', src: 'https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js', integrity: 'sha384-FycsogZbaX8lWofCovAsu/4Zn+hNlGu29U1sGJnT30r7WWPzA4071wlpUKFPCw/m' },
+    pptx: { global: 'PptxGenJS', src: 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.min.js', integrity: 'sha384-MKtHyQQnXtUFOKSavqQmtt5Qvk6cGeMJekOw28rk1RHMaEeFU5t0sG2KxvlG4Zue' },
+    excel: { global: 'ExcelJS', src: 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js', integrity: 'sha384-P7KKlGD3Ng66Ds7oTliLzTnol6DbK+k7PafNYXIBDQ4b5eFWtmqctplDVOxslglR' },
+  };
+  const pending = {};
+  function loadLibrary(name) {
+    const lib = LIBRARIES[name];
+    if (window[lib.global]) return Promise.resolve(window[lib.global]);
+    if (!pending[name]) {
+      pending[name] = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = lib.src;
+        script.integrity = lib.integrity;
+        script.crossOrigin = 'anonymous';
+        script.referrerPolicy = 'no-referrer';
+        script.onload = () => window[lib.global]
+          ? resolve(window[lib.global])
+          : reject(new Error('No se pudo cargar la librería del documento.'));
+        script.onerror = () => { delete pending[name]; reject(new Error('No se pudo cargar la librería del documento. Revisa tu conexión.')); };
+        document.head.appendChild(script);
+      });
+    }
+    return pending[name];
+  }
   function formatSafeTitle(value, fallback) {
     if (!value) return fallback;
     return value.toString().trim();
@@ -13,8 +39,7 @@
   }
 
   async function generateWordBlob(data = {}) {
-    const docxLib = window.docx;
-    if (!docxLib) throw new Error('La librería docx no está cargada.');
+    const docxLib = await loadLibrary('docx');
 
     const {
       Document,
@@ -150,8 +175,7 @@
   }
 
   async function generatePptxBlob(data = {}) {
-    const PptxGenJS = window.PptxGenJS;
-    if (!PptxGenJS) throw new Error('La librería PptxGenJS no está disponible.');
+    const PptxGenJS = await loadLibrary('pptx');
 
     const pptx = new PptxGenJS();
     pptx.layout = 'LAYOUT_16x9';
@@ -272,8 +296,7 @@
   }
 
   async function generateExcelBlob(data = {}) {
-    const ExcelJS = window.ExcelJS;
-    if (!ExcelJS) throw new Error('La librería ExcelJS no está cargada.');
+    const ExcelJS = await loadLibrary('excel');
 
     const workbook = new ExcelJS.Workbook();
     workbook.creator = 'DevCenterX Agent';
