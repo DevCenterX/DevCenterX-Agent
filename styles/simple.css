@@ -546,3 +546,50 @@ a, button, input, select, textarea, .settings-card, .app-card {
   gap: 12px;
   flex-wrap: wrap;
 }
+
+/* Mini demo v2: amplia, equilibrada e impresionante */
+@media (min-width: 1024px) {
+  .landing-hero-inner {
+    display: grid !important;
+    grid-template-columns: minmax(360px, 0.85fr) minmax(620px, 1.35fr) !important;
+    gap: 48px !important;
+    align-items: center !important;
+    max-width: 1320px !important;
+    margin-inline: auto !important;
+  }
+
+  .hero-product {
+    min-width: 0;
+  }
+
+  .product-workspace--demo {
+    border-radius: 20px !important;
+    border: 1px solid rgba(148, 163, 184, 0.22) !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35) !important;
+    overflow: hidden;
+  }
+
+  .product-workspace--demo .demo-flow-grid {
+    grid-template-columns: 1fr 1fr !important;
+    align-items: start;
+  }
+
+  .product-workspace--demo .demo-flow-note,
+  .product-workspace--demo .demo-flow-disclaimer,
+  .product-workspace--demo .demo-view-note {
+    display: none !important;
+  }
+
+  .product-workspace--demo .demo-suite-content {
+    padding: 20px !important;
+  }
+
+  .product-workspace--demo .demo-view-heading {
+    margin-bottom: 16px;
+  }
+
+  .product-workspace--demo .demo-result-site-hero h3 {
+    font-size: 24px !important;
+    line-height: 1.15 !important;
+  }
+}
