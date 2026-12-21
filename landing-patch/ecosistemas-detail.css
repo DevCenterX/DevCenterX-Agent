@@ -21,12 +21,13 @@
   background: rgba(4, 7, 12, .74);
   -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
 }
-.eco-detail[open] { animation: eco-detail-in 260ms cubic-bezier(.22, .61, .36, 1); }
+.eco-detail[open] { animation: eco-detail-in 280ms cubic-bezier(.16, 1, .3, 1); }
 @keyframes eco-detail-in {
-  from { opacity: 0; transform: scale(.988) translateY(6px); }
+  from { opacity: 0; transform: scale(.992) translateY(4px); }
   to { opacity: 1; transform: none; }
 }
 .eco-detail-shell { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.eco-detail-shell:focus { outline: none; }
 
 /* Cabecera de la ficha: el botón de cerrar siempre visible */
 .eco-detail-head {
@@ -176,12 +177,12 @@
 .eco-scene {
   position: absolute; inset: 0; z-index: 1; display: grid; place-items: center;
   padding: clamp(14px, 4cqw, 60px);
-  opacity: 0; visibility: hidden; transform: translateY(6px);
-  transition: opacity 320ms ease, transform 320ms var(--ease), visibility 0s linear 320ms;
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity 280ms var(--ease), transform 320ms cubic-bezier(.16, 1, .3, 1), visibility 0s linear 320ms;
 }
 .eco-scene.is-active {
   opacity: 1; visibility: visible; transform: none;
-  transition: opacity 320ms ease, transform 320ms var(--ease);
+  transition: opacity 300ms cubic-bezier(.16, 1, .3, 1), transform 360ms cubic-bezier(.16, 1, .3, 1);
 }
 
 /* Escena 1: portada */
@@ -299,10 +300,10 @@
 /* Controles */
 .eco-player-controls {
   flex: none; display: flex; align-items: center; gap: 8px;
-  padding: 9px 12px; border-top: 1px solid var(--ep-line); background: #0a0f16;
+  padding: 10px 12px; border-top: 1px solid var(--ep-line); background: #0a0f16;
 }
 .eco-ctrl {
-  display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto;
+  display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 auto;
   border: 1px solid rgba(233, 238, 245, .2); border-radius: 6px;
   background: transparent; color: #e9eef5; cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
@@ -362,8 +363,9 @@
   }
   .eco-detail-head h2 { font-size: 21px; }
   .eco-detail-kicker { font-size: 12px; }
-  .eco-detail-close { height: 38px; padding: 0 11px; }
+  .eco-detail-close { height: 40px; padding: 0 12px; }
   .eco-detail-close svg { width: 14px; height: 14px; }
+  .eco-cat-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .eco-detail-body { padding: 12px 12px calc(20px + env(safe-area-inset-bottom, 0px)); gap: 16px; }
   .eco-player-bar { height: 38px; padding: 0 12px; }
   .eco-scene { padding: 12px; }
@@ -374,8 +376,8 @@
   .ep-modules li { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 7px 0; font-size: 12px; }
   .ep-mod-cat { display: none; }
   .ep-modules li:nth-child(n+5) { display: none; }
+  .ep-cover-spec { row-gap: 8px; }
   .ep-cover-spec div { padding: 0 10px; }
-  .ep-cover-spec div:last-child { display: none; }
   .ep-cover h3 { font-size: clamp(28px, 8.6cqw, 46px); }
   .ep-cover-line { font-size: 13px; }
   .ep-areas, .ep-download { gap: 8px; }
@@ -387,8 +389,8 @@
   .ep-platforms strong { font-size: 13px; }
   .ep-platforms span { font-size: 10px; }
   .eco-player-controls { padding: 8px 10px; gap: 6px; }
-  .eco-ctrl { width: 34px; height: 34px; }
-  .eco-scenes button { padding: 10px 0 10px 10px; }
+  .eco-ctrl { width: 40px; height: 40px; }
+  .eco-scenes button { padding: 12px 0 12px 12px; }
 }
 @media (max-width: 380px) {
   .ep-area-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
