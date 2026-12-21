@@ -469,3 +469,30 @@ body { -webkit-font-smoothing: antialiased; }
 .tasks-how li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: baseline; }
 .tasks-how li span { font: 500 11px/1 "IBM Plex Mono", monospace; color: var(--blue); }
 .tasks-how li p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-soft); }
+.login-form .button { min-height: 46px; }
+.login-back { color: var(--text-soft); font-size: 13px; }
+.tasks-site-footer > div { color: var(--text-soft); font-size: 12px; }
+
+/* Acceso en escritorio: formulario y guía en dos columnas dentro de una sola ficha */
+@media (min-width: 1000px) {
+  .tasks-login {
+    width: min(100%, 860px);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+    column-gap: clamp(36px, 5vw, 68px);
+    align-items: start;
+  }
+  .tasks-login > * { grid-column: 1; }
+  .tasks-login > .tasks-how {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    align-self: stretch;
+    align-content: start;
+    gap: 14px;
+    margin: 0;
+    padding: 4px 0 0 clamp(24px, 3vw, 40px);
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
