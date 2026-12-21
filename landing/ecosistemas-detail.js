@@ -217,6 +217,10 @@
     current = -1;
     stop();
     render();
+    const side = dialog.querySelector(".eco-detail-side");
+    if (side) side.scrollTop = 0;
+    const body = dialog.querySelector(".eco-detail-body");
+    if (body) body.scrollTop = 0;
   }
 
   openers.forEach((button) => {
