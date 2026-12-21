@@ -656,3 +656,62 @@ a, button, input, select, textarea, .settings-card, .app-card {
   max-height: none !important;
   overflow: visible !important;
 }
+
+/* Mini demo v4: más simple y balanceada en todo dispositivo */
+.product-workspace--demo .demo-flow-steps,
+.product-workspace--demo .demo-result-projects,
+.product-workspace--demo .demo-view-heading-copy > p {
+  display: none !important;
+}
+
+.product-workspace--demo {
+  max-width: 760px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .landing-hero-inner {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+    max-width: 760px !important;
+    margin-inline: auto !important;
+    padding-inline: 20px;
+  }
+
+  .hero-copy {
+    text-align: center;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .product-workspace--demo .demo-flow-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .product-workspace--demo .demo-suite-content {
+    padding: 14px !important;
+  }
+
+  .product-workspace--demo .demo-view-heading h2 {
+    font-size: 19px !important;
+  }
+
+  .product-workspace--demo .demo-result-site-nav > span {
+    display: none;
+  }
+
+  .product-workspace--demo .demo-result-site-hero h3 {
+    font-size: 21px !important;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(36px, 11vw, 48px) !important;
+  }
+}
+
