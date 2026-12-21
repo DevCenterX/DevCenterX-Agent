@@ -15,6 +15,7 @@
   color: var(--text);
   box-shadow: 0 30px 80px rgba(0, 0, 0, .42);
   overflow: hidden;
+  overscroll-behavior: contain;
 }
 .eco-detail::backdrop {
   background: rgba(4, 7, 12, .74);
