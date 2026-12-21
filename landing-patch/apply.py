@@ -19,7 +19,7 @@ def build_ecosistemas(home_html, section):
     out = out[:main_start] + '<main id="contenido">\n' + section + '\n  </main>' + out[main_end:]
 
     nav = (
-        '      <nav class="primary-nav" id="primary-nav" aria-label="Navegaci\u00f3n principal">\n'
+        '      <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">\n'
         '        <a href="/">Inicio</a>\n'
         '        <a href="/#proyectos">Proyectos</a>\n'
         '        <a href="/ecosistemas.html" aria-current="page">Ecosistemas</a>\n'
@@ -33,7 +33,7 @@ def build_ecosistemas(home_html, section):
     out = out.replace('href="#inicio"', 'href="/"')
     out = out.replace('href="#proyectos"', 'href="/#proyectos"')
     out = out.replace('href="#redes"', 'href="/#redes"')
-    out = out.replace("<title>DevCenterX</title>", "<title>Ecosistemas \u2014 DevCenterX</title>")
+    out = out.replace("<title>DevCenterX</title>", "<title>Ecosistemas — DevCenterX</title>")
     out = out.replace(
         '<meta property="og:url" content="https://devcenterx.vercel.app/">',
         '<meta property="og:url" content="https://devcenterx.vercel.app/ecosistemas.html">')
@@ -45,13 +45,13 @@ def build_ecosistemas(home_html, section):
         '<meta name="description" content="Explora los ecosistemas de DevCenterX: aplicaciones, herramientas, redes y agentes de IA en un solo mapa.">')
     out = out.replace(
         '<meta property="og:title" content="DevCenterX">',
-        '<meta property="og:title" content="Ecosistemas \u2014 DevCenterX">')
+        '<meta property="og:title" content="Ecosistemas — DevCenterX">')
     out = out.replace(
         '<meta property="og:description" content="Software, sistemas y experiencias digitales desarrolladas por un laboratorio independiente.">',
         '<meta property="og:description" content="Explora los ecosistemas de DevCenterX: aplicaciones, herramientas, redes y agentes de IA en un solo mapa.">')
     out = out.replace(
         '<meta name="twitter:title" content="DevCenterX">',
-        '<meta name="twitter:title" content="Ecosistemas \u2014 DevCenterX">')
+        '<meta name="twitter:title" content="Ecosistemas — DevCenterX">')
     out = out.replace(
         '<meta name="twitter:description" content="Un laboratorio independiente de desarrollo de software.">',
         '<meta name="twitter:description" content="Aplicaciones, herramientas, redes y agentes de IA de DevCenterX en un solo mapa.">')
@@ -79,14 +79,24 @@ def main():
         '<meta name="theme-color" content="#0a0f16" media="(prefers-color-scheme: dark)">\n'
         '  <meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">')
 
+    # --- Tipografía propia de la marca (Instrument Sans) en todas las páginas ---
+    font_links = (
+        '  <link rel="preconnect" href="https://fonts.googleapis.com">\n'
+        '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+        '  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">\n'
+    )
+
     # --- Tareas: color de error acorde a la paleta ---
     tareas_js = LANDING / "tareas.js"
     tareas_js.write_text(
         tareas_js.read_text(encoding="utf-8").replace("#d98282", "#d39a95"),
         encoding="utf-8")
     tareas_html = LANDING / "tareas.html"
+    tareas_live = tareas_html.read_text(encoding="utf-8")
+    if 'family=Instrument+Sans' not in tareas_live:
+        tareas_live = tareas_live.replace("</head>", font_links + "</head>", 1)
     tareas_html.write_text(
-        tareas_html.read_text(encoding="utf-8").replace(theme_meta_old, theme_meta_new),
+        tareas_live.replace(theme_meta_old, theme_meta_new),
         encoding="utf-8")
 
     # --- Home: portada nueva (HTML propio, sin depender del HTML vivo) ---
@@ -94,6 +104,8 @@ def main():
     live = p.read_text(encoding="utf-8")
     head, rest = live.split("<body>", 1)
     _, tail = rest.split("</body>", 1)
+    if 'family=Instrument+Sans' not in head:
+        head = head.replace("</head>", font_links + "</head>", 1)
     head = head.replace(theme_meta_old, theme_meta_new)
     home_html = head + "<body>\n" + home_body + "</body>" + tail
     p.write_text(home_html, encoding="utf-8")
@@ -108,7 +120,7 @@ def main():
     # --- Estilos: base viva + Ecosistemas + inicio v2 (sin duplicar) ---
     css = LANDING / "styles.css"
     base_css = css.read_text(encoding="utf-8")
-    marker = "/* ============================================================\n   Ecosistemas \u2014 mapa central de apps, redes y agentes de IA"
+    marker = "/* ============================================================\n   Ecosistemas — mapa central de apps, redes y agentes de IA"
     idx = base_css.find(marker)
     if idx != -1:
         base_css = base_css[:idx].rstrip()
@@ -119,7 +131,7 @@ def main():
     css.write_text(
         base_css +
         "\n\n/* ============================================================\n"
-        "   Ecosistemas \u2014 mapa central de apps, redes y agentes de IA\n"
+        "   Ecosistemas — mapa central de apps, redes y agentes de IA\n"
         "   ============================================================ */\n" +
         eco_css +
         "\n\n" + detail_css +
@@ -129,11 +141,14 @@ def main():
         "\n\n" + theme_css,
         encoding="utf-8")
 
-    # --- Tareas: misma paleta global al final de su hoja ---
+    # --- Tareas: misma paleta global al final de su hoja (sin duplicar en cada rebuild) ---
     tareas_css = LANDING / "tareas.css"
-    tareas_css.write_text(
-        tareas_css.read_text(encoding="utf-8").rstrip() + "\n\n" + theme_css,
-        encoding="utf-8")
+    tareas_base = tareas_css.read_text(encoding="utf-8")
+    theme_marker = "/* ============================================================\n   Tema global — pizarra azul profundo + cobre apagado"
+    tidx = tareas_base.find(theme_marker)
+    if tidx != -1:
+        tareas_base = tareas_base[:tidx].rstrip()
+    tareas_css.write_text(tareas_base + "\n\n" + theme_css, encoding="utf-8")
     print("landing rebuilt")
 
 

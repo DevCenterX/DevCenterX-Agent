@@ -179,3 +179,44 @@ body { background: var(--bg); color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ============================================================
+   Antislop — carácter propio de DevCenterX
+   Tipografía Instrument Sans, sin etiquetas en mayúsculas
+   ni monoespaciadas decorativas, sin píldoras, sin flechas
+   añadidas y con radios cortos y coherentes.
+   ============================================================ */
+:root {
+  --font-display: "Instrument Sans", "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-body: "Instrument Sans", "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+html, body { font-family: var(--font-body); }
+h1, h2, h3, h4, .brand, .button { font-family: var(--font-display); }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.03em; }
+body { -webkit-font-smoothing: antialiased; }
+
+.primary-nav > a[href="/tareas.html"] {
+  padding: 0; border: 0; border-radius: 0; color: var(--text-soft); background: transparent;
+}
+.primary-nav > a[href="/tareas.html"]:hover {
+  color: var(--text); background: transparent;
+}
+.menu-toggle, .button, .filter-chip { border-radius: 6px; }
+.button { letter-spacing: -.005em; }
+
+.project-icon {
+  border-radius: 6px; background: transparent; border-color: var(--line-strong); color: var(--blue);
+}
+.project-state {
+  display: inline-flex; align-items: center; gap: 8px; padding: 0; border-radius: 0;
+  background: transparent; color: var(--text-soft); font-size: 12.5px;
+}
+.project-state::before { content: ""; width: 5px; height: 5px; flex: 0 0 5px; background: currentColor; }
+.project-state.state-active, .project-state.state-prototype { color: var(--blue); }
+.project-state.state-document { color: var(--text-soft); }
+.status-dot { width: 6px; height: 6px; border-radius: 0; }
+.section-overline {
+  font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--blue);
+}
+.section-overline::after { display: none; }
+.brand { letter-spacing: -.02em; }
