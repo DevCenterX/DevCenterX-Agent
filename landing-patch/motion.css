@@ -3,14 +3,17 @@
    Solo transform y opacity. Se dispara una vez.
    Con prefers-reduced-motion todo aparece ya colocado.
    ============================================================ */
-:root { --ease: cubic-bezier(.22, .61, .36, 1); }
+:root {
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
 
 .motion-ready [data-reveal] {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(10px);
   transition:
-    opacity 420ms var(--ease),
-    transform 420ms var(--ease);
+    opacity 460ms var(--ease-out),
+    transform 460ms var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .motion-ready [data-reveal].is-visible {
@@ -29,9 +32,17 @@
 .motion-ready [data-draw] {
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 480ms var(--ease) 80ms;
+  transition: transform 520ms var(--ease-out) 80ms;
 }
 .motion-ready [data-draw].is-visible { transform: scaleX(1); }
+
+/* Conectores del mapa: aparecen con un fundido, sin deslizarse */
+.motion-ready .eco-links[data-draw] {
+  transform: none;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-out) 120ms;
+}
+.motion-ready .eco-links[data-draw].is-visible { opacity: 1; }
 
 /* Micro-transiciones finas en controles y enlaces */
 .button { transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 180ms var(--ease); }
@@ -43,15 +54,19 @@
 .home-social-list a:hover svg { transform: translateY(-2px); }
 
 /* Ficha: fundido y escala leve al abrir; escenas con entrada suave */
-.eco-detail[open]::backdrop { animation: eco-backdrop-in 260ms ease-out; }
+.eco-detail[open]::backdrop { animation: eco-backdrop-in 300ms var(--ease-out); }
 @keyframes eco-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+.motion-ready .eco-scene .ep-cover,
+.motion-ready .eco-scene .ep-app,
+.motion-ready .eco-scene .ep-areas,
+.motion-ready .eco-scene .ep-download,
 .eco-scene .ep-cover,
 .eco-scene .ep-app,
 .eco-scene .ep-areas,
 .eco-scene .ep-download {
   opacity: 0;
-  transform: translateY(6px) scale(.994);
-  transition: opacity 280ms var(--ease) 70ms, transform 280ms var(--ease) 70ms;
+  transform: translateY(10px);
+  transition: opacity 340ms var(--ease-out) 70ms, transform 380ms var(--ease-out) 70ms;
 }
 .eco-scene.is-active .ep-cover,
 .eco-scene.is-active .ep-app,
@@ -64,8 +79,8 @@
 /* Tareas: entrada del bloque de acceso */
 .motion-ready .tasks-login > * {
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 380ms var(--ease), transform 380ms var(--ease);
+  transform: translateY(8px);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .motion-ready .tasks-login.is-visible > * { opacity: 1; transform: none; }
@@ -73,6 +88,7 @@
 @media (prefers-reduced-motion: reduce) {
   .motion-ready [data-reveal],
   .motion-ready [data-draw],
+  .motion-ready .eco-links[data-draw],
   .motion-ready .tasks-login > *,
   .eco-scene .ep-cover,
   .eco-scene .ep-app,
