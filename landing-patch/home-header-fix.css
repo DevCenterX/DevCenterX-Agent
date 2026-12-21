@@ -1,10 +1,10 @@
 /* Cabecera alineada al tema activo (claro y oscuro) */
 .site-header {
   color: var(--text);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .site-header .brand { color: var(--text); }
 .site-header .brand img { filter: none; }
@@ -17,4 +17,10 @@
 .primary-nav > a:hover { color: var(--text); }
 @media (max-width: 760px) {
   .menu-toggle { color: var(--text); }
+  .primary-nav {
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
 }
