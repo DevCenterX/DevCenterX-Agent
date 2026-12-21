@@ -61,7 +61,7 @@ html[data-theme="light"] .eco-section {
   margin: 0 0 clamp(36px, 4vw, 56px);
   display: grid; gap: 10px;
 }
-.eco-heading h2 {
+.eco-heading h1 {
   margin: 0;
   font: 600 clamp(36px, 4.6vw, 60px)/1.02 var(--font-display);
   letter-spacing: -.04em; color: var(--text);
@@ -197,7 +197,7 @@ a.eco-node:hover .eco-node-tag, a.eco-node:focus-visible .eco-node-tag { color: 
   .eco-branch-head h3 { font-size: 18px; }
 }
 @media (max-width: 420px) {
-  .eco-heading h2 { font-size: 34px; }
+  .eco-heading h1 { font-size: 34px; }
   .eco-intro { font-size: 15px; }
   .eco-app-trigger { padding: 13px 14px; }
 }
