@@ -399,3 +399,68 @@ a, button, input, select, textarea, .settings-card, .app-card {
     margin-inline: auto !important;
   }
 }
+
+/* Pantalla de entrada: logo oficial y orden limpio.
+   Solo presentación; no toca formularios ni lógica de acceso. */
+.splash-screen {
+  display: grid;
+  place-items: center;
+}
+
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 24px;
+}
+
+.splash-logo {
+  width: 96px !important;
+  height: 96px !important;
+  background: url("/Images/DevCenter.png") center / contain no-repeat;
+  stroke: transparent !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+.splash-logo * {
+  display: none;
+}
+
+.splash-title {
+  margin: 0 !important;
+  font-size: clamp(32px, 6vw, 44px) !important;
+  letter-spacing: -0.02em;
+  animation: none !important;
+}
+
+.splash-subtitle {
+  margin: 0 !important;
+  font-size: 16px !important;
+  letter-spacing: 0 !important;
+  opacity: 0.75;
+  animation: none !important;
+}
+
+.splash-loader {
+  margin-top: 8px !important;
+}
+
+/* Landing: navegación de la muestra sin textos encimados */
+.demo-result-site-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.demo-result-site-nav strong {
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+.demo-result-site-nav > span {
+  white-space: nowrap;
+}
