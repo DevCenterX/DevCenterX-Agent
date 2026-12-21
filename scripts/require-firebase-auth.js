@@ -41,6 +41,8 @@
       }
 
       const auth = authModule.getAuth(app);
+      // Sesión persistente en este dispositivo: no se cierra al volver.
+      try { await authModule.setPersistence(auth, authModule.browserLocalPersistence); } catch {}
       window.__DCX_APP = app;
       window.__DEVCENTER_FIREBASE_APP = app;
       window.__DEVCENTER_AUTH = auth;
@@ -86,8 +88,18 @@
       window.dispatchEvent(new CustomEvent('dcx:auth-ready', { detail: { uid: user.uid } }));
       return user;
     } catch (error) {
-      console.warn('[DevCenterX] No se pudo verificar la sesión:', error);
-      return redirectToLogin();
+      // Un fallo de red no es un cierre de sesión: no borrar la cuenta
+      // ni expulsar. Se reintenta una vez y, si sigue, se avisa sin
+      // destruir la sesión guardada.
+      console.warn('[DevCenterX] Verificación de sesión interrumpida:', error);
+      if (!window.__DCX_AUTH_RETRIED) {
+        window.__DCX_AUTH_RETRIED = true;
+        await new Promise((resolve) => window.setTimeout(resolve, 1500));
+        window.location.reload();
+        return null;
+      }
+      root.dataset.dcxAuthState = 'error';
+      return null;
     }
   })();
 })();
