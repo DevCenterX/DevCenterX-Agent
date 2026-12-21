@@ -14,6 +14,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         'color-8': 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)'
     };
 
+    if (typeof firebase === 'undefined') {
+        const splash = document.getElementById('splashScreen');
+        if (splash) splash.style.display = 'none';
+        const loading = document.getElementById('loadingState');
+        if (loading) loading.innerHTML = '<p>No se pudo conectar. Revisa tu internet y recarga la página.</p>';
+        return;
+    }
     const auth = firebase.auth();
     const db = firebase.firestore();
 

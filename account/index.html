@@ -336,7 +336,7 @@
             measurementId: "G-S5GTYBRVK8"
         };
 
-        firebase.initializeApp(firebaseConfig);
+        if (typeof firebase !== 'undefined' && !firebase.apps.length) firebase.initializeApp(firebaseConfig);
     </script>
 
     <script src="script.js"></script>

@@ -219,3 +219,24 @@ a, button, input, select, textarea, .settings-card, .app-card {
   border: 0 !important;
   box-shadow: none !important;
 }
+
+/* Cabeceras de tarjeta sin panel interno oscuro */
+.settings-card-header, .usage-card-header, .apps-card-header,
+.published-card-header {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Títulos de sección neutros, sin color decorativo */
+.greeting h1, .usage-greeting h1 {
+  color: inherit;
+  background: none !important;
+  -webkit-text-fill-color: currentColor;
+}
+
+.settings-card-title, .usage-card-title, .apps-card-title {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}

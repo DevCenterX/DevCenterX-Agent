@@ -754,3 +754,72 @@
     color: #fff !important;
   }
 }
+
+/* ---------- Sin panel lateral en celular ----------
+   La navegación es la barra inferior. El panel y su botón no existen
+   en pantallas pequeñas; en escritorio quedan como estaban. */
+@media (max-width: 820px) {
+  .sidebar, #mainSidebar, .sidebar-collapsed-controls,
+  .sidebar-toggle, .sidebar-toggle-open, #menuBtn, .menu-btn {
+    display: none !important;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    padding-top: calc(24px + env(safe-area-inset-top)) !important;
+  }
+
+  /* Chat: historial fuera, conversación a todo el ancho */
+  .chat-container, .main {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Programar: sin riel lateral; el agente sigue en su pestaña */
+  .workspace-rail {
+    display: none !important;
+  }
+
+  .left-sidebar {
+    width: min(88vw, 340px) !important;
+  }
+}
+
+@media (max-width: 820px) {
+  /* Programar: SVG en columna, código legible y vista previa debajo */
+  .svg-body {
+    flex-direction: column !important;
+  }
+
+  .svg-code-area {
+    width: 100% !important;
+    min-height: 240px;
+    flex: 1;
+    font-size: 13px !important;
+  }
+
+  .svg-preview-pane {
+    width: 100% !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 12px;
+  }
+
+  .svg-toolbar-hint {
+    display: none;
+  }
+
+  .status-bar .shortcuts-trigger, .status-right {
+    display: none !important;
+  }
+
+  .editor-gutter {
+    display: none !important;
+  }
+
+  .code-editor {
+    padding-left: 16px !important;
+  }
+}

@@ -367,12 +367,12 @@ async function handleAuthSuccess(user, provider) {
     }
     
     if (!auth || !db) {
-      throw new Error(`Firebase not initialized after ${maxRetries} attempts. Last error: ${lastError?.message}`);
+      throw new Error('No se pudo conectar. Revisa tu internet e inténtalo de nuevo.');
     }
     
   } catch (error) {
     console.error('Firebase initialization error:', error);
-    NotificationSystem.error('Firebase error: ' + (error.message || 'Unknown'));
+    NotificationSystem.error(error.message || 'Algo salió mal. Inténtalo de nuevo.');
     firebaseReady = false;
   }
 })();
