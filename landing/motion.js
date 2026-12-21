@@ -33,7 +33,7 @@
   });
   groups.forEach((list) => {
     list.forEach((el, index) => {
-      el.style.setProperty("--reveal-delay", Math.min(index, 6) * 65 + "ms");
+      el.style.setProperty("--reveal-delay", Math.min(index, 6) * 60 + "ms");
     });
   });
 
@@ -57,7 +57,7 @@
       const end = Number(el.dataset.count);
       if (!Number.isFinite(end)) return;
       const start = performance.now();
-      const duration = 460;
+      const duration = 420;
       const tick = (now) => {
         const t = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - t, 3);
