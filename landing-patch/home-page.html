@@ -14,6 +14,7 @@
 
       <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
         <a href="#proyectos">Proyectos</a>
+        <a href="#descargas">Descargas</a>
         <a href="/ecosistemas.html">Ecosistemas</a>
         <a href="#redes">Redes</a>
       </nav>
@@ -22,37 +23,38 @@
 
   <main id="contenido">
     <section class="home-hero" id="inicio" aria-labelledby="hero-title">
-      <div class="shell home-hero-grid">
+      <div class="shell home-hero-grid" data-reveal-group>
         <div class="home-hero-copy">
-          <p class="home-eyebrow"><span class="status-dot" aria-hidden="true"></span> Laboratorio independiente de desarrollo</p>
-          <h1 id="hero-title">Software que resuelve problemas reales.</h1>
-          <p class="home-lede">Creamos aplicaciones, herramientas y paneles para escritorio, Android y web. Proyectos propios, publicados y en mejora continua.</p>
-          <div class="home-actions">
-            <a class="button button-primary" href="#proyectos">Ver proyectos</a>
+          <p class="home-eyebrow" data-reveal><span class="status-dot" aria-hidden="true"></span> Laboratorio independiente de desarrollo</p>
+          <h1 id="hero-title" data-reveal>Software que resuelve problemas reales.</h1>
+          <p class="home-lede" data-reveal>Creamos aplicaciones, herramientas y paneles para escritorio, Android y web. Proyectos propios, publicados y en mejora continua.</p>
+          <div class="home-actions" data-reveal>
+            <a class="button button-primary" href="#descargas">Descargar Tools</a>
             <a class="button button-secondary" href="/ecosistemas.html">Explorar ecosistemas</a>
           </div>
-          <dl class="home-facts">
-            <div><dt>Proyectos</dt><dd>6</dd></div>
-            <div><dt>Plataformas</dt><dd>3</dd></div>
-            <div><dt>Equipo</dt><dd>1</dd></div>
+          <dl class="home-facts" data-reveal>
+            <div><dt>Proyectos</dt><dd data-count="6">6</dd></div>
+            <div><dt>Módulos en Tools</dt><dd data-count="26">26</dd></div>
+            <div><dt>Plataformas</dt><dd data-count="3">3</dd></div>
+            <div><dt>Equipo</dt><dd data-count="1">1</dd></div>
           </dl>
         </div>
 
-        <div class="home-hero-art" aria-hidden="true">
+        <div class="home-hero-art" data-reveal aria-hidden="true">
           <div class="dx-sheet">
             <div class="dx-sheet-head">
               <span class="dx-sheet-name">DevCenterX Tools</span>
               <span class="dx-sheet-meta">v2.6.0</span>
             </div>
             <ol class="dx-sheet-list">
-              <li><span class="dx-sheet-idx">01</span><span class="dx-sheet-proj">Monitor del sistema</span><span class="dx-sheet-tag">Sistema</span></li>
-              <li><span class="dx-sheet-idx">02</span><span class="dx-sheet-proj">Control Android</span><span class="dx-sheet-tag">Android</span></li>
-              <li><span class="dx-sheet-idx">03</span><span class="dx-sheet-proj">Diagnóstico de red</span><span class="dx-sheet-tag">Redes</span></li>
-              <li><span class="dx-sheet-idx">04</span><span class="dx-sheet-proj">Conversor multimedia</span><span class="dx-sheet-tag">Multimedia</span></li>
-              <li><span class="dx-sheet-idx">05</span><span class="dx-sheet-proj">Puente de agentes</span><span class="dx-sheet-tag">Agentes</span></li>
+              <li><span class="dx-sheet-idx">01</span><span class="dx-sheet-proj">Herramientas ADB</span><span class="dx-sheet-tag">Android</span></li>
+              <li><span class="dx-sheet-idx">02</span><span class="dx-sheet-proj">MCP Commander</span><span class="dx-sheet-tag">Herramientas</span></li>
+              <li><span class="dx-sheet-idx">03</span><span class="dx-sheet-proj">Agentix</span><span class="dx-sheet-tag">Agentes</span></li>
+              <li><span class="dx-sheet-idx">04</span><span class="dx-sheet-proj">Estudio de vídeo</span><span class="dx-sheet-tag">Estudio multimedia</span></li>
+              <li><span class="dx-sheet-idx">05</span><span class="dx-sheet-proj">Apagado programado</span><span class="dx-sheet-tag">Sistema</span></li>
             </ol>
             <div class="dx-sheet-foot">
-              <span>26 herramientas</span>
+              <span>26 módulos · 9 categorías</span>
               <span>Windows / GNU/Linux / Android</span>
             </div>
           </div>
@@ -60,22 +62,39 @@
       </div>
     </section>
 
+    <section class="home-about" id="laboratorio" aria-labelledby="about-title">
+      <div class="shell home-about-grid" data-reveal-group>
+        <div class="home-about-copy">
+          <h2 id="about-title" data-reveal>Un laboratorio independiente, detrás de cada proyecto.</h2>
+          <span class="draw-rule" data-draw aria-hidden="true"></span>
+          <p data-reveal>DevCenterX es el estudio de software de Justin, fundador y desarrollador. Construye herramientas propias para el trabajo diario y las mantiene publicadas, documentadas y en mejora continua.</p>
+          <p data-reveal>El trabajo se reparte en tres frentes: aplicaciones para escritorio y Android, agentes de IA para programar y publicar, y flujos de imagen y vídeo. La misma persona diseña, programa y publica cada proyecto.</p>
+        </div>
+        <dl class="home-about-facts" data-reveal>
+          <div><dt>Quién lo hace</dt><dd>Justin, fundador y desarrollador</dd></div>
+          <div><dt>Qué construye</dt><dd>Aplicaciones, utilidades y paneles para escritorio, Android y web</dd></div>
+          <div><dt>Dónde publica</dt><dd>GitHub, YouTube, Instagram, TikTok y X como <strong>@DevCenterX</strong></dd></div>
+          <div><dt>Contacto</dt><dd>Por las redes oficiales de <strong>@DevCenterX</strong></dd></div>
+        </dl>
+      </div>
+    </section>
+
     <section class="home-projects" id="proyectos" aria-labelledby="projects-title">
       <div class="shell">
-        <header class="home-section-head">
+        <header class="home-section-head" data-reveal>
           <h2 id="projects-title">Lo que estamos construyendo.</h2>
           <p class="home-section-intro">Productos, utilidades y laboratorios propios. Cada ficha resume su alcance y su estado.</p>
         </header>
 
-        <div class="home-index">
-          <article class="home-card is-featured">
+        <div class="home-index" data-reveal-group>
+          <article class="home-card is-featured" data-reveal>
             <span class="project-icon icon-tools" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7m-3.5-3.5h7"/></svg></span>
             <div class="home-card-copy">
               <div class="home-card-title">
                 <h3>DevCenterX Tools</h3>
                 <span class="home-tag">Suite multiplataforma</span>
               </div>
-              <p>Suite de utilidades y paneles para administrar tareas, sistema, Android, multimedia y agentes desde un solo lugar.</p>
+              <p>Suite local con 26 módulos en 9 categorías: sistema, Android, redes, multimedia, agentes, automatización y más. Disponible para Windows, GNU/Linux y Android.</p>
             </div>
             <div class="home-card-foot">
               <span class="project-state state-active">Producto principal</span>
@@ -83,7 +102,7 @@
             </div>
           </article>
 
-          <article class="home-card">
+          <article class="home-card" data-reveal>
             <span class="project-icon icon-files" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 9h18"/></svg></span>
             <div class="home-card-copy">
               <div class="home-card-title">
@@ -97,7 +116,7 @@
             </div>
           </article>
 
-          <article class="home-card">
+          <article class="home-card" data-reveal>
             <span class="project-icon icon-phone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4M10 5h4"/></svg></span>
             <div class="home-card-copy">
               <div class="home-card-title">
@@ -111,7 +130,7 @@
             </div>
           </article>
 
-          <article class="home-card">
+          <article class="home-card" data-reveal>
             <span class="project-icon icon-terminal" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></span>
             <div class="home-card-copy">
               <div class="home-card-title">
@@ -125,7 +144,7 @@
             </div>
           </article>
 
-          <article class="home-card">
+          <article class="home-card" data-reveal>
             <span class="project-icon icon-minecraft" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="M3 7v10l9 5 9-5V7M12 12v10"/></svg></span>
             <div class="home-card-copy">
               <div class="home-card-title">
@@ -139,7 +158,7 @@
             </div>
           </article>
 
-          <article class="home-card">
+          <article class="home-card" data-reveal>
             <span class="project-icon icon-studio" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="m3 10 6-5 4 5 3-3 5 4M7 3l3 2m4-2 3 2"/></svg></span>
             <div class="home-card-copy">
               <div class="home-card-title">
@@ -156,40 +175,110 @@
       </div>
     </section>
 
-    <section class="home-eco" id="ecosistemas" aria-labelledby="eco-title">
-      <div class="shell home-eco-inner">
-        <div>
-          <h2 id="eco-title">Todo lo que creamos, en un solo mapa.</h2>
-          <p>Apps, redes y agentes de IA conectados. Entra al mapa completo y explora cada rama.</p>
+    <section class="home-downloads" id="descargas" aria-labelledby="downloads-title">
+      <div class="shell">
+        <header class="home-section-head" data-reveal>
+          <h2 id="downloads-title">Descarga DevCenterX Tools.</h2>
+          <p class="home-section-intro">Elige tu plataforma. El panel se ejecuta en tu propio equipo y la primera ejecución prepara lo que falte.</p>
+        </header>
+
+        <div class="home-downloads-grid" data-reveal-group>
+          <article class="home-download" data-reveal>
+            <span class="home-download-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 20h8M12 17v3"/></svg></span>
+            <h3>Windows</h3>
+            <p class="home-download-meta">Versión 2.6.0 · ZIP portátil x64 · 333.7 MB</p>
+            <ul class="home-download-req">
+              <li>Windows 10 u 11 de 64 bits</li>
+              <li>Python 3.11 o posterior</li>
+              <li>Node.js 20.18–24 para FreeLLMAPI (opcional)</li>
+            </ul>
+            <a class="button button-primary" href="https://arfh8xkcg0sasf1n.public.blob.vercel-storage.com/downloads/releases/DevCenterX-Tools-Windows-2.6.0.zip?download=1">Descargar ZIP</a>
+          </article>
+
+          <article class="home-download" data-reveal>
+            <span class="home-download-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 8 5-4 5 4 4-3v11l-4 3-5-4-5 4Z"/><path d="M10 4v11m5-3 4-3"/></svg></span>
+            <h3>GNU/Linux</h3>
+            <p class="home-download-meta">Versión 2.6.0 · Paquete Debian amd64 · 378 MB</p>
+            <ul class="home-download-req">
+              <li>Distribución basada en Debian</li>
+              <li>Arquitectura amd64</li>
+              <li>Python 3 y Node.js 24</li>
+            </ul>
+            <a class="button button-primary" href="https://arfh8xkcg0sasf1n.public.blob.vercel-storage.com/downloads/releases/devcenterx-tools_2.6.0_amd64.deb?download=1">Descargar DEB</a>
+          </article>
+
+          <article class="home-download" data-reveal>
+            <span class="home-download-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4M10 5h4"/></svg></span>
+            <h3>Android</h3>
+            <p class="home-download-meta">Versión 1.0.14 · APK de instalación manual · 249.9 MB</p>
+            <ul class="home-download-req">
+              <li>Android 8.0 o posterior</li>
+              <li>Permitir la instalación del APK</li>
+              <li>USB y ADB solo para funciones que lo requieren</li>
+            </ul>
+            <a class="button button-primary" href="https://arfh8xkcg0sasf1n.public.blob.vercel-storage.com/downloads/releases/DevCenterX-Tools-Android-1.0.14.apk?download=1">Descargar APK</a>
+          </article>
         </div>
-        <a class="button button-primary" href="/ecosistemas.html">Abrir el mapa</a>
+
+        <p class="home-downloads-note" data-reveal>El APK no se distribuye por Google Play. El panel básico no pide permisos de administrador; algunas tareas del sistema o la instalación de controladores sí. <a href="/ecosistemas.html">Ver la ficha completa de Tools</a>.</p>
+      </div>
+    </section>
+
+    <section class="home-agent" id="agente" aria-labelledby="agent-title">
+      <div class="shell home-agent-grid" data-reveal-group>
+        <div class="home-agent-copy">
+          <h2 id="agent-title" data-reveal>DevCenterX Agent, tu agente de código.</h2>
+          <span class="draw-rule" data-draw aria-hidden="true"></span>
+          <p data-reveal>Un espacio web para crear, editar y probar aplicaciones con ayuda de IA. Describes lo que necesitas, revisas el código y pruebas el resultado en el navegador.</p>
+          <div class="home-actions" data-reveal>
+            <a class="button button-primary" href="https://devcenterx-agent.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir DevCenterX Agent</a>
+          </div>
+          <p class="home-agent-note" data-reveal>También forma parte del ecosistema: <a href="https://devcenter-ai-code.netlify.app" target="_blank" rel="noopener noreferrer">DevCenter IA Code</a>, <a href="https://word-ia.netlify.app" target="_blank" rel="noopener noreferrer">Word IA</a> y <a href="https://powerpoint-ia.netlify.app" target="_blank" rel="noopener noreferrer">PowerPoint IA</a>.</p>
+        </div>
+        <ul class="home-agent-list" data-reveal>
+          <li><strong>Programar</strong><span>Editor en el navegador con HTML, CSS y JavaScript, vista previa y ejecución del código.</span></li>
+          <li><strong>Chat IA</strong><span>Conversación para resolver dudas técnicas y ordenar ideas antes de construir.</span></li>
+          <li><strong>Documentos</strong><span>Edición y descarga de documentos en Markdown.</span></li>
+          <li><strong>Mis apps</strong><span>Plantillas y proyectos guardados en tu cuenta para retomarlos o publicarlos.</span></li>
+          <li><strong>Cuenta gratuita</strong><span>Se usa desde el navegador; hay un plan gratuito con límites.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="home-eco" id="ecosistemas" aria-labelledby="eco-title">
+      <div class="shell home-eco-inner" data-reveal-group>
+        <div data-reveal>
+          <h2 id="eco-title">Todo lo que creamos, en un solo mapa.</h2>
+          <p>Una app de escritorio, seis proyectos y siete agentes de IA conectados. Entra al mapa completo y explora cada rama.</p>
+        </div>
+        <a class="button button-primary" href="/ecosistemas.html" data-reveal>Abrir el mapa</a>
       </div>
     </section>
 
     <section class="home-social" id="redes" aria-labelledby="social-title">
       <div class="shell">
-        <header class="home-section-head">
+        <header class="home-section-head" data-reveal>
           <h2 id="social-title">Sigue los avances.</h2>
-          <p class="home-section-intro">Un mismo nombre en todas partes: <strong>@DevCenterX</strong>.</p>
+          <p class="home-section-intro">Un mismo nombre en todas partes: <strong>@DevCenterX</strong>. Es también el canal de contacto.</p>
         </header>
-        <div class="home-social-list" aria-label="Redes sociales de DevCenterX">
-          <a href="https://github.com/DevCenterX" target="_blank" rel="noopener noreferrer" aria-label="Abrir GitHub de DevCenterX">
+        <div class="home-social-list" data-reveal-group aria-label="Redes sociales de DevCenterX">
+          <a href="https://github.com/DevCenterX" target="_blank" rel="noopener noreferrer" aria-label="Abrir GitHub de DevCenterX" data-reveal>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.08.67-3.73-1.3-3.73-1.3-.5-1.28-1.23-1.62-1.23-1.62-1-.69.08-.68.08-.68 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.91.1-.71.38-1.2.7-1.48-2.46-.28-5.04-1.23-5.04-5.47 0-1.21.43-2.2 1.14-2.97-.11-.28-.49-1.4.11-2.93 0 0 .93-.3 3.06 1.15a10.6 10.6 0 0 1 5.57 0c2.11-1.44 3.05-1.15 3.05-1.15.61 1.53.23 2.65.12 2.93.71.77 1.14 1.76 1.14 2.97 0 4.25-2.58 5.19-5.05 5.46.4.34.76 1.02.76 2.06v3.07c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
             <span>GitHub</span>
           </a>
-          <a href="https://www.instagram.com/devcenterx/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram de DevCenterX">
+          <a href="https://www.instagram.com/devcenterx/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram de DevCenterX" data-reveal>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
             <span>Instagram</span>
           </a>
-          <a href="https://www.tiktok.com/@DevCenterX" target="_blank" rel="noopener noreferrer" aria-label="Abrir TikTok de DevCenterX">
+          <a href="https://www.tiktok.com/@DevCenterX" target="_blank" rel="noopener noreferrer" aria-label="Abrir TikTok de DevCenterX" data-reveal>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.1a3.7 3.7 0 1 1-3.2-3.66"/><path d="M14 3c.3 3.1 2.1 5.1 5 5.5"/></svg>
             <span>TikTok</span>
           </a>
-          <a href="https://x.com/DevCenterX" target="_blank" rel="noopener noreferrer" aria-label="Abrir X de DevCenterX">
+          <a href="https://x.com/DevCenterX" target="_blank" rel="noopener noreferrer" aria-label="Abrir X de DevCenterX" data-reveal>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4.2L20 21h-4.2L4 3Z"/><path d="m20 3-6.8 7.1M4 21l6.8-7.1"/></svg>
             <span>X</span>
           </a>
-          <a href="https://www.youtube.com/@DevCenterX" target="_blank" rel="noopener noreferrer" aria-label="Abrir YouTube de DevCenterX">
+          <a href="https://www.youtube.com/@DevCenterX" target="_blank" rel="noopener noreferrer" aria-label="Abrir YouTube de DevCenterX" data-reveal>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/></svg>
             <span>YouTube</span>
           </a>
@@ -205,6 +294,12 @@
         <span>DevCenterX</span>
       </a>
       <p>Software, sistemas y experiencias digitales.</p>
+      <nav class="home-footer-nav" aria-label="Enlaces del pie">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#descargas">Descargas</a>
+        <a href="/ecosistemas.html">Ecosistemas</a>
+        <a href="#redes">Redes</a>
+      </nav>
       <p class="home-copy">© <span id="current-year">2026</span> DevCenterX</p>
     </div>
   </footer>
