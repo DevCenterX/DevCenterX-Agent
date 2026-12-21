@@ -1,3 +1,5 @@
+const DCX_PREVIEW_SHIM = '<script>(function(){try{window.localStorage.getItem("__dcx");}catch(e){var m={};var s={getItem:function(k){return k in m?m[k]:null;},setItem:function(k,v){m[k]=String(v);},removeItem:function(k){delete m[k];},clear:function(){m={};},key:function(i){return Object.keys(m)[i]||null;}};Object.defineProperty(s,"length",{get:function(){return Object.keys(m).length;}});try{Object.defineProperty(window,"localStorage",{value:s});Object.defineProperty(window,"sessionStorage",{value:s});}catch(_){}}})();<\/script>';
+function dcxPreviewDocument(code){const html=String(code||'');return /<head[^>]*>/i.test(html)?html.replace(/<head[^>]*>/i,'$&'+DCX_PREVIEW_SHIM):DCX_PREVIEW_SHIM+html;}
 //====================================================== Configuración ======================================================
 // ================= URLs DE LOS MODELOS DE IA =======================
 // URLs base para cada modelo de IA. Facilita la actualización si las URLs cambian en el futuro.
@@ -1196,7 +1198,7 @@ function setupEventListeners() {
             // Actualizar el iframe con el nuevo código
             const frame = document.getElementById('previewFrame');
             if (frame) {
-                frame.srcdoc = newCode;
+                frame.srcdoc = dcxPreviewDocument(newCode);
             }
             
             // NUEVO: Guardar en localStorage para persistencia
@@ -3978,7 +3980,7 @@ function showPreview(messageId) {
         elements.previewSubtitle.textContent = 'Página Generada (Editada)';
     }
     
-    iframe.srcdoc = codeToShow;
+    iframe.srcdoc = dcxPreviewDocument(codeToShow);
     window.currentCode = codeToShow;
 }
 

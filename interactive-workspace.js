@@ -1,3 +1,5 @@
+const DCX_PREVIEW_SHIM = '<script>(function(){try{window.localStorage.getItem("__dcx");}catch(e){var m={};var s={getItem:function(k){return k in m?m[k]:null;},setItem:function(k,v){m[k]=String(v);},removeItem:function(k){delete m[k];},clear:function(){m={};},key:function(i){return Object.keys(m)[i]||null;}};Object.defineProperty(s,"length",{get:function(){return Object.keys(m).length;}});try{Object.defineProperty(window,"localStorage",{value:s});Object.defineProperty(window,"sessionStorage",{value:s});}catch(_){}}})();<\/script>';
+function dcxPreviewDocument(code){const html=String(code||'');return /<head[^>]*>/i.test(html)?html.replace(/<head[^>]*>/i,'$&'+DCX_PREVIEW_SHIM):DCX_PREVIEW_SHIM+html;}
 /* Interactive in-page workspace preview for DevCenterX landing */
 (() => {
   const initWorkspace = () => {
@@ -59,7 +61,7 @@
 
     function runCodePreview() {
       if (!codeEditor || !codePreview) return;
-      codePreview.srcdoc = codeEditor.value;
+      codePreview.srcdoc = dcxPreviewDocument(codeEditor.value);
       if (codeStatus) codeStatus.textContent = 'Vista actualizada';
     }
 
@@ -235,7 +237,7 @@
       if (!app || !appDetails || !appList) return false;
       if (appDetailTitle) appDetailTitle.textContent = app.title;
       if (appDetailDescription) appDetailDescription.textContent = app.description;
-      if (appDetailFrame) appDetailFrame.srcdoc = app.html;
+      if (appDetailFrame) appDetailFrame.srcdoc = dcxPreviewDocument(app.html);
       const useButton = workspace.querySelector('[data-app-use]');
       if (useButton) useButton.dataset.appUse = name;
       appList.hidden = true;

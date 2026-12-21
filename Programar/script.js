@@ -366,7 +366,7 @@ const debouncedPreview = debounce(() => {
     const faviconHref = dcxAppSvgIcon
         ? 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(dcxAppSvgIcon)))
         : '';
-    const doc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><link rel="shortcut icon" href="${faviconHref}" type="image/x-icon"><style>${css}</style></head><body>${html}<script>
+    const doc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><script>(function(){try{window.localStorage.getItem("__dcx");}catch(e){var m={};var s={getItem:function(k){return k in m?m[k]:null;},setItem:function(k,v){m[k]=String(v);},removeItem:function(k){delete m[k];},clear:function(){m={};}};try{Object.defineProperty(window,"localStorage",{value:s});Object.defineProperty(window,"sessionStorage",{value:s});}catch(_){}}})();<\/script><link rel="shortcut icon" href="${faviconHref}" type="image/x-icon"><style>${css}</style></head><body>${html}<script>
 (function(){const o={log:console.log,error:console.error,warn:console.warn,info:console.info};
 ['log','error','warn','info'].forEach(t=>{console[t]=function(...a){o[t](...a);window.parent.postMessage({type:'console',level:t,msg:a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' ')},'*');}});
 window.onerror=(m,s,l,c,e)=>window.parent.postMessage({type:'console',level:'error',msg:m},'*');

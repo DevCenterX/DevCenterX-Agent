@@ -534,9 +534,6 @@
 }
 
 /* ---------- Fluidez y acabado premium ---------- */
-@view-transition {
-  navigation: auto;
-}
 
 @media (max-width: 820px) {
   html {
