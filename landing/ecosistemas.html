@@ -95,69 +95,78 @@
   <main id="contenido">
     <section class="eco-section section-pad" id="ecosistemas" aria-labelledby="eco-title">
       <div class="shell">
-        <header class="eco-heading">
+        <header class="eco-heading" data-reveal>
           <h2 id="eco-title">Ecosistemas</h2>
-          <p class="eco-intro">Todo lo que hacemos, en un solo mapa.</p>
+          <p class="eco-intro">Todo lo que hacemos, en un solo mapa. Una app de escritorio, seis proyectos propios, cinco redes y siete agentes de IA.</p>
+          <span class="draw-rule" data-draw aria-hidden="true"></span>
         </header>
 
         <div class="eco-map">
-          <div class="eco-hub">
+          <div class="eco-hub" data-reveal>
             <div class="eco-hub-logo">
               <img src="/assets/logo.png" alt="Logo de DevCenterX" width="96" height="92">
             </div>
             <strong>DevCenterX</strong>
           </div>
 
-          <div class="eco-links" aria-hidden="true">
+          <div class="eco-links" aria-hidden="true" data-draw>
             <span class="eco-bus"></span>
             <span class="eco-drop"></span>
             <span class="eco-drop"></span>
             <span class="eco-drop"></span>
           </div>
 
-          <div class="eco-branches">
-            <section class="eco-branch eco-branch--apps" aria-labelledby="eco-branch-apps">
+          <div class="eco-branches" data-reveal-group>
+            <section class="eco-branch eco-branch--apps" aria-labelledby="eco-branch-apps" data-reveal>
               <header class="eco-branch-head">
-                <h3 id="eco-branch-apps"><span class="eco-branch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span> Apps</h3>
-                <span class="eco-branch-count">1 app</span>
+                <h3 id="eco-branch-apps"><span class="eco-branch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span> Apps y proyectos</h3>
+                <span class="eco-branch-count">6</span>
               </header>
+              <p class="eco-branch-note">Software propio para escritorio, Android y web. DevCenterX Tools tiene ficha completa; el resto está en desarrollo o documentado.</p>
               <ul class="eco-list">
                 <li>
                   <button class="eco-app-trigger" type="button" data-eco-open aria-haspopup="dialog" aria-controls="eco-detail">
                     <span class="eco-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7m-3.5-3.5h7"/></svg></span>
-                    <span class="eco-app-copy"><strong>DevCenterX Tools</strong><small>Ver ficha</small></span>
+                    <span class="eco-app-copy"><strong>DevCenterX Tools</strong><small>Ver ficha, presentación y descargas</small></span>
                   </button>
                 </li>
+                <li><span class="eco-node eco-node--static"><span>DevCenterX Files</span><em class="eco-node-tag">Escritorio · en desarrollo</em></span></li>
+                <li><span class="eco-node eco-node--static"><span>PhoneBox CX</span><em class="eco-node-tag">Android · en evolución</em></span></li>
+                <li><span class="eco-node eco-node--static"><span>ADB-PhonePanel</span><em class="eco-node-tag">Diagnóstico · documentado</em></span></li>
+                <li><span class="eco-node eco-node--static"><span>Ciudad Minecraft</span><em class="eco-node-tag">Mundo de juego</em></span></li>
+                <li><span class="eco-node eco-node--static"><span>Studio — Imagen y vídeo</span><em class="eco-node-tag">Producción continua</em></span></li>
               </ul>
             </section>
 
-            <section class="eco-branch eco-branch--redes" aria-labelledby="eco-branch-social">
+            <section class="eco-branch eco-branch--redes" aria-labelledby="eco-branch-social" data-reveal>
               <header class="eco-branch-head">
                 <h3 id="eco-branch-social"><span class="eco-branch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.7 6.8-3.9M8.4 13.3l6.8 3.9"/></svg></span> Redes</h3>
                 <span class="eco-branch-count">5</span>
               </header>
+              <p class="eco-branch-note">Un mismo nombre en todas partes: <strong>@DevCenterX</strong>. Avances, lanzamientos y contacto.</p>
               <ul class="eco-list">
-                <li><a class="eco-node" href="https://github.com/DevCenterX" target="_blank" rel="noopener noreferrer"><span>GitHub</span></a></li>
-                <li><a class="eco-node" href="https://www.instagram.com/devcenterx/" target="_blank" rel="noopener noreferrer"><span>Instagram</span></a></li>
-                <li><a class="eco-node" href="https://www.tiktok.com/@DevCenterX" target="_blank" rel="noopener noreferrer"><span>TikTok</span></a></li>
-                <li><a class="eco-node" href="https://x.com/DevCenterX" target="_blank" rel="noopener noreferrer"><span>X</span></a></li>
-                <li><a class="eco-node" href="https://www.youtube.com/@DevCenterX" target="_blank" rel="noopener noreferrer"><span>YouTube</span></a></li>
+                <li><a class="eco-node" href="https://github.com/DevCenterX" target="_blank" rel="noopener noreferrer"><span>GitHub</span><em class="eco-node-tag">Código y repositorios</em></a></li>
+                <li><a class="eco-node" href="https://www.instagram.com/devcenterx/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><em class="eco-node-tag">Avances visuales</em></a></li>
+                <li><a class="eco-node" href="https://www.tiktok.com/@DevCenterX" target="_blank" rel="noopener noreferrer"><span>TikTok</span><em class="eco-node-tag">Vídeos cortos</em></a></li>
+                <li><a class="eco-node" href="https://x.com/DevCenterX" target="_blank" rel="noopener noreferrer"><span>X</span><em class="eco-node-tag">Notas y novedades</em></a></li>
+                <li><a class="eco-node" href="https://www.youtube.com/@DevCenterX" target="_blank" rel="noopener noreferrer"><span>YouTube</span><em class="eco-node-tag">Tutoriales y demos</em></a></li>
               </ul>
             </section>
 
-            <section class="eco-branch eco-branch--ai" aria-labelledby="eco-branch-ai">
+            <section class="eco-branch eco-branch--ai" aria-labelledby="eco-branch-ai" data-reveal>
               <header class="eco-branch-head">
                 <h3 id="eco-branch-ai"><span class="eco-branch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.4"/></svg></span> Agentes IA</h3>
                 <span class="eco-branch-count">7</span>
               </header>
+              <p class="eco-branch-note">Herramientas de IA publicadas. Las que no tienen enlace todavía están en desarrollo.</p>
               <ul class="eco-list">
-                <li><a class="eco-node" href="https://devcenterx-agent.vercel.app/" target="_blank" rel="noopener noreferrer"><span>DevCenterX Agent</span></a></li>
-                <li><a class="eco-node" href="https://devcenter-ai-code.netlify.app" target="_blank" rel="noopener noreferrer"><span>DevCenter IA Code</span></a></li>
-                <li><a class="eco-node" href="https://devcenter-ia.netlify.app" target="_blank" rel="noopener noreferrer"><span>DevCenter-IA-OLD</span></a></li>
-                <li><a class="eco-node" href="https://word-ia.netlify.app" target="_blank" rel="noopener noreferrer"><span>Word IA</span></a></li>
-                <li><a class="eco-node" href="https://powerpoint-ia.netlify.app" target="_blank" rel="noopener noreferrer"><span>PowerPoint IA</span></a></li>
-                <li><span class="eco-node eco-node--static"><span>Agent-MEM</span></span></li>
-                <li><span class="eco-node eco-node--static"><span>Agentix</span></span></li>
+                <li><a class="eco-node" href="https://devcenterx-agent.vercel.app/" target="_blank" rel="noopener noreferrer"><span>DevCenterX Agent</span><em class="eco-node-tag">Agente de código</em></a></li>
+                <li><a class="eco-node" href="https://devcenter-ai-code.netlify.app" target="_blank" rel="noopener noreferrer"><span>DevCenter IA Code</span><em class="eco-node-tag">Generador web</em></a></li>
+                <li><a class="eco-node" href="https://devcenter-ia.netlify.app" target="_blank" rel="noopener noreferrer"><span>DevCenter-IA-OLD</span><em class="eco-node-tag">Versión anterior</em></a></li>
+                <li><a class="eco-node" href="https://word-ia.netlify.app" target="_blank" rel="noopener noreferrer"><span>Word IA</span><em class="eco-node-tag">Documentos</em></a></li>
+                <li><a class="eco-node" href="https://powerpoint-ia.netlify.app" target="_blank" rel="noopener noreferrer"><span>PowerPoint IA</span><em class="eco-node-tag">Presentaciones</em></a></li>
+                <li><span class="eco-node eco-node--static"><span>Agent-MEM</span><em class="eco-node-tag">En desarrollo</em></span></li>
+                <li><span class="eco-node eco-node--static"><span>Agentix</span><em class="eco-node-tag">En desarrollo</em></span></li>
               </ul>
             </section>
           </div>
@@ -167,7 +176,7 @@
           <div class="eco-detail-shell">
             <header class="eco-detail-head">
               <div class="eco-detail-title">
-                <p class="eco-detail-kicker">App</p>
+                <p class="eco-detail-kicker">App de escritorio y Android</p>
                 <h2 id="eco-detail-title">DevCenterX Tools</h2>
               </div>
               <button class="eco-detail-close" type="button" data-eco-close aria-label="Cerrar ficha">
@@ -187,12 +196,12 @@
                     <div class="eco-scene is-active" data-scene data-scene-name="Presentación" data-duration="4500">
                       <div class="ep-cover">
                         <span class="ep-cover-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7m-3.5-3.5h7"/></svg></span>
-                        <p class="ep-cover-tag">Suite de escritorio y Android</p>
+                        <p class="ep-cover-tag">Suite local de escritorio y Android</p>
                         <h3>DevCenterX Tools</h3>
-                        <p class="ep-cover-line">26 herramientas. Un panel.</p>
+                        <p class="ep-cover-line">26 módulos en 9 categorías. Un panel.</p>
                         <dl class="ep-cover-spec">
-                          <div><dt>Versión</dt><dd>2.6.0</dd></div>
-                          <div><dt>Módulos</dt><dd>26</dd></div>
+                          <div><dt>Versión</dt><dd>2.6.0 · 1.0.14</dd></div>
+                          <div><dt>Módulos</dt><dd>26 en 9 categorías</dd></div>
                           <div><dt>Plataformas</dt><dd>Windows, GNU/Linux, Android</dd></div>
                         </dl>
                       </div>
@@ -207,11 +216,11 @@
                         <div class="ep-app-body">
                           <div class="ep-app-nav" aria-hidden="true">
                             <span class="is-on">Panel</span>
-                            <span>Sistema</span>
                             <span>Android</span>
-                            <span>Redes</span>
-                            <span>Multimedia</span>
+                            <span>Herramientas</span>
                             <span>Agentes</span>
+                            <span>Multimedia</span>
+                            <span>Sistema</span>
                           </div>
                           <div class="ep-app-main">
                             <div class="ep-app-head">
@@ -219,11 +228,11 @@
                               <span>26 módulos en 9 categorías</span>
                             </div>
                             <ul class="ep-modules">
-                              <li><span class="ep-mod-name">Monitor del sistema</span><span class="ep-mod-cat">Sistema</span><em class="ep-mod-state is-on">Activo</em></li>
-                              <li><span class="ep-mod-name">Control Android</span><span class="ep-mod-cat">Android</span><em class="ep-mod-state">Listo</em></li>
-                              <li><span class="ep-mod-name">Diagnóstico de red</span><span class="ep-mod-cat">Redes</span><em class="ep-mod-state">Listo</em></li>
-                              <li><span class="ep-mod-name">Conversor multimedia</span><span class="ep-mod-cat">Multimedia</span><em class="ep-mod-state">En curso</em></li>
-                              <li><span class="ep-mod-name">Puente de agentes</span><span class="ep-mod-cat">Agentes</span><em class="ep-mod-state">Listo</em></li>
+                              <li><span class="ep-mod-name">Herramientas ADB</span><span class="ep-mod-cat">Android</span><em class="ep-mod-state is-on">Activo</em></li>
+                              <li><span class="ep-mod-name">MCP Commander</span><span class="ep-mod-cat">Herramientas</span><em class="ep-mod-state">Listo</em></li>
+                              <li><span class="ep-mod-name">Agentix</span><span class="ep-mod-cat">Agentes</span><em class="ep-mod-state">Listo</em></li>
+                              <li><span class="ep-mod-name">Estudio de vídeo</span><span class="ep-mod-cat">Estudio multimedia</span><em class="ep-mod-state">En curso</em></li>
+                              <li><span class="ep-mod-name">Apagado programado</span><span class="ep-mod-cat">Sistema</span><em class="ep-mod-state">Listo</em></li>
                             </ul>
                           </div>
                         </div>
@@ -235,12 +244,15 @@
                         <p class="ep-kicker">Todo en local</p>
                         <h3>Un panel para cada tarea.</h3>
                         <ul class="ep-area-list">
-                          <li>Sistema</li>
                           <li>Android</li>
-                          <li>Redes</li>
-                          <li>Multimedia</li>
+                          <li>Herramientas</li>
                           <li>Agentes</li>
+                          <li>Estudio multimedia</li>
                           <li>Automatización</li>
+                          <li>Finanzas</li>
+                          <li>Sistema</li>
+                          <li>Red</li>
+                          <li>Comunidad</li>
                         </ul>
                       </div>
                     </div>
@@ -250,9 +262,9 @@
                         <p class="ep-kicker">Disponible ahora</p>
                         <h3>Descarga y úsalo.</h3>
                         <ul class="ep-platforms">
-                          <li><strong>Windows</strong><span>2.6.0 ZIP</span></li>
-                          <li><strong>GNU/Linux</strong><span>2.6.0 DEB</span></li>
-                          <li><strong>Android</strong><span>1.0.14 APK</span></li>
+                          <li><strong>Windows</strong><span>2.6.0 · ZIP x64</span></li>
+                          <li><strong>GNU/Linux</strong><span>2.6.0 · DEB amd64</span></li>
+                          <li><strong>Android</strong><span>1.0.14 · APK</span></li>
                         </ul>
                       </div>
                     </div>
@@ -282,18 +294,64 @@
               </div>
 
               <aside class="eco-detail-side">
-                <p class="eco-detail-desc">26 herramientas en un solo panel. Windows, GNU/Linux y Android.</p>
+                <p class="eco-detail-desc">26 módulos en 9 categorías para Windows, GNU/Linux y Android. El panel se ejecuta en tu propio equipo: la web solo presenta el producto y sus descargas.</p>
 
-                <div class="eco-detail-meta" aria-label="Enlaces de DevCenterX Tools">
+                <div class="eco-detail-meta" aria-label="Datos de DevCenterX Tools">
                   <div class="eco-meta-row eco-meta-link">
-                    <span class="eco-meta-label">Link</span>
+                    <span class="eco-meta-label">Sitio oficial</span>
                     <a href="https://devcenterx-tools.vercel.app/" target="_blank" rel="noopener noreferrer">devcenterx-tools.vercel.app</a>
                   </div>
+                  <div class="eco-meta-row">
+                    <span class="eco-meta-label">Versiones</span>
+                    <span class="eco-meta-muted">2.6.0 escritorio · 1.0.14 Android</span>
+                  </div>
                   <div class="eco-meta-row eco-meta-repo">
-                    <span class="eco-meta-label">Repo</span>
+                    <span class="eco-meta-label">Repositorio</span>
                     <span class="eco-meta-muted">Sin repo público</span>
                   </div>
                 </div>
+
+                <section class="eco-side-block" aria-labelledby="eco-modules-title">
+                  <h3 id="eco-modules-title">Módulos por categoría</h3>
+                  <ul class="eco-cat-list">
+                    <li><span>Android</span><em>3</em></li>
+                    <li><span>Herramientas</span><em>6</em></li>
+                    <li><span>Agentes</span><em>2</em></li>
+                    <li><span>Estudio multimedia</span><em>4</em></li>
+                    <li><span>Automatización</span><em>2</em></li>
+                    <li><span>Finanzas</span><em>1</em></li>
+                    <li><span>Sistema</span><em>3</em></li>
+                    <li><span>Red</span><em>2</em></li>
+                    <li><span>Comunidad</span><em>3</em></li>
+                  </ul>
+                </section>
+
+                <section class="eco-side-block" aria-labelledby="eco-downloads-title">
+                  <h3 id="eco-downloads-title">Descargas</h3>
+                  <ul class="eco-dl-list">
+                    <li>
+                      <span class="eco-dl-copy"><strong>Windows 2.6.0</strong><small>ZIP portátil x64 · 333.7 MB · Python 3.11+</small></span>
+                      <a href="https://arfh8xkcg0sasf1n.public.blob.vercel-storage.com/downloads/releases/DevCenterX-Tools-Windows-2.6.0.zip?download=1">Descargar ZIP</a>
+                    </li>
+                    <li>
+                      <span class="eco-dl-copy"><strong>GNU/Linux 2.6.0</strong><small>Debian amd64 · 378 MB · Python 3 y Node.js 24</small></span>
+                      <a href="https://arfh8xkcg0sasf1n.public.blob.vercel-storage.com/downloads/releases/devcenterx-tools_2.6.0_amd64.deb?download=1">Descargar DEB</a>
+                    </li>
+                    <li>
+                      <span class="eco-dl-copy"><strong>Android 1.0.14</strong><small>APK manual · 249.9 MB · Android 8.0+</small></span>
+                      <a href="https://arfh8xkcg0sasf1n.public.blob.vercel-storage.com/downloads/releases/DevCenterX-Tools-Android-1.0.14.apk?download=1">Descargar APK</a>
+                    </li>
+                  </ul>
+                </section>
+
+                <section class="eco-side-block" aria-labelledby="eco-install-title">
+                  <h3 id="eco-install-title">Instalación</h3>
+                  <ol class="eco-steps">
+                    <li><span>01</span><p>Descarga el paquete de tu plataforma.</p></li>
+                    <li><span>02</span><p>Extrae el ZIP o instala el paquete. La primera ejecución prepara los componentes que falten.</p></li>
+                    <li><span>03</span><p>Abre DevCenterX Tools y entra a los módulos desde el panel local.</p></li>
+                  </ol>
+                </section>
 
                 <nav class="eco-scenes" aria-label="Escenas de la presentación">
                   <button type="button" class="is-active" data-scene-goto="0" aria-current="true"><span>1</span>Presentación</button>
@@ -303,7 +361,7 @@
                 </nav>
 
                 <div class="eco-detail-actions">
-                  <a class="button button-primary" href="https://devcenterx-tools.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir app</a>
+                  <a class="button button-primary" href="https://devcenterx-tools.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir sitio</a>
                   <button class="button button-secondary" type="button" data-eco-close>Cerrar</button>
                 </div>
               </aside>
