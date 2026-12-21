@@ -95,6 +95,12 @@ def main():
     tareas_live = tareas_html.read_text(encoding="utf-8")
     if 'family=Instrument+Sans' not in tareas_live:
         tareas_live = tareas_live.replace("</head>", font_links + "</head>", 1)
+    for old_text, new_text in [
+        ('<p class="tasks-eyebrow">Área privada · DevCenterX</p>', '<p class="tasks-eyebrow">Área privada</p>'),
+        ('Entrar al panel <span aria-hidden="true">→</span>', 'Entrar al panel'),
+        ('Enviar tarea <span aria-hidden="true">→</span>', 'Enviar tarea'),
+    ]:
+        tareas_live = tareas_live.replace(old_text, new_text)
     tareas_html.write_text(
         tareas_live.replace(theme_meta_old, theme_meta_new),
         encoding="utf-8")
@@ -126,6 +132,7 @@ def main():
         base_css = base_css[:idx].rstrip()
     eco_css = (PATCH / "ecosistemas-styles.css").read_text(encoding="utf-8")
     detail_css = (PATCH / "ecosistemas-detail.css").read_text(encoding="utf-8")
+    scale_css = (PATCH / "ecosistemas-detail-scale.css").read_text(encoding="utf-8")
     home_css = (PATCH / "home-v2.css").read_text(encoding="utf-8")
     header_css = (PATCH / "home-header-fix.css").read_text(encoding="utf-8")
     css.write_text(
@@ -135,6 +142,7 @@ def main():
         "   ============================================================ */\n" +
         eco_css +
         "\n\n" + detail_css +
+        "\n\n" + scale_css +
         "\n\n/* Ecosistemas CTA */\n.eco-cta { display: flex; justify-content: center; margin-top: 28px; }\n" +
         "\n" + home_css +
         "\n" + header_css +
@@ -148,7 +156,8 @@ def main():
     tidx = tareas_base.find(theme_marker)
     if tidx != -1:
         tareas_base = tareas_base[:tidx].rstrip()
-    tareas_css.write_text(tareas_base + "\n\n" + theme_css, encoding="utf-8")
+    tareas_tune = (PATCH / "tareas-antislop.css").read_text(encoding="utf-8")
+    tareas_css.write_text(tareas_base + "\n\n" + theme_css + "\n\n" + tareas_tune, encoding="utf-8")
     print("landing rebuilt")
 
 

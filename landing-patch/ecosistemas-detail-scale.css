@@ -1,0 +1,37 @@
+/* ============================================================
+   Ficha: escala de escenas para llenar el escenario y ajuste móvil
+   ============================================================ */
+.ep-app { width: min(92cqw, 1400px); }
+.ep-app-bar { font-size: clamp(12px, 1.3cqw, 17px); }
+.ep-app-body { min-height: clamp(200px, 27cqw, 420px); }
+.ep-app-nav span { padding: clamp(6px, .85cqw, 12px) clamp(7px, 1cqw, 14px); font-size: clamp(11px, 1.2cqw, 16px); }
+.ep-app-main { gap: clamp(8px, 1.2cqw, 20px); padding: clamp(12px, 1.8cqw, 28px); }
+.ep-app-head strong { font-size: clamp(14px, 1.65cqw, 22px); }
+.ep-app-head span { font-size: clamp(11px, 1.2cqw, 15px); }
+.ep-modules li {
+  padding: clamp(7px, 1cqw, 16px) 0;
+  font-size: clamp(12px, 1.42cqw, 18px);
+  gap: clamp(8px, 1.2cqw, 18px);
+}
+.ep-mod-cat { font-size: clamp(11px, 1.15cqw, 14px); }
+.ep-mod-state { font-size: clamp(11px, 1.15cqw, 14px); }
+
+.ep-area-list li {
+  padding: clamp(14px, 2.2cqw, 32px) clamp(12px, 1.7cqw, 28px);
+  font-size: clamp(13px, 1.8cqw, 24px);
+}
+.ep-platforms li { padding: clamp(14px, 2.2cqw, 32px) clamp(12px, 1.6cqw, 24px); }
+.ep-platforms strong { font-size: clamp(15px, 2.3cqw, 30px); }
+.ep-platforms span { font-size: clamp(11px, 1.3cqw, 16px); }
+
+@media (max-width: 640px) {
+  .ep-app { width: 100%; }
+  .ep-area-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ep-area-list li { padding: 10px 10px; font-size: 12px; }
+  .ep-platforms li { padding: 10px 9px; }
+  .ep-platforms strong { font-size: 13px; }
+  .ep-platforms span { font-size: 10px; }
+}
+@media (max-width: 380px) {
+  .ep-platforms { grid-template-columns: minmax(0, 1fr); }
+}
