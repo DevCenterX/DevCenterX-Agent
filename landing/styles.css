@@ -3342,6 +3342,7 @@ a.eco-node:hover .eco-node-tag, a.eco-node:focus-visible .eco-node-tag { color: 
   --blue-wash: rgba(201, 149, 120, .12);
   --button-text: #0a0f16;
   --green: #6aa391;
+  --danger: #e09a94;
   --amber: #c7a47c;
   --brand-cyan: #c99578;
   --brand-blue: #c99578;
@@ -3364,6 +3365,7 @@ html[data-theme="light"] {
   --blue-wash: rgba(138, 90, 62, .10);
   --button-text: #ffffff;
   --green: #246050;
+  --danger: #a5473f;
   --amber: #8a6a3a;
   --brand-cyan: #8a5a3e;
   --brand-blue: #8a5a3e;
@@ -3387,6 +3389,7 @@ html[data-theme="light"] {
     --blue-wash: rgba(138, 90, 62, .10);
     --button-text: #ffffff;
     --green: #246050;
+    --danger: #a5473f;
     --amber: #8a6a3a;
     --brand-cyan: #8a5a3e;
     --brand-blue: #8a5a3e;
@@ -3407,7 +3410,7 @@ html[data-theme="light"] {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: color-mix(in srgb, var(--blue) 65%, transparent);
-  border: 3px solid transparent; background-clip: padding-box;
+  border: 3px solid transparent; border-radius: 99px; background-clip: padding-box;
 }
 body { background: var(--bg); color: var(--text); }
 #scroll-progress-fill { background: var(--blue); box-shadow: none; }
@@ -3469,11 +3472,11 @@ body { background: var(--bg); color: var(--text); }
 
 /* Panel de tareas (tareas.html) */
 .tasks-login { box-shadow: none; }
-.form-message { color: #d39a95; }
-.task-status.failed { color: #d39a95; }
-.task-priority.high { color: #d39a95; }
-.task-cancel:hover { color: #d39a95; }
-.task-result.is-error { border-left-color: #d39a95; }
+.form-message { color: var(--danger); }
+.task-status.failed { color: var(--danger); }
+.task-priority.high { color: var(--danger); }
+.task-cancel:hover { color: var(--danger); }
+.task-result.is-error { border-left-color: var(--danger); }
 .agent-presence.is-online .presence-dot { box-shadow: none; }
 .filter-chip:hover { color: var(--text); background: var(--surface-high); }
 .filter-chip.is-active {
@@ -3483,6 +3486,9 @@ body { background: var(--bg); color: var(--text); }
 .quiet-button:hover { border-color: var(--blue); color: var(--text); }
 .login-form input:focus, .task-form input:focus, .task-form textarea:focus, .task-form select:focus {
   border-color: var(--blue);
+}
+.login-form input:focus-visible, .task-form input:focus-visible, .task-form textarea:focus-visible, .task-form select:focus-visible {
+  outline: 2px solid var(--blue); outline-offset: 2px;
 }
 
 /* Capa heredada: sin degradados, sombras de color ni bucles infinitos */
