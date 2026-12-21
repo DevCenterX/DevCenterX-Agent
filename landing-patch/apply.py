@@ -71,12 +71,30 @@ def main():
 
     section = (PATCH / "ecosistemas-section.html").read_text(encoding="utf-8")
     home_body = (PATCH / "home-page.html").read_text(encoding="utf-8")
+    theme_css = (PATCH / "site-theme.css").read_text(encoding="utf-8")
+
+    # --- theme-color acorde a la paleta (oscuro y claro) ---
+    theme_meta_old = '<meta name="theme-color" content="#0b1119">'
+    theme_meta_new = (
+        '<meta name="theme-color" content="#0a0f16" media="(prefers-color-scheme: dark)">\n'
+        '  <meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">')
+
+    # --- Tareas: color de error acorde a la paleta ---
+    tareas_js = LANDING / "tareas.js"
+    tareas_js.write_text(
+        tareas_js.read_text(encoding="utf-8").replace("#d98282", "#d39a95"),
+        encoding="utf-8")
+    tareas_html = LANDING / "tareas.html"
+    tareas_html.write_text(
+        tareas_html.read_text(encoding="utf-8").replace(theme_meta_old, theme_meta_new),
+        encoding="utf-8")
 
     # --- Home: portada nueva (HTML propio, sin depender del HTML vivo) ---
     p = LANDING / "index.html"
     live = p.read_text(encoding="utf-8")
     head, rest = live.split("<body>", 1)
     _, tail = rest.split("</body>", 1)
+    head = head.replace(theme_meta_old, theme_meta_new)
     home_html = head + "<body>\n" + home_body + "</body>" + tail
     p.write_text(home_html, encoding="utf-8")
 
@@ -107,7 +125,14 @@ def main():
         "\n\n" + detail_css +
         "\n\n/* Ecosistemas CTA */\n.eco-cta { display: flex; justify-content: center; margin-top: 28px; }\n" +
         "\n" + home_css +
-        "\n" + header_css,
+        "\n" + header_css +
+        "\n\n" + theme_css,
+        encoding="utf-8")
+
+    # --- Tareas: misma paleta global al final de su hoja ---
+    tareas_css = LANDING / "tareas.css"
+    tareas_css.write_text(
+        tareas_css.read_text(encoding="utf-8").rstrip() + "\n\n" + theme_css,
         encoding="utf-8")
     print("landing rebuilt")
 
