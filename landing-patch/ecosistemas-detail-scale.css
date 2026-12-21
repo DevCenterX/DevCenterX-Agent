@@ -43,6 +43,17 @@
 }
 @media (max-width: 640px) {
   .ep-app { width: 100%; }
+  .ep-app-bar { font-size: 11px; padding: 7px 10px; }
+  .ep-app-body { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .ep-app-nav { display: none; }
+  .ep-app-main { padding: 9px 10px; gap: 5px; }
+  .ep-app-head { gap: 8px; }
+  .ep-app-head strong { font-size: 13px; }
+  .ep-app-head span { font-size: 10px; }
+  .ep-modules li { grid-template-columns: minmax(0, 1fr) auto; padding: 6px 0; font-size: 12px; gap: 8px; }
+  .ep-mod-cat { display: none; }
+  .ep-modules li:nth-child(n+5) { display: none; }
+  .ep-mod-state { font-size: 10px; }
   .ep-area-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ep-area-list li { padding: 10px 10px; font-size: 12px; }
   .ep-platforms li { padding: 10px 9px; }
