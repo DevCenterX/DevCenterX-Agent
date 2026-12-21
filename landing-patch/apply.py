@@ -90,10 +90,13 @@ def main():
     # --- Tareas: color de error acorde a la paleta ---
     tareas_js = LANDING / "tareas.js"
     tareas_src = tareas_js.read_text(encoding="utf-8").replace("#d98282", "#d39a95")
-    # Si el panel privado no responde con JSON, mostrar un mensaje claro y no el HTML del error.
-    tareas_src = tareas_src.replace(
-        'catch { data = { error: text || "Respuesta no válida." }; }',
-        'catch { data = { error: /^\\s*</.test(text || "") ? "No se pudo conectar con el panel privado. Inténtalo de nuevo." : (text || "Respuesta no válida.") }; }')
+    tareas_src = tareas_src.replace('"#d39a95"', '"var(--danger)"')
+    # Si el panel privado no responde con JSON (404 en texto plano o HTML),
+    # mostrar un mensaje claro y no el texto crudo del servidor.
+    tareas_src = re.sub(
+        r'catch \{ data = \{ error: .*? \}; \}',
+        'catch { data = { error: response.ok ? (text || "Respuesta no válida.") : "No se pudo conectar con el panel privado. Inténtalo de nuevo." }; }',
+        tareas_src, count=1)
     tareas_js.write_text(tareas_src, encoding="utf-8")
     tareas_html = LANDING / "tareas.html"
     tareas_live = tareas_html.read_text(encoding="utf-8")
