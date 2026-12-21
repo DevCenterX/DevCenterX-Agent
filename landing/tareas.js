@@ -32,7 +32,7 @@
     let data = null;
     if (response.status !== 204 && response.status !== 304) {
       const text = await response.text();
-      try { data = text ? JSON.parse(text) : null; } catch { data = { error: /^\s*</.test(text || "") ? "No se pudo conectar con el panel privado. Inténtalo de nuevo." : (text || "Respuesta no válida.") }; }
+      try { data = text ? JSON.parse(text) : null; } catch { data = { error: response.ok ? (text || "Respuesta no válida.") : "No se pudo conectar con el panel privado. Inténtalo de nuevo." }; }
     }
     if (!response.ok && response.status !== 304) {
       const error = new Error(data?.error || "No se pudo completar la solicitud.");
@@ -114,7 +114,7 @@
       taskMessage.textContent = "Tarea guardada. El agente la recogerá cuando esté conectado.";
       await refreshTasks();
     } catch (error) {
-      taskMessage.style.color = "#d39a95";
+      taskMessage.style.color = "var(--danger)";
       taskMessage.textContent = error.message;
       if (error.status === 401) showLogin("Tu sesión ha caducado. Vuelve a entrar.");
     } finally {
@@ -142,7 +142,7 @@
       await request("/api/tasks", { method: "PATCH", body: JSON.stringify({ action: "cancel", taskId }) });
       await refreshTasks(true);
     } catch (error) {
-      taskMessage.style.color = "#d39a95";
+      taskMessage.style.color = "var(--danger)";
       taskMessage.textContent = error.message;
       button.disabled = false;
     }
