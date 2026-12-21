@@ -16,6 +16,7 @@
 .task-status::before { border-radius: 0; }
 .tasks-nav .nav-divider { opacity: .5; }
 .task-form input, .task-form textarea, .task-form select, .login-form input { border-radius: 6px; }
+.tasks-nav a, .login-back { padding-block: 5px; }
 
 /* Acceso: qué hace el panel, en tres pasos reales */
 .tasks-how {
