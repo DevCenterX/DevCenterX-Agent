@@ -65,8 +65,8 @@
       const result = await request("/api/auth");
       if (result.data?.authenticated) showBoard();
       else showLogin();
-    } catch (error) {
-      showLogin(error.message);
+    } catch {
+      showLogin();
     }
   }
 
