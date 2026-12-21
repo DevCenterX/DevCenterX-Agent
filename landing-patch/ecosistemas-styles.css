@@ -55,152 +55,139 @@ html[data-theme="light"] .eco-section {
   }
 }
 
-/* Cabecera */
-.eco-heading { position: relative; z-index: 1; margin: 0 auto clamp(40px, 5vw, 64px); text-align: center; }
+/* Cabecera: título alineado a la izquierda, sin adornos */
+.eco-heading {
+  position: relative; z-index: 1;
+  margin: 0 0 clamp(36px, 4vw, 56px);
+  display: grid; gap: 10px;
+}
 .eco-heading h2 {
-  display: inline-flex; flex-direction: column; align-items: center; gap: 18px; margin: 0;
-  font: 700 clamp(34px, 5vw, 56px)/1.02 var(--font-display);
-  letter-spacing: -.035em; color: var(--text);
+  margin: 0;
+  font: 600 clamp(36px, 4.6vw, 60px)/1.02 var(--font-display);
+  letter-spacing: -.04em; color: var(--text);
 }
-.eco-title-bars { display: inline-flex; align-items: center; gap: 8px; }
-.eco-title-bars i {
-  display: block; width: 48px; height: 2px; border: 0; border-radius: 99px;
-  background: var(--c-coral);
-}
-.eco-title-bars i:nth-child(2), .eco-title-bars i:nth-child(3) { display: none; }
-.eco-intro { margin: 16px auto 0; color: var(--text-soft); font-size: 16px; }
+.eco-intro { margin: 0; color: var(--text-soft); font-size: clamp(15px, 1.3vw, 17px); }
 
-/* Mapa */
-.eco-map { --eco-gap: clamp(20px, 2.4vw, 32px); position: relative; z-index: 1; }
+/* Mapa: ramas abiertas con reglas finas, sin tarjetas */
+.eco-map { --eco-gap: clamp(20px, 2.4vw, 40px); position: relative; z-index: 1; }
 
-.eco-hub { display: flex; flex-direction: column; align-items: center; gap: 16px; width: fit-content; margin: 0 auto; }
+.eco-hub { display: flex; flex-direction: column; align-items: center; gap: 14px; width: fit-content; margin: 0 auto; }
 .eco-hub-logo {
-  position: relative; display: grid; place-items: center; width: 132px; height: 132px;
-  border-radius: 50%; border: 1px solid var(--line-eco-strong);
-  background: var(--paper);
+  position: relative; display: grid; place-items: center; width: 104px; height: 104px;
+  border: 1px solid var(--line-eco-strong); border-radius: 0; background: transparent;
 }
-.eco-hub-logo img { position: relative; z-index: 2; width: 76px; height: 72px; object-fit: contain; }
+.eco-hub-logo::before, .eco-hub-logo::after {
+  content: ""; position: absolute; width: 16px; height: 16px; pointer-events: none;
+}
+.eco-hub-logo::before { left: -1px; top: -1px; border-left: 2px solid var(--c-coral); border-top: 2px solid var(--c-coral); }
+.eco-hub-logo::after { right: -1px; bottom: -1px; border-right: 2px solid var(--c-coral); border-bottom: 2px solid var(--c-coral); }
+.eco-hub-logo img { position: relative; z-index: 2; width: 64px; height: 60px; object-fit: contain; }
 .eco-hub > strong {
-  color: var(--text-soft);
-  font: 600 12px/1 "IBM Plex Mono", monospace; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--text);
+  font: 600 15px/1 var(--font-display); letter-spacing: -.01em;
 }
 
 /* Conexiones */
 .eco-links {
   position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: var(--eco-gap); width: 100%; height: 88px; padding-bottom: 16px; box-sizing: border-box;
+  column-gap: var(--eco-gap); width: 100%; height: 76px; padding-bottom: 14px; box-sizing: border-box;
 }
 .eco-links::before {
-  content: ""; position: absolute; top: 0; left: 50%; width: 1px; height: 28px;
+  content: ""; position: absolute; top: 0; left: 50%; width: 1px; height: 24px;
   transform: translateX(-50%); background: var(--line-eco-strong);
 }
 .eco-bus {
-  position: absolute; top: 28px; left: calc((100% - 2 * var(--eco-gap)) / 6);
+  position: absolute; top: 24px; left: calc((100% - 2 * var(--eco-gap)) / 6);
   right: calc((100% - 2 * var(--eco-gap)) / 6); height: 1px;
   background: var(--line-eco-strong);
 }
 .eco-drop {
-  position: relative; justify-self: center; width: 1px; height: calc(100% - 28px);
-  margin-top: 28px; background: var(--line-eco-strong);
+  position: relative; justify-self: center; width: 1px; height: calc(100% - 24px);
+  margin-top: 24px; background: var(--line-eco-strong);
 }
 .eco-drop::after {
-  content: ""; position: absolute; top: calc(100% - 4px); left: 50%;
-  width: 7px; height: 7px; transform: translateX(-50%); border-radius: 50%;
+  content: ""; position: absolute; top: calc(100% - 3px); left: 50%;
+  width: 6px; height: 6px; transform: translateX(-50%); border-radius: 0;
   background: var(--c-coral);
 }
 
 /* Ramas */
 .eco-branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: var(--eco-gap); }
-.eco-branch {
-  --accent: var(--c-coral);
-  --accent-text: var(--on-accent);
-  position: relative; min-width: 0; padding: clamp(20px, 2.2vw, 28px);
-  border: 1px solid var(--line-eco-strong); border-radius: 16px; background: var(--paper);
-  transition: border-color 180ms ease;
+.eco-branch { position: relative; min-width: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.eco-branch + .eco-branch { padding-left: var(--eco-gap); border-left: 1px solid var(--line-eco); }
+.eco-branch-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 0 0 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line-eco-strong);
 }
-.eco-branch:hover { border-color: color-mix(in srgb, var(--c-coral) 55%, var(--line-eco-strong)); }
-.eco-branch--apps, .eco-branch--redes, .eco-branch--ai { --accent: var(--c-coral); --accent-text: var(--on-accent); }
-.eco-branch-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
 .eco-branch-head h3 {
-  display: inline-flex; align-items: center; gap: 12px; margin: 0;
-  font: 600 19px/1.15 var(--font-display); letter-spacing: -.015em; color: var(--text);
+  display: inline-flex; align-items: center; gap: 10px; margin: 0;
+  font: 600 19px/1.15 var(--font-display); letter-spacing: -.02em; color: var(--text);
 }
-.eco-branch-icon {
-  display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 auto;
-  border-radius: 10px; background: color-mix(in srgb, var(--c-coral) 14%, transparent);
-  color: var(--c-coral);
-}
-.eco-branch-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.eco-branch-count {
-  color: var(--text-soft);
-  font: 500 12px/1 "IBM Plex Mono", monospace; letter-spacing: .04em;
-}
+.eco-branch-icon { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 auto; color: var(--c-coral); }
+.eco-branch-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.eco-branch-count { color: var(--text-soft); font: 500 12px/1 "IBM Plex Mono", monospace; }
 
 .eco-list { display: grid; margin: 0; padding: 0; list-style: none; }
 .eco-list li + li { border-top: 1px solid var(--line-eco); }
 .eco-node {
-  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 2px;
-  border: 0; border-radius: 8px; background: transparent;
-  color: var(--text); font-size: 14px; font-weight: 500; line-height: 1.35; text-decoration: none;
-  transition: color 160ms ease, padding 160ms ease;
+  display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 11px 0;
+  border: 0; border-radius: 0; background: transparent;
+  color: var(--text); font-size: 14.5px; font-weight: 500; line-height: 1.35; text-decoration: none;
+  transition: color 160ms ease;
 }
 .eco-node > span:first-child { min-width: 0; overflow-wrap: anywhere; }
-a.eco-node:hover, a.eco-node:focus-visible { color: var(--c-coral); padding-left: 6px; }
-.eco-arrow {
-  flex: 0 0 auto; margin-left: auto; color: var(--text-soft); font-size: 13px;
-  transition: color 160ms ease, transform 160ms ease;
+a.eco-node:hover, a.eco-node:focus-visible {
+  color: var(--c-coral); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
 }
-a.eco-node:hover .eco-arrow, a.eco-node:focus-visible .eco-arrow { color: var(--c-coral); transform: translate(2px, -2px); }
 .eco-node--static { color: var(--text-soft); cursor: default; }
 
-/* Botón grande de la app */
+/* Entrada a la ficha: el acento cobre del mapa */
+.eco-list li:has(> .eco-app-trigger) { border-top: 0; }
 .eco-app-trigger {
   display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px;
-  border: 0; border-radius: 12px; background: var(--c-coral);
+  border: 0; border-radius: 6px; background: var(--c-coral);
   color: var(--on-accent); cursor: pointer; text-align: left; font-family: inherit;
-  transition: filter 180ms ease;
+  transition: background-color 160ms ease;
 }
-.eco-app-trigger:hover, .eco-app-trigger:focus-visible { filter: brightness(1.06); }
+.eco-app-trigger:hover, .eco-app-trigger:focus-visible { background: color-mix(in srgb, var(--c-coral) 86%, var(--ink)); }
 .eco-app-icon {
-  display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 auto;
-  border-radius: 10px; background: color-mix(in srgb, var(--on-accent) 12%, transparent);
+  display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--on-accent) 35%, transparent); border-radius: 4px;
   color: inherit;
 }
-.eco-app-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.eco-app-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 .eco-app-copy { display: grid; gap: 3px; min-width: 0; }
 .eco-app-copy strong { font: 600 17px/1.2 var(--font-display); letter-spacing: -.01em; }
-.eco-app-copy small {
-  font: 500 10px/1 "IBM Plex Mono", monospace; letter-spacing: .12em;
-  text-transform: uppercase; opacity: .78;
-}
-.eco-app-trigger .eco-arrow { margin-left: auto; color: inherit; font-size: 18px; }
-.eco-app-trigger:hover .eco-arrow { color: inherit; transform: translate(2px, -2px); }
+.eco-app-copy small { font: 500 12px/1 var(--font-body); opacity: .82; }
 
 /* Responsive */
 @media (max-width: 900px) {
   .eco-links { display: none; }
   .eco-branches { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .eco-branch { margin-top: 44px; }
+  .eco-branch { margin-top: 36px; }
+  .eco-branch + .eco-branch { padding-left: 0; border-left: 0; }
   .eco-branch::before {
     content: ""; position: absolute; left: 50%; bottom: 100%;
-    width: 1px; height: 44px; transform: translateX(-50%);
+    width: 1px; height: 36px; transform: translateX(-50%);
     background: var(--line-eco-strong); pointer-events: none;
   }
   .eco-branch::after {
-    content: ""; position: absolute; left: 50%; top: -32px;
-    width: 7px; height: 7px; transform: translateX(-50%); border-radius: 50%;
+    content: ""; position: absolute; left: 50%; top: -30px;
+    width: 6px; height: 6px; transform: translateX(-50%); border-radius: 0;
     background: var(--c-coral); pointer-events: none;
   }
+  .eco-hub { margin-bottom: 30px; }
 }
 @media (max-width: 760px) {
-  .eco-hub-logo { width: 112px; height: 112px; }
-  .eco-hub-logo img { width: 64px; height: 60px; }
+  .eco-hub-logo { width: 92px; height: 92px; }
+  .eco-hub-logo img { width: 56px; height: 52px; }
   .eco-branch-head h3 { font-size: 18px; }
 }
 @media (max-width: 420px) {
   .eco-heading h2 { font-size: 34px; }
   .eco-intro { font-size: 15px; }
+  .eco-app-trigger { padding: 13px 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .eco-branch, .eco-node, .eco-arrow, .eco-app-trigger { transition: none !important; }
+  .eco-node, .eco-app-trigger { transition: none !important; }
 }
