@@ -136,6 +136,21 @@
     else goToScene(Math.min(scenes.length - 1, i + 1));
   }
 
+  // En móvil, si el reproductor quedó fuera de pantalla, tráelo al cambiar de escena.
+  function revealPlayer() {
+    const body = dialog.querySelector(".eco-detail-body");
+    const main = dialog.querySelector(".eco-detail-main");
+    if (!body || !main) return;
+    const bodyTop = body.getBoundingClientRect().top;
+    const mainTop = main.getBoundingClientRect().top;
+    if (mainTop < bodyTop - 2) {
+      body.scrollTo({
+        top: Math.max(0, body.scrollTop + (mainTop - bodyTop) - 12),
+        behavior: reduceMotion.matches ? "auto" : "smooth",
+      });
+    }
+  }
+
   toggle?.addEventListener("click", () => {
     if (playing) stop();
     else play();
@@ -148,11 +163,14 @@
     play();
   });
 
-  prev?.addEventListener("click", () => step(-1));
-  next?.addEventListener("click", () => step(1));
+  prev?.addEventListener("click", () => { step(-1); revealPlayer(); });
+  next?.addEventListener("click", () => { step(1); revealPlayer(); });
 
   jumps.forEach((button) => {
-    button.addEventListener("click", () => goToScene(Number(button.dataset.sceneGoto) || 0));
+    button.addEventListener("click", () => {
+      goToScene(Number(button.dataset.sceneGoto) || 0);
+      revealPlayer();
+    });
   });
 
   /* Barra de avance: clic, arrastre y teclado */
@@ -230,6 +248,8 @@
       lockScroll(true);
       if (typeof dialog.showModal === "function") dialog.showModal();
       else dialog.setAttribute("open", "");
+      const shell = dialog.querySelector(".eco-detail-shell");
+      if (shell) { shell.tabIndex = -1; shell.focus({ preventScroll: true }); }
       if (reduceMotion.matches) {
         setToggleState("paused");
       } else {
