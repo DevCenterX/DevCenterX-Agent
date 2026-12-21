@@ -6,9 +6,7 @@
   overflow: clip;
   padding-block: clamp(64px, 8vw, 104px) clamp(56px, 7vw, 92px);
   border-bottom: 1px solid var(--line);
-  background:
-    radial-gradient(ellipse 60% 60% at 85% 20%, var(--blue-wash), transparent 70%),
-    var(--bg);
+  background: var(--bg);
 }
 .home-hero-grid {
   display: grid;
@@ -56,20 +54,12 @@
 
 /* Hero visual: una interfaz de producto, limpia y estática */
 .home-hero-art { position: relative; min-width: 0; }
-.home-hero-art::before {
-  content: "";
-  position: absolute;
-  inset: 8% -4% -6% 4%;
-  border-radius: 32px;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 14%, transparent), transparent 70%);
-  pointer-events: none;
-}
 .hm-window {
   position: relative;
   border: 1px solid var(--line-strong);
   border-radius: 18px;
   background: var(--surface);
-  box-shadow: 0 30px 70px rgba(3, 10, 20, .28);
+  box-shadow: none;
   overflow: hidden;
 }
 .hm-bar {
@@ -87,8 +77,8 @@
   margin-left: auto;
   padding: 3px 10px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--green) 14%, transparent);
-  color: var(--green);
+  background: var(--blue-wash);
+  color: var(--blue);
   font-size: 11px;
   font-weight: 600;
 }
@@ -138,14 +128,14 @@
   border-radius: 10px;
   background: var(--surface);
 }
-.hm-row::before { content: ""; width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: var(--green); }
+.hm-row::before { content: ""; width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: var(--blue); }
 .hm-row i { height: 7px; width: 38%; border-radius: 4px; background: var(--line-strong); }
 .hm-pill {
   margin-left: auto;
   font-style: normal;
   font-size: 11px;
   font-weight: 600;
-  color: var(--green);
+  color: var(--blue);
 }
 .hm-pill-soft { color: var(--muted); }
 
@@ -175,11 +165,11 @@
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--surface);
-  transition: transform 200ms var(--ease), border-color 200ms ease, background-color 200ms ease;
+  transition: border-color 180ms ease;
 }
 .home-card.is-featured {
   border-color: color-mix(in srgb, var(--blue) 42%, var(--line));
-  background: linear-gradient(180deg, var(--blue-wash), var(--surface) 62%);
+  background: var(--surface);
 }
 .home-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
 .home-card-head .project-icon { margin-right: 0; }
@@ -206,18 +196,14 @@
   text-decoration: none;
 }
 .home-card-link:hover { color: var(--text); }
-@media (hover: hover) and (pointer: fine) {
-  .home-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--blue) 45%, var(--line)); }
-  .home-card.is-featured:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--blue) 16%, transparent), var(--surface) 62%); }
-}
+.home-card:hover { border-color: color-mix(in srgb, var(--blue) 45%, var(--line)); }
+.home-card.is-featured:hover { border-color: var(--blue); }
 
 /* Banda de Ecosistemas */
 .home-eco {
   padding-block: clamp(48px, 6vw, 72px);
   border-block: 1px solid var(--line);
-  background:
-    radial-gradient(ellipse 55% 120% at 12% 50%, var(--blue-wash), transparent 70%),
-    var(--bg-raised);
+  background: var(--bg-raised);
 }
 .home-eco-inner {
   display: flex;
@@ -249,7 +235,7 @@
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
-  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
 }
 .home-social-list svg {
   width: 18px;
@@ -261,13 +247,10 @@
   stroke-linejoin: round;
 }
 .home-social-list a:first-child svg { fill: currentColor; stroke: none; }
-@media (hover: hover) and (pointer: fine) {
-  .home-social-list a:hover {
-    transform: translateY(-2px);
-    border-color: var(--blue);
-    background: var(--surface-high);
-    color: var(--text);
-  }
+.home-social-list a:hover {
+  border-color: var(--blue);
+  background: var(--surface-high);
+  color: var(--text);
 }
 
 /* Pie */
@@ -319,5 +302,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .home-card, .home-social-list a { transition: none; }
-  .home-card:hover, .home-social-list a:hover { transform: none; }
 }
