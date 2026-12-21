@@ -431,3 +431,23 @@ body { -webkit-font-smoothing: antialiased; }
 }
 .section-overline::after { display: none; }
 .brand { letter-spacing: -.02em; }
+
+
+/* ============================================================
+   Tareas — antislop: etiquetas en minúsculas, radios cortos
+   ============================================================ */
+.tasks-eyebrow {
+  color: var(--blue);
+  font: 600 13px/1.4 var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.board-heading h1, .tasks-login h1 { font-weight: 600; letter-spacing: -.035em; }
+.tasks-login { border-radius: 8px; }
+.login-mark { width: 56px; height: 56px; border-radius: 6px; background: transparent; }
+.login-mark img { width: 38px; height: 36px; }
+.task-card { border-radius: 8px; background: var(--surface); }
+.task-status { border-radius: 4px; font-size: 11px; }
+.task-status::before { border-radius: 0; }
+.tasks-nav .nav-divider { opacity: .5; }
+.task-form input, .task-form textarea, .task-form select, .login-form input { border-radius: 6px; }
