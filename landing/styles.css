@@ -3357,3 +3357,93 @@ body { -webkit-font-smoothing: antialiased; }
 }
 .section-overline::after { display: none; }
 .brand { letter-spacing: -.02em; }
+
+
+/* ============================================================
+   Movimiento — simple, corto y con intención.
+   Solo transform y opacity. Se dispara una vez.
+   Con prefers-reduced-motion todo aparece ya colocado.
+   ============================================================ */
+:root { --ease: cubic-bezier(.22, .61, .36, 1); }
+
+.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 420ms var(--ease),
+    transform 420ms var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.motion-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Línea de acento que se dibuja al aparecer */
+.draw-rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin: 18px 0 22px;
+  background: linear-gradient(90deg, var(--blue) 0 72px, var(--line) 72px);
+}
+.motion-ready [data-draw] {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 480ms var(--ease) 80ms;
+}
+.motion-ready [data-draw].is-visible { transform: scaleX(1); }
+
+/* Micro-transiciones finas en controles y enlaces */
+.button { transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 180ms var(--ease); }
+.button:hover { transform: translateY(-1px); }
+.button:active { transform: translateY(0); }
+.primary-nav > a { transition: color 160ms var(--ease); }
+.home-card-link { transition: color 180ms var(--ease), border-color 180ms var(--ease); }
+.home-social-list svg { transition: transform 200ms var(--ease); }
+.home-social-list a:hover svg { transform: translateY(-2px); }
+
+/* Ficha: fundido y escala leve al abrir; escenas con entrada suave */
+.eco-detail[open]::backdrop { animation: eco-backdrop-in 260ms ease-out; }
+@keyframes eco-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+.eco-scene .ep-cover,
+.eco-scene .ep-app,
+.eco-scene .ep-areas,
+.eco-scene .ep-download {
+  opacity: 0;
+  transform: translateY(6px) scale(.994);
+  transition: opacity 280ms var(--ease) 70ms, transform 280ms var(--ease) 70ms;
+}
+.eco-scene.is-active .ep-cover,
+.eco-scene.is-active .ep-app,
+.eco-scene.is-active .ep-areas,
+.eco-scene.is-active .ep-download {
+  opacity: 1;
+  transform: none;
+}
+
+/* Tareas: entrada del bloque de acceso */
+.motion-ready .tasks-login > * {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 380ms var(--ease), transform 380ms var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.motion-ready .tasks-login.is-visible > * { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-reveal],
+  .motion-ready [data-draw],
+  .motion-ready .tasks-login > *,
+  .eco-scene .ep-cover,
+  .eco-scene .ep-app,
+  .eco-scene .ep-areas,
+  .eco-scene .ep-download {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .eco-detail[open]::backdrop { animation: none !important; }
+  .button:hover { transform: none; }
+  .home-social-list a:hover svg { transform: none; }
+}

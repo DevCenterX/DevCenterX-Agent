@@ -32,7 +32,7 @@
     let data = null;
     if (response.status !== 204 && response.status !== 304) {
       const text = await response.text();
-      try { data = text ? JSON.parse(text) : null; } catch { data = { error: text || "Respuesta no válida." }; }
+      try { data = text ? JSON.parse(text) : null; } catch { data = { error: /^\s*</.test(text || "") ? "No se pudo conectar con el panel privado. Inténtalo de nuevo." : (text || "Respuesta no válida.") }; }
     }
     if (!response.ok && response.status !== 304) {
       const error = new Error(data?.error || "No se pudo completar la solicitud.");
