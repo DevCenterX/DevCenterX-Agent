@@ -334,6 +334,7 @@
 /* Pie con enlaces */
 .home-footer-nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .home-footer-nav a {
+  display: inline-flex; align-items: center; min-height: 28px;
   color: var(--text-soft); font-size: 13px; font-weight: 500; text-decoration: none;
   transition: color 160ms ease;
 }
