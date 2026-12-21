@@ -22,6 +22,7 @@ def build_ecosistemas(home_html, section):
         '      <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">\n'
         '        <a href="/">Inicio</a>\n'
         '        <a href="/#proyectos">Proyectos</a>\n'
+        '        <a href="/#descargas">Descargas</a>\n'
         '        <a href="/ecosistemas.html" aria-current="page">Ecosistemas</a>\n'
         '        <a href="/#redes">Redes</a>\n'
         '      </nav>'
@@ -88,9 +89,12 @@ def main():
 
     # --- Tareas: color de error acorde a la paleta ---
     tareas_js = LANDING / "tareas.js"
-    tareas_js.write_text(
-        tareas_js.read_text(encoding="utf-8").replace("#d98282", "#d39a95"),
-        encoding="utf-8")
+    tareas_src = tareas_js.read_text(encoding="utf-8").replace("#d98282", "#d39a95")
+    # Si el panel privado no responde con JSON, mostrar un mensaje claro y no el HTML del error.
+    tareas_src = tareas_src.replace(
+        'catch { data = { error: text || "Respuesta no válida." }; }',
+        'catch { data = { error: /^\\s*</.test(text || "") ? "No se pudo conectar con el panel privado. Inténtalo de nuevo." : (text || "Respuesta no válida.") }; }')
+    tareas_js.write_text(tareas_src, encoding="utf-8")
     tareas_html = LANDING / "tareas.html"
     tareas_live = tareas_html.read_text(encoding="utf-8")
     if 'family=Instrument+Sans' not in tareas_live:
@@ -101,9 +105,32 @@ def main():
         ('Enviar tarea <span aria-hidden="true">→</span>', 'Enviar tarea'),
     ]:
         tareas_live = tareas_live.replace(old_text, new_text)
+    # Cómo funciona el panel, con datos reales del propio panel
+    if "tasks-how" not in tareas_live:
+        how = (
+            '      <section class="tasks-how" aria-labelledby="tasks-how-title">\n'
+            '        <h2 id="tasks-how-title">Cómo funciona</h2>\n'
+            '        <ol>\n'
+            '          <li><span>01</span><p>Entra con la contraseña de acceso.</p></li>\n'
+            '          <li><span>02</span><p>Crea una tarea y asígnala al agente conectado a tu PC.</p></li>\n'
+            '          <li><span>03</span><p>Sigue el estado en tiempo real y revisa el resultado aquí.</p></li>\n'
+            '        </ol>\n'
+            '      </section>\n'
+            '      '
+        )
+        tareas_live = tareas_live.replace(
+            '      <a class="login-back" href="/">Volver a DevCenterX</a>',
+            how + '<a class="login-back" href="/">Volver a DevCenterX</a>', 1)
+    if 'src="/motion.js"' not in tareas_live:
+        tareas_live = tareas_live.replace(
+            "</body>", '  <script src="/motion.js" defer></script>\n</body>', 1)
     tareas_html.write_text(
         tareas_live.replace(theme_meta_old, theme_meta_new),
         encoding="utf-8")
+
+    # --- Movimiento (revelado, cifras y micro-transiciones) ---
+    (LANDING / "motion.js").write_text(
+        (PATCH / "motion.js").read_text(encoding="utf-8"), encoding="utf-8")
 
     # --- Home: portada nueva (HTML propio, sin depender del HTML vivo) ---
     p = LANDING / "index.html"
@@ -113,7 +140,9 @@ def main():
     if 'family=Instrument+Sans' not in head:
         head = head.replace("</head>", font_links + "</head>", 1)
     head = head.replace(theme_meta_old, theme_meta_new)
-    home_html = head + "<body>\n" + home_body + "</body>" + tail
+    home_html = (
+        head + "<body>\n" + home_body +
+        '  <script src="/motion.js" defer></script>\n</body>' + tail)
     p.write_text(home_html, encoding="utf-8")
 
     # --- Ecosistemas: misma cabecera y pie, con el mapa completo ---
@@ -135,6 +164,7 @@ def main():
     scale_css = (PATCH / "ecosistemas-detail-scale.css").read_text(encoding="utf-8")
     home_css = (PATCH / "home-v2.css").read_text(encoding="utf-8")
     header_css = (PATCH / "home-header-fix.css").read_text(encoding="utf-8")
+    motion_css = (PATCH / "motion.css").read_text(encoding="utf-8")
     css.write_text(
         base_css +
         "\n\n/* ============================================================\n"
@@ -146,7 +176,8 @@ def main():
         "\n\n/* Ecosistemas CTA */\n.eco-cta { display: flex; justify-content: center; margin-top: 28px; }\n" +
         "\n" + home_css +
         "\n" + header_css +
-        "\n\n" + theme_css,
+        "\n\n" + theme_css +
+        "\n\n" + motion_css,
         encoding="utf-8")
 
     # --- Tareas: misma paleta global al final de su hoja (sin duplicar en cada rebuild) ---
