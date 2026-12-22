@@ -8,8 +8,8 @@ LANDING = ROOT / "landing"
 PATCH = ROOT / "landing-patch"
 BASE = "https://devcenterx.vercel.app/"
 
-FILES = ["index.html", "styles.css", "script.js", "robots.txt", "sitemap.xml",
-         "tareas.html", "tareas.css", "tareas.js"]
+FILES = ["index.html", "styles.css", "styles-2.css", "script.js", "robots.txt",
+         "sitemap.xml", "tareas.html", "tareas.css", "tareas.js"]
 
 
 def build_ecosistemas(home_html, section):
@@ -74,6 +74,25 @@ def main():
     home_body = (PATCH / "home-page.html").read_text(encoding="utf-8")
     theme_css = (PATCH / "site-theme.css").read_text(encoding="utf-8")
 
+    # --- Movimiento: titulares con máscara (data-split) y halo de cursor (data-glow) ---
+    for old, new in [
+        ('<h1 id="hero-title" data-reveal>', '<h1 id="hero-title" data-split>'),
+        ('<h2 id="about-title" data-reveal>', '<h2 id="about-title" data-split>'),
+        ('<h2 id="projects-title">', '<h2 id="projects-title" data-split>'),
+        ('<h2 id="downloads-title">', '<h2 id="downloads-title" data-split>'),
+        ('<h2 id="agent-title" data-reveal>', '<h2 id="agent-title" data-split>'),
+        ('<h2 id="eco-title">', '<h2 id="eco-title" data-split>'),
+        ('<h2 id="social-title">', '<h2 id="social-title" data-split>'),
+        ('<article class="home-card is-featured" data-reveal>', '<article class="home-card is-featured" data-reveal data-glow>'),
+        ('<article class="home-card" data-reveal>', '<article class="home-card" data-reveal data-glow>'),
+        ('<article class="home-download" data-reveal>', '<article class="home-download" data-reveal data-glow>'),
+    ]:
+        home_body = home_body.replace(old, new)
+    section = section.replace(
+        '<header class="eco-heading" data-reveal>\n          <h1 id="eco-title">Ecosistemas</h1>\n          <p class="eco-intro">',
+        '<header class="eco-heading">\n          <h1 id="eco-title" data-split>Ecosistemas</h1>\n          <p class="eco-intro" data-reveal>',
+        1)
+
     # --- theme-color acorde a la paleta (oscuro y claro) ---
     theme_meta_old = '<meta name="theme-color" content="#0b1119">'
     theme_meta_new = (
@@ -99,10 +118,10 @@ def main():
         tareas_src, count=1)
     # En la comprobación inicial de sesión no se muestra un error antes de que
     # el usuario haga nada; el aviso aparece si intenta entrar.
-    tareas_src = tareas_src.replace(
-        '    } catch (error) {\n      showLogin(error.message);\n    }\n  }\n\n  loginForm.addEventListener',
+    tareas_src = re.sub(
+        r'    \} catch (?:\(error\) )?\{\n      showLogin\([^\n]*\);\n    \}\n  \}\n\n  loginForm\.addEventListener',
         '    } catch {\n      showLogin();\n    }\n  }\n\n  loginForm.addEventListener',
-        1)
+        tareas_src, count=1)
     tareas_js.write_text(tareas_src, encoding="utf-8")
     tareas_html = LANDING / "tareas.html"
     tareas_live = tareas_html.read_text(encoding="utf-8")
@@ -130,6 +149,9 @@ def main():
         tareas_live = tareas_live.replace(
             '      <a class="login-back" href="/">Volver a DevCenterX</a>',
             how + '<a class="login-back" href="/">Volver a DevCenterX</a>', 1)
+    if "<h1>Tareas del agente</h1>" in tareas_live:
+        tareas_live = tareas_live.replace(
+            "<h1>Tareas del agente</h1>", '<h1 data-split>Tareas del agente</h1>', 1)
     if 'src="/motion.js"' not in tareas_live:
         tareas_live = tareas_live.replace(
             "</body>", '  <script src="/motion.js" defer></script>\n</body>', 1)
@@ -161,21 +183,17 @@ def main():
         (PATCH / "ecosistemas-detail.js").read_text(encoding="utf-8"),
         encoding="utf-8")
 
-    # --- Estilos: base viva + Ecosistemas + inicio v2 (sin duplicar) ---
-    css = LANDING / "styles.css"
-    base_css = css.read_text(encoding="utf-8")
-    marker = "/* ============================================================\n   Ecosistemas — mapa central de apps, redes y agentes de IA"
-    idx = base_css.find(marker)
-    if idx != -1:
-        base_css = base_css[:idx].rstrip()
+    # --- Estilos: la web pública usa dos hojas (styles.css y styles-2.css).
+    # styles.css se conserva tal cual llega; los parches van en styles-2.css,
+    # que carga después, para mantener el orden de cascada. El bloque propio
+    # sustituye al anterior (entre .eco-section y la página 404) sin duplicar.
     eco_css = (PATCH / "ecosistemas-styles.css").read_text(encoding="utf-8")
     detail_css = (PATCH / "ecosistemas-detail.css").read_text(encoding="utf-8")
     scale_css = (PATCH / "ecosistemas-detail-scale.css").read_text(encoding="utf-8")
     home_css = (PATCH / "home-v2.css").read_text(encoding="utf-8")
     header_css = (PATCH / "home-header-fix.css").read_text(encoding="utf-8")
     motion_css = (PATCH / "motion.css").read_text(encoding="utf-8")
-    css.write_text(
-        base_css +
+    chunks = (
         "\n\n/* ============================================================\n"
         "   Ecosistemas — mapa central de apps, redes y agentes de IA\n"
         "   ============================================================ */\n" +
@@ -186,7 +204,19 @@ def main():
         "\n" + home_css +
         "\n" + header_css +
         "\n\n" + theme_css +
-        "\n\n" + motion_css,
+        "\n\n" + motion_css)
+    sheet2 = LANDING / "styles-2.css"
+    sheet2_src = sheet2.read_text(encoding="utf-8")
+    starts = [i for i in (sheet2_src.find("\n.eco-section {"),
+                          sheet2_src.find("\n/* Ecosistemas —")) if i != -1]
+    assert starts, "styles-2.css: no se encontró el inicio del bloque propio"
+    start = min(starts)
+    end = sheet2_src.find("\n/* Página 404 */")
+    if end == -1:
+        end = len(sheet2_src)
+    assert end > start, "styles-2.css: marcador final no válido"
+    sheet2.write_text(
+        sheet2_src[:start].rstrip() + "\n" + chunks + "\n" + sheet2_src[end:],
         encoding="utf-8")
 
     # --- Tareas: misma paleta global al final de su hoja (sin duplicar en cada rebuild) ---
