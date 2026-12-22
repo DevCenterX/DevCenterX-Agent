@@ -47,7 +47,7 @@
 
   function render() {
     const progress = total ? Math.min(1, elapsed / total) : 0;
-    if (fill) fill.style.width = (progress * 100).toFixed(2) + "%";
+    if (fill) fill.style.transform = "scaleX(" + progress.toFixed(4) + ")";
     if (track) track.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
     if (time) time.textContent = clock(elapsed) + " / " + clock(total);
     const index = indexAt(elapsed);
