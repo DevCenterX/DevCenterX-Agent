@@ -1,6 +1,23 @@
 /* ============================================================
-   Tema global — pizarra azul profundo + cobre apagado
-   Misma paleta que Ecosistemas. Modo oscuro y claro automático.
+   Tema global — paleta 2026
+   Pizarra + rojo de acento + cobre de marca. Oscuro y claro automático.
+
+   Pizarra (oscuro):  #0a0f16 · #0d131c · #111823 · #151d2a
+   Pizarra (claro):   #eef1f4 · #e7ebf0 · #fbfcfe · #e3e8ee
+   Texto (oscuro):    #e9eef5 · #9aa6b6 · #7f8c9c
+   Texto (claro):     #16212e · #4a5767 · #5b6878
+   Rojo acento:       #ff6257 (oscuro, coral vivo) · #b3261e (claro, rojo profundo)
+   Rojo hover:        #ff7b70 (oscuro) · #8f1c16 (claro)
+   Texto sobre rojo:  #0a0f16 (oscuro) · #ffffff (claro)
+   Cobre de marca:    #c99578 (oscuro) · #8a5a3e (claro)
+
+   Contraste: rojo sobre #0a0f16 = 6.5:1; rojo sobre #eef1f4 = 5.8:1;
+   texto sobre rojo = 6.5:1 en ambos temas; cobre sobre fondo = 7.4:1 / 5.1:1.
+
+   Uso: el rojo es el acento de acción y estado (botón principal, foco,
+   selección, overline, estados activos, ficha y reproductor). El cobre
+   queda solo en los marcos de marca (ficha técnica de la portada y marco
+   del logo del mapa) para que no compita con el rojo en el mismo bloque.
    ============================================================ */
 :root {
   color-scheme: dark;
@@ -13,15 +30,22 @@
   --muted: #7f8c9c;
   --line: rgba(201, 211, 224, .14);
   --line-strong: rgba(201, 211, 224, .26);
-  --blue: #c99578;
-  --blue-strong: #b98367;
-  --blue-wash: rgba(201, 149, 120, .12);
-  --button-text: #0a0f16;
+  --red: #ff6257;
+  --red-strong: #ff7b70;
+  --red-wash: rgba(255, 98, 87, .12);
+  --red-glow: rgba(255, 98, 87, .10);
+  --on-red: #0a0f16;
+  --copper: #c99578;
+  --copper-strong: #dfae92;
+  --blue: var(--red);
+  --blue-strong: var(--red-strong);
+  --blue-wash: var(--red-wash);
+  --button-text: var(--on-red);
   --green: #6aa391;
   --danger: #e09a94;
   --amber: #c7a47c;
-  --brand-cyan: #c99578;
-  --brand-blue: #c99578;
+  --brand-cyan: var(--red);
+  --brand-blue: var(--red);
   --brand-deep: #0a0f16;
   --brand-ink: #0a0f16;
 }
@@ -36,15 +60,22 @@ html[data-theme="light"] {
   --muted: #5b6878;
   --line: rgba(22, 33, 46, .12);
   --line-strong: rgba(22, 33, 46, .22);
-  --blue: #8a5a3e;
-  --blue-strong: #754b32;
-  --blue-wash: rgba(138, 90, 62, .10);
-  --button-text: #ffffff;
+  --red: #b3261e;
+  --red-strong: #8f1c16;
+  --red-wash: rgba(179, 38, 30, .08);
+  --red-glow: rgba(179, 38, 30, .07);
+  --on-red: #ffffff;
+  --copper: #8a5a3e;
+  --copper-strong: #754b32;
+  --blue: var(--red);
+  --blue-strong: var(--red-strong);
+  --blue-wash: var(--red-wash);
+  --button-text: var(--on-red);
   --green: #246050;
   --danger: #a5473f;
   --amber: #8a6a3a;
-  --brand-cyan: #8a5a3e;
-  --brand-blue: #8a5a3e;
+  --brand-cyan: var(--red);
+  --brand-blue: var(--red);
   --brand-deep: #eef1f4;
   --brand-ink: #16212e;
 }
@@ -60,15 +91,22 @@ html[data-theme="light"] {
     --muted: #5b6878;
     --line: rgba(22, 33, 46, .12);
     --line-strong: rgba(22, 33, 46, .22);
-    --blue: #8a5a3e;
-    --blue-strong: #754b32;
-    --blue-wash: rgba(138, 90, 62, .10);
-    --button-text: #ffffff;
+    --red: #b3261e;
+    --red-strong: #8f1c16;
+    --red-wash: rgba(179, 38, 30, .08);
+    --red-glow: rgba(179, 38, 30, .07);
+    --on-red: #ffffff;
+    --copper: #8a5a3e;
+    --copper-strong: #754b32;
+    --blue: var(--red);
+    --blue-strong: var(--red-strong);
+    --blue-wash: var(--red-wash);
+    --button-text: var(--on-red);
     --green: #246050;
     --danger: #a5473f;
     --amber: #8a6a3a;
-    --brand-cyan: #8a5a3e;
-    --brand-blue: #8a5a3e;
+    --brand-cyan: var(--red);
+    --brand-blue: var(--red);
     --brand-deep: #eef1f4;
     --brand-ink: #16212e;
   }
