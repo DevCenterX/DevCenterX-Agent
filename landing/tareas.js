@@ -75,8 +75,8 @@
       const result = await request("/api/auth");
       if (result.data?.authenticated) showBoard();
       else showLogin();
-    } catch (error) {
-      showLogin(error.message || "No se pudo comprobar la sesión.");
+    } catch {
+      showLogin();
     }
   }
 
