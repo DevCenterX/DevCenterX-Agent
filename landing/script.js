@@ -11,6 +11,7 @@
   }
 
   menuButton?.addEventListener("click", () => {
+    if (!nav) return;
     const isOpen = nav.classList.toggle("is-open");
     menuButton.setAttribute("aria-expanded", String(isOpen));
     menuButton.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");

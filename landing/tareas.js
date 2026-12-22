@@ -8,7 +8,7 @@
   const taskMessage = $("#task-message");
   const taskList = $("#task-list");
   const filters = [...document.querySelectorAll("[data-task-filter]")];
-  const state = { tasks: [], filter: "all", etag: null, timer: 0, loading: false };
+  const state = { tasks: [], filter: "all", etag: null, timer: 0, loading: false, failures: 0 };
 
   const labels = {
     pending: "Pendiente",
@@ -20,15 +20,25 @@
   const priorityLabels = { low: "Prioridad baja", normal: "Prioridad normal", high: "Prioridad alta" };
 
   async function request(path, options = {}) {
-    const response = await fetch(path, {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
+    let response;
+    try {
+      response = await fetch(path, {
       credentials: "same-origin",
       cache: "no-store",
+      signal: controller.signal,
       ...options,
       headers: {
         ...(options.headers || {}),
         ...(options.body ? { "Content-Type": "application/json" } : {})
       }
-    });
+      });
+    } catch {
+      throw new Error("Sin conexión con el panel. Revisa tu red e inténtalo de nuevo.");
+    } finally {
+      window.clearTimeout(timeout);
+    }
     let data = null;
     if (response.status !== 204 && response.status !== 304) {
       const text = await response.text();
@@ -56,7 +66,7 @@
     boardView.hidden = false;
     if (!state.timer) {
       refreshTasks();
-      state.timer = window.setInterval(refreshTasks, 8000);
+      state.timer = window.setInterval(() => { if (!document.hidden) refreshTasks(); }, 8000);
     }
   }
 
@@ -65,8 +75,8 @@
       const result = await request("/api/auth");
       if (result.data?.authenticated) showBoard();
       else showLogin();
-    } catch {
-      showLogin();
+    } catch (error) {
+      showLogin(error.message || "No se pudo comprobar la sesión.");
     }
   }
 
@@ -283,17 +293,24 @@
         return;
       }
       state.etag = response.headers.get("ETag") || null;
+      state.failures = 0;
       state.tasks = Array.isArray(data?.tasks) ? data.tasks : [];
       renderAgent(data?.agent || {});
       renderTasks();
       sync.textContent = "Sincronizado · " + new Intl.DateTimeFormat("es-MX", { hour: "2-digit", minute: "2-digit" }).format(new Date());
     } catch (error) {
-      sync.textContent = "Sin conexión con el panel";
+      state.failures += 1;
+      sync.textContent = "Sin conexión con el panel · reintento automático";
       if (error.status === 401) showLogin("Tu sesión ha caducado. Vuelve a entrar.");
     } finally {
       state.loading = false;
     }
   }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !boardView.hidden) refreshTasks();
+  });
+  window.addEventListener("online", () => { if (!boardView.hidden) refreshTasks(true); });
 
   checkSession();
 })();
