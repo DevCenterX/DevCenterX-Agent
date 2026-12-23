@@ -1,0 +1,31 @@
+name: Apply style patch
+
+on:
+  workflow_dispatch:
+    inputs:
+      patch_b64:
+        description: Patch (gzip + base64)
+        required: true
+      message:
+        description: Commit message
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch and push
+        env:
+          PATCH_B64: ${{ inputs.patch_b64 }}
+          COMMIT_MSG: ${{ inputs.message }}
+        run: |
+          printf '%s' "$PATCH_B64" | base64 -d | gunzip > /tmp/style.patch
+          git apply --index --whitespace=nowarn /tmp/style.patch
+          git config user.name "DevCenterX"
+          git config user.email "justininventor.dev@gmail.com"
+          git commit -m "$COMMIT_MSG"
+          git push
