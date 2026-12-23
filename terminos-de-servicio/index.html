@@ -10,6 +10,9 @@
     (function(){
       try {
         var theme = localStorage.getItem('devcenter_theme');
+        if (theme === null) {
+          theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        }
         if (theme === 'light') {
           document.documentElement.classList.add('light-theme');
           document.body && document.body.classList.add('light-theme');
@@ -35,6 +38,7 @@
   <meta name="apple-mobile-web-app-title" content="DevCenterX">
 
   <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/styles/theme-2026.css">
 </head>
 <body>
   <!-- Top Navigation Bar -->
@@ -392,26 +396,33 @@
         }
       }
 
-      function applyTheme(isLight) {
+      function applyTheme(isLight, persist) {
+        document.documentElement.classList.toggle('dark-theme', !isLight);
         if (isLight) {
           document.documentElement.classList.add('light-theme');
           document.body.classList.add('light-theme');
-          localStorage.setItem('devcenter_theme', 'light');
+          if (persist) localStorage.setItem('devcenter_theme', 'light');
         } else {
           document.documentElement.classList.remove('light-theme');
           document.body.classList.remove('light-theme');
-          localStorage.setItem('devcenter_theme', 'dark');
+          if (persist) localStorage.setItem('devcenter_theme', 'dark');
         }
         updateThemeIcons(isLight);
       }
 
-      const initialTheme = localStorage.getItem('devcenter_theme') || 'dark';
-      applyTheme(initialTheme === 'light');
+      const prefersLight = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+      const savedTheme = localStorage.getItem('devcenter_theme');
+      applyTheme(savedTheme ? savedTheme === 'light' : prefersLight, false);
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+          if (!localStorage.getItem('devcenter_theme')) applyTheme(e.matches, false);
+        });
+      }
 
       if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', () => {
           const isCurrentLight = document.documentElement.classList.contains('light-theme');
-          applyTheme(!isCurrentLight);
+          applyTheme(!isCurrentLight, true);
         });
       }
 

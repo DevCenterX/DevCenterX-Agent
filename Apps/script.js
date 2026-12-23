@@ -133,7 +133,7 @@
       themeIcons.forEach(ic => ic.classList.toggle('active', ic.dataset.theme === theme));
     }
 
-    const savedTheme = localStorage.getItem('devcenter_theme') || 'dark';
+    const savedTheme = localStorage.getItem('devcenter_theme') || ((window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark');
     applyTheme(savedTheme);
 
     themeIcons.forEach(icon => {

@@ -9,15 +9,14 @@
   <script>
     (function() {
       try {
-        var theme = localStorage.getItem('devcenter_theme');
-        if (theme === 'light') {
-          document.documentElement.style.colorScheme = 'light';
-          document.documentElement.classList.add('light-theme');
-          document.body && document.body.classList.add('light-theme');
-        } else {
-          document.documentElement.classList.add('dark-theme');
-          document.body && document.body.classList.add('dark-theme');
-        }
+        var raw = localStorage.getItem('devcenter_theme');
+        var theme = raw;
+        try { if (raw) theme = JSON.parse(raw); } catch (e) {}
+        if (!theme) theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        var isLight = theme === 'light';
+        document.documentElement.style.colorScheme = isLight ? 'light' : 'dark';
+        document.documentElement.classList.add(isLight ? 'light-theme' : 'dark-theme');
+        if (document.body) document.body.classList.add(isLight ? 'light-theme' : 'dark-theme');
       } catch (e) {}
     })();
   </script>
@@ -39,6 +38,7 @@
 
   <meta name="color-scheme" content="light dark">
   <script type="module" src="/scripts/require-firebase-auth.js"></script>
+  <link rel="stylesheet" href="/styles/theme-2026.css">
 </head>
 <body>
   <!-- Controles colapsados (mostrados cuando el sidebar está cerrado) -->

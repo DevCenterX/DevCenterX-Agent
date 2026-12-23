@@ -20,11 +20,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Aplicar tema (usa misma convención que script.js)
-  function applyTheme(theme) {
+  function applyTheme(theme, persist) {
     document.body.classList.remove('dark-theme', 'light-theme');
     if (theme === 'dark') document.body.classList.add('dark-theme');
     if (theme === 'light') document.body.classList.add('light-theme');
-    saveSetting('devcenter_theme', theme);
+    if (persist !== false) saveSetting('devcenter_theme', theme);
     setSelectedThemeButton(theme);
   }
 
@@ -38,8 +38,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Inicializar tema
-  const savedTheme = loadSetting('devcenter_theme', 'dark');
-  applyTheme(savedTheme);
+  const savedTheme = loadSetting('devcenter_theme', (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark');
+  applyTheme(savedTheme, false);
   
   // listeners globales para cualquier control que tenga data-theme
   document.querySelectorAll('[data-theme]').forEach(btn => {

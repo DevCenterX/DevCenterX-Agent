@@ -9,13 +9,14 @@
   <script>
     (function() {
       try {
-        var theme = localStorage.getItem('devcenter_theme');
-        if (theme === 'light') {
-          document.documentElement.style.colorScheme = 'light';
-          var style = document.createElement('style');
-          style.textContent = 'body{background:#f6f8fb!important;color:#0b1220!important;}';
-          document.head.appendChild(style);
-        }
+        var raw = localStorage.getItem('devcenter_theme');
+        var theme = raw;
+        try { if (raw) theme = JSON.parse(raw); } catch (e) {}
+        if (!theme) theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        var isLight = theme === 'light';
+        document.documentElement.style.colorScheme = isLight ? 'light' : 'dark';
+        document.documentElement.classList.add(isLight ? 'light-theme' : 'dark-theme');
+        if (document.body) document.body.classList.add(isLight ? 'light-theme' : 'dark-theme');
       } catch (e) {}
     })();
   </script>
@@ -37,6 +38,7 @@
 
   <meta name="color-scheme" content="light dark">
   <script type="module" src="/scripts/require-firebase-auth.js"></script>
+  <link rel="stylesheet" href="/styles/theme-2026.css">
 </head>
 <body>
   <!-- Controles colapsados (mostrados cuando el sidebar está cerrado) -->
@@ -287,21 +289,19 @@
     </section>
   </main>
   <script>
-    // Aplicar tema guardado inmediatamente al cargar
+    // Aplicar tema guardado al cargar; sin preferencia guardada, sigue al sistema
     (function() {
       try {
-        const theme = localStorage.getItem('devcenter_theme');
-        if (theme) {
-          const t = JSON.parse(theme);
-          document.body.classList.remove('dark-theme', 'light-theme');
-          if (t === 'dark') document.body.classList.add('dark-theme');
-          if (t === 'light') document.body.classList.add('light-theme');
-        } else {
-          // Default a dark theme
-          document.body.classList.add('dark-theme');
+        const raw = localStorage.getItem('devcenter_theme');
+        let t = raw;
+        if (raw) { try { t = JSON.parse(raw); } catch (e) { t = raw; } }
+        if (t !== 'dark' && t !== 'light') {
+          t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
         }
+        document.body.classList.remove('dark-theme', 'light-theme');
+        document.body.classList.add(t === 'light' ? 'light-theme' : 'dark-theme');
       } catch(e) {
-        document.body.classList.add('dark-theme');
+        document.body.classList.add((window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light-theme' : 'dark-theme');
       }
     })();
   </script>

@@ -20,11 +20,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Aplicar tema (usa misma convención que script.js)
-  function applyTheme(theme) {
+  function applyTheme(theme, persist) {
     document.body.classList.remove('dark-theme', 'light-theme');
     if (theme === 'dark') document.body.classList.add('dark-theme');
     if (theme === 'light') document.body.classList.add('light-theme');
-    saveSetting('devcenter_theme', theme);
+    if (persist !== false) saveSetting('devcenter_theme', theme);
     // marcar el botón seleccionado visualmente
     setSelectedThemeButton(theme);
   }
@@ -47,8 +47,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // no hay configureIntegrationBtn en esta versión
 
   // Tema
-  const savedTheme = loadSetting('devcenter_theme', 'dark');
-  applyTheme(savedTheme);
+  const savedTheme = loadSetting('devcenter_theme', (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark');
+  applyTheme(savedTheme, false);
   // listeners en botones grandes
   if (darkBtn) darkBtn.addEventListener('click', () => applyTheme('dark'));
   if (lightBtn) lightBtn.addEventListener('click', () => applyTheme('light'));
