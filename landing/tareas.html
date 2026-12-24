@@ -10,20 +10,19 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="same-origin">
   <link rel="icon" type="image/png" href="/assets/logo.png">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/styles-2.css">
-  <link rel="stylesheet" href="/tareas.css">
+  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/tareas.css?v=3">
   <script src="/tareas.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 </head>
 <body class="tasks-page">
   <a class="skip-link" href="#tasks-main">Saltar al contenido</a>
   <header class="site-header tasks-header">
     <div class="shell nav-wrap">
       <a class="brand" href="/" aria-label="DevCenterX, inicio">
-        <img src="/assets/logo.png" width="42" height="40" alt="">
+        <picture class="dcx-logo"><source srcset="/assets/logo-light.svg" media="(prefers-color-scheme: light)"><img src="/assets/logo.svg" width="42" height="40" alt=""></picture>
         <span>DevCenterX</span>
       </a>
       <nav class="tasks-nav" aria-label="Navegación secundaria">
@@ -36,7 +35,7 @@
 
   <main class="tasks-main shell" id="tasks-main">
     <section class="tasks-login" id="login-view" aria-labelledby="login-title">
-      <div class="login-mark"><img src="/assets/logo.png" width="48" height="46" alt=""></div>
+      <div class="login-mark"><picture class="dcx-logo"><source srcset="/assets/logo-light.svg" media="(prefers-color-scheme: light)"><img src="/assets/logo.svg" width="48" height="46" alt=""></picture></div>
       <p class="tasks-eyebrow">Área privada</p>
       <h1 id="login-title">Panel de tareas</h1>
       <p class="login-copy">Crea una tarea y asígnala al agente que está conectado a tu PC. Los resultados aparecerán aquí.</p>
