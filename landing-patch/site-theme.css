@@ -264,3 +264,68 @@ body { -webkit-font-smoothing: antialiased; }
 }
 .section-overline::after { display: none; }
 .brand { letter-spacing: -.02em; }
+
+/* ============================================================
+   DevCenterX · Tema 2026 v3 (copia compartida)
+   Tres colores: rojo acción, azul marca/información, cobre acento.
+   Azul oscuro #6db8ff · claro #1f66a8  |  Cobre oscuro #c99578 · claro #8a5a3e
+   ============================================================ */
+:root,
+html[data-dcx-ui="2026"],
+body.dark-theme,
+body[data-theme="dark"],
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --blue: #6db8ff;
+  --blue-strong: #8fd0ff;
+  --blue-wash: rgba(109, 184, 255, .12);
+  --dcx-blue: #6db8ff;
+  --dcx-blue-strong: #8fd0ff;
+  --dcx-blue-wash: rgba(109, 184, 255, .12);
+  --landing-blue: #6db8ff;
+  --landing-cyan: #6db8ff;
+  --brand-cyan: #6db8ff;
+  --brand-blue: #6db8ff;
+  --copper: #c99578;
+  --copper-strong: #dfae92;
+  --dcx-copper: #c99578;
+}
+html.light-theme,
+html[data-theme="light"],
+html[data-dcx-ui="2026"].light-theme,
+html[data-dcx-ui="2026"][data-theme="light"],
+body.light-theme,
+body[data-theme="light"] {
+  color-scheme: light;
+  --blue: #1f66a8;
+  --blue-strong: #174f84;
+  --blue-wash: rgba(31, 102, 168, .10);
+  --dcx-blue: #1f66a8;
+  --dcx-blue-strong: #174f84;
+  --dcx-blue-wash: rgba(31, 102, 168, .10);
+  --landing-blue: #1f66a8;
+  --landing-cyan: #1f66a8;
+  --brand-cyan: #1f66a8;
+  --brand-blue: #1f66a8;
+  --copper: #8a5a3e;
+  --copper-strong: #754b32;
+  --dcx-copper: #8a5a3e;
+}
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] {
+    color-scheme: light;
+    --blue: #1f66a8;
+    --blue-strong: #174f84;
+    --blue-wash: rgba(31, 102, 168, .10);
+    --dcx-blue: #1f66a8;
+    --dcx-blue-strong: #174f84;
+    --dcx-blue-wash: rgba(31, 102, 168, .10);
+    --landing-blue: #1f66a8;
+    --landing-cyan: #1f66a8;
+    --brand-cyan: #1f66a8;
+    --brand-blue: #1f66a8;
+    --copper: #8a5a3e;
+    --copper-strong: #754b32;
+    --dcx-copper: #8a5a3e;
+  }
+}
