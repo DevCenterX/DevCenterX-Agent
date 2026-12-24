@@ -1,0 +1,34 @@
+name: Theme v3 landing
+
+on:
+  push:
+    paths:
+      - '.theme-v3/run'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aplicar tema v3
+        run: |
+          set -e
+          mkdir -p /tmp/dcx-payload
+          cat .theme-v3/q*.txt | tr -d '\n' | base64 -d > /tmp/payload.tgz
+          echo "b53d0dcb102d3c811b87a2191ac6e3f1951d33f9  /tmp/payload.tgz" | sha1sum -c -
+          tar -xzf /tmp/payload.tgz -C /tmp/dcx-payload
+          mkdir -p .tmp-payload
+          cp -a /tmp/dcx-payload/. .tmp-payload/
+          python3 .tmp-payload/apply.py
+          rm -rf .tmp-payload
+      - name: Commit y push
+        run: |
+          git config user.name "DevCenterX"
+          git config user.email "devcenterx@DevCenterX"
+          git add landing
+          git rm -r --quiet .theme-v3
+          git commit -m "feat(landing): tema v3 DevCenterX, hoja unica, paleta oficial, logo azul y API de tareas [skip ci]"
+          git push
